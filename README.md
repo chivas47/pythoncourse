@@ -23,6 +23,13 @@ Cada exercício tem também, escondida, uma verificação no browser (Pyodide), 
 computador à mão. Corre os mesmos ficheiros de testes com um pequeno corredor compatível com pytest, embutido
 no `index.html`. Os exercícios marcados `soLocal` (threads e asyncio) não têm essa verificação.
 
+## Testes
+
+O separador Testes gera testes com as matérias escolhidas, de uma a seis versões, com correção automática e folhas
+para imprimir. Cada teste é calibrado para cerca de 60 minutos, sem o mostrar, e vale 20 valores. Junta perguntas das
+aulas, exercícios do curso e perguntas de prever o resultado, que só existem em `curso/testes.js`. O teste é calculado
+a partir do endereço da página: o mesmo endereço dá sempre o mesmo teste, enquanto o banco de perguntas não mudar.
+
 ## Mapa
 
 | Fase | Módulos |
@@ -43,6 +50,7 @@ index.html               o site: vistas, rotina dos exercícios e o corredor de 
 curso/indice.js          fases, pasta de trabalho e a partir de que aula entram o git e o ruff na rotina
 curso/ajuda.js           glossário e pistas dos exercícios (módulos 1 a 11)
 curso/mNN.js             um ficheiro por módulo
+curso/testes.js          perguntas "O que mostra este programa?", usadas só nos testes
 ferramentas/validar.py   valida todos os exercícios
 ferramentas/exportar.js  lê o curso como o browser o lê (usado pelo validar.py)
 ferramentas/solucoes/    soluções de referência, uma pasta por módulo

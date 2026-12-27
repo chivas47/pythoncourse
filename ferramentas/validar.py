@@ -7,7 +7,8 @@ Para cada exercício, confirma que:
   4. o nome do ficheiro é único no curso e não tapa um módulo da biblioteca padrão.
 
 Confirma também que as pistas apontam para exercícios que existem e que os exemplos que o site manda
-escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha.
+escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha, e que as perguntas
+"O que mostra este programa?" dos testes (curso/testes.js) têm a resposta certa.
 
 Uso, na raiz do repositório:
     python -m pip install pytest
@@ -73,6 +74,25 @@ def problemas_nos_textos(curso):
                         yield f"{licao['id']}: o REPL recusa um exemplo: {erro}"
 
 
+def problemas_nas_saidas(curso):
+    """Corre os programas das perguntas "O que mostra este programa?" e compara com a resposta guardada."""
+    modulos = {str(m["n"]) for m in curso["modulos"]}
+    for n, perguntas in curso["saidas"].items():
+        if n not in modulos:
+            yield f"testes.js: não existe o módulo {n}"
+        for i, pergunta in enumerate(perguntas, start=1):
+            with tempfile.TemporaryDirectory() as tmp:
+                programa = Path(tmp) / "programa.py"
+                programa.write_text(pergunta["codigo"], encoding="utf-8")
+                r = subprocess.run(
+                    [sys.executable, "-X", "utf8", str(programa)],
+                    cwd=tmp, capture_output=True, text=True, encoding="utf-8", timeout=30,
+                )
+            obtido = "\n".join(linha.rstrip() for linha in r.stdout.rstrip().split("\n"))
+            if r.returncode != 0 or obtido != pergunta["r"]:
+                yield f"testes.js, módulo {n}, pergunta {i}: mostra {obtido!r} e não {pergunta['r']!r}\n{r.stderr}"
+
+
 def nome_testes(ex):
     return ex.get("ficheiroTestes") or f"test_{ex['ficheiro']}"
 
@@ -106,6 +126,8 @@ def corredor_passa(dir_, ex, corredor):
 def main(pedidos):
     curso, corredor = carregar()
     problemas = list(problemas_nos_textos(curso))
+    if not pedidos:
+        problemas += problemas_nas_saidas(curso)
     vistos = {}
     padrao = set(sys.stdlib_module_names) | {"pytest", "requests", "httpx", "fastapi", "pydantic", "sqlalchemy"}
     todos = list(exercicios(curso))

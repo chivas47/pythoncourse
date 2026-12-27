@@ -179,6 +179,37 @@ summary::marker{color:var(--margem)}
 h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:19px;font-weight:600;margin:24px 0 8px}
 p code,li code,.opc code,.ficheiro,.ex-cab .pasta,.licao .tt,h1,h2,dt,dd{overflow-wrap:anywhere}
 
+/* testes */
+fieldset{border:0;border-top:1px solid var(--tinta);padding:10px 0 0;margin:0 0 18px;min-width:0;max-width:660px}
+legend{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:18px;padding:0 10px 0 0}
+.escolha{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:18px;line-height:1.4;cursor:pointer}
+.escolha input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--verde)}
+.escolha.caixa{background:#fff;border:1px solid var(--linha);padding:12px 14px;margin-bottom:8px}
+.escolha.certa{border-color:var(--verde);background:#F1F7F3}
+.escolha.errada{border-color:var(--margem);background:#FBF1EF}
+.pergunta{border-top:1px solid var(--linha);padding-top:4px;margin-top:26px}
+.pergunta h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}
+.pergunta h2 small{font-weight:400;font-size:16px;color:var(--suave);white-space:nowrap}
+.pergunta textarea.curta{min-height:96px}
+.nota{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:24px;font-weight:600;margin:0 0 4px}
+#folhas{display:none}
+@media print{
+  body.a-imprimir{background:#fff;font-size:11pt;padding:0;line-height:1.45}
+  body.a-imprimir::before,body.a-imprimir>*:not(#folhas){display:none!important}
+  body.a-imprimir #folhas{display:block}
+  .folha{break-after:page}
+  .folha:last-child{break-after:auto}
+  .folha article{break-inside:avoid}
+  .folha h1{font-size:18pt}
+  .folha h2{font-size:12pt;margin:14pt 0 4pt;break-after:avoid}
+  .folha h2 small{font-weight:400}
+  .folha p{max-width:none;margin:0 0 6pt}
+  .folha pre{font-size:9.5pt;padding:6pt;border:1px solid #999;white-space:pre-wrap;margin:0 0 6pt;break-inside:avoid}
+  .folha ol{margin:0 0 6pt}
+  .folha .espaco{border:1px solid #999;height:2.4cm;break-inside:avoid}
+  .folha .espaco.grande{height:9cm}
+}
+
 /* saber onde se está e o que fazer a seguir */
 a.btn{display:inline-block;text-decoration:none;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.35}
 .agora{border:2px solid var(--tinta);background:#fff;padding:18px;margin:8px 0 26px;max-width:660px}
@@ -229,9 +260,12 @@ header.curto h1,header.curto #sub{display:none}
 
 <main class="pag" id="app"></main>
 
+<div id="folhas"></div>
+
 <nav aria-label="Principal">
   <a href="#/" id="nav-curso">Curso</a>
   <a href="#/praticar" id="nav-praticar">Praticar</a>
+  <a href="#/testes" id="nav-testes">Testes</a>
   <a href="#/percurso" id="nav-percurso">Percurso</a>
   <a href="#/ajuda" id="nav-ajuda">Ajuda</a>
 </nav>
@@ -268,6 +302,7 @@ header.curto h1,header.curto #sub{display:none}
 <script src="curso/m28.js"></script>
 <script src="curso/m29.js"></script>
 <script src="curso/m30.js"></script>
+<script src="curso/testes.js"></script>
 <!-- Corredor de testes para a verificação no browser. É Python, lido pelo motor quando é preciso. -->
 <script type="text/x-python" id="corredor">
 # Corredor de testes do Caderno.
@@ -1100,6 +1135,278 @@ function vistaPraticar(){
     }).join('');
 }
 
+/* ---------- testes ---------- */
+/* Um teste é todo calculado a partir do endereço: #/testes/<módulos>/<n.º de versões>/<código>/<versão>.
+   O mesmo endereço dá sempre o mesmo teste, por isso pode ser enviado a outra pessoa.
+   Cada teste é feito para cerca de 60 minutos; a duração de cada pergunta é interna e não se mostra. */
+const LETRAS = 'ABCDEF', DURACAO = 60, NOMES_TIPO = { quiz: 'Escolhe a resposta certa', saida: 'O que mostra este programa?', ex: 'Escreve o código' };
+
+function aleatorio(semente){
+  let h = 2166136261;
+  for(const c of semente) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return () => {
+    h = (h + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(h ^ (h >>> 15), h | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function baralhar(lista, rnd){
+  const l = [...lista];
+  for(let i = l.length - 1; i > 0; i--){
+    const j = Math.floor(rnd() * (i + 1));
+    [l[i], l[j]] = [l[j], l[i]];
+  }
+  return l;
+}
+
+function bancoDe(n){
+  const aulas = prontas().filter(l => l.mod.n === n);
+  return {
+    quiz: aulas.flatMap(l => (l.quiz || []).map((q, i) => ({ tipo: 'quiz', chave: `q${l.id}-${i}`, n, min: 2, q }))),
+    saida: (CURSO.saidas[n] || []).map((s, i) => ({ tipo: 'saida', chave: `s${n}-${i}`, n, min: 3, s })),
+    // a duração de uma aula inclui a leitura; o exercício sozinho é cerca de dois terços
+    ex: aulas.filter(l => l.exercicio).map(l => ({ tipo: 'ex', chave: `e${l.id}`, n, min: Math.round(l.min * .7), l }))
+  };
+}
+
+function gerarVersoes(modulos, quantas, codigo){
+  const rnd = aleatorio(codigo + modulos.join('-'));
+  const bancos = Object.fromEntries(modulos.map(n => [n, bancoDe(n)]));
+  const ordem = baralhar(modulos, rnd), usos = {};
+  const versoes = [];
+  for(let v = 0; v < quantas; v++){
+    const escolhidas = [];
+    let vez = 0, total = 0;
+    // Passa pelas matérias à vez, para pesarem o mesmo, e prefere o que as outras versões ainda não usaram.
+    const juntar = (tipo, maximo) => {
+      for(let k = 0; k < ordem.length; k++){
+        const n = ordem[(vez + k) % ordem.length];
+        const livres = baralhar(bancos[n][tipo].filter(p => p.min <= maximo && !escolhidas.includes(p)), rnd);
+        if(!livres.length) continue;
+        const p = livres.reduce((a, b) => (usos[b.chave] || 0) < (usos[a.chave] || 0) ? b : a);
+        usos[p.chave] = (usos[p.chave] || 0) + 1;
+        escolhidas.push(p); total += p.min; vez = (vez + k + 1) % ordem.length;
+        return true;
+      }
+      return false;
+    };
+    while(total < 34 && juntar('ex', 48 - total));
+    for(let i = 0; i < 4; i++) juntar('saida', DURACAO);
+    for(let i = 0; i < 8 && total < DURACAO - 1; i++) juntar('quiz', DURACAO);
+    // matérias com poucas perguntas de um tipo completam-se com os outros
+    for(const tipo of ['saida', 'ex', 'quiz']) while(total < DURACAO - 2 && juntar(tipo, DURACAO + 2 - total));
+    const perguntas = ['quiz', 'saida', 'ex'].flatMap(t => baralhar(escolhidas.filter(p => p.tipo === t), rnd));
+    // a cotação soma sempre 20; o acerto dos arredondamentos fica na última pergunta
+    let soma = 0;
+    versoes.push({ letra: LETRAS[v], total, perguntas: perguntas.map((p, i) => {
+      const cotacao = i === perguntas.length - 1 ? Math.round((20 - soma) * 10) / 10 : Math.round(p.min / total * 200) / 10;
+      soma += cotacao;
+      return { ...p, cotacao };
+    }) });
+  }
+  return versoes;
+}
+
+const valores = x => String(Math.round(x * 10) / 10).replace('.', ',') + (Math.round(x * 10) / 10 === 1 ? ' valor' : ' valores');
+const opcoesDe = (p, letra) => ordemOpcoes(letra + p.chave, p.q.o.length);
+const listaMaterias = ns => ns.map(n => CURSO.modulos.find(m => m.n === n)).map(m => `${m.n}. ${m.titulo}`).join(' · ');
+
+function vistaTestes(){
+  document.getElementById('sub').textContent = 'Testes com as matérias que escolheres.';
+  const antes = le('testes-escolha', { mods: [], quantas: 1 }), ultimo = le('teste', null);
+  app.innerHTML = `<h1>Testes</h1>
+    <p>Escolhe uma ou várias matérias. Cada teste mistura perguntas de escolha, programas para prever o resultado e exercícios de código.
+    Podes fazê-lo aqui, com correção automática, ou imprimi-lo.</p>
+    ${ultimo && ultimo.rota ? `<p><a href="${esc(ultimo.rota)}">Voltar ao último teste em que respondeste</a></p>` : ''}
+    <h2>Matérias</h2>
+    <div class="acoes"><button class="btn claro peq" id="todas">Escolher todas</button>
+      <button class="btn claro peq" id="nenhuma">Limpar</button></div>
+    ${CURSO.fases.map(f => `<fieldset><legend>${esc(f.nome)}</legend>${CURSO.modulos.filter(m => m.fase === f.id).map(m =>
+      `<label class="escolha"><input type="checkbox" name="mod" value="${m.n}" ${antes.mods.includes(m.n) ? 'checked' : ''}><span>${m.n}. ${esc(m.titulo)}</span></label>`).join('')}</fieldset>`).join('')}
+    <h2>Quantas versões?</h2>
+    <p>As versões cobrem as mesmas matérias e só repetem perguntas quando não há outras.</p>
+    <div class="so" id="quantas" role="group" aria-label="Número de versões">${[...LETRAS].map((_, i) => `<button class="btn claro peq" data-n="${i + 1}">${i + 1}</button>`).join('')}</div>
+    <p style="margin-top:22px"><button class="btn" id="gerar"></button></p>`;
+  let quantas = antes.quantas;
+  const caixas = [...document.querySelectorAll('input[name=mod]')], gerar = document.getElementById('gerar');
+  const pintar = () => {
+    document.querySelectorAll('#quantas button').forEach(b => {
+      b.classList.toggle('on', +b.dataset.n === quantas);
+      b.setAttribute('aria-pressed', +b.dataset.n === quantas);
+    });
+    const n = caixas.filter(c => c.checked).length;
+    gerar.disabled = !n;
+    gerar.textContent = n ? `Gerar ${plural(quantas, 'teste', 'versões')} com ${plural(n, 'matéria', 'matérias')}` : 'Escolhe pelo menos uma matéria';
+  };
+  caixas.forEach(c => c.onchange = pintar);
+  document.getElementById('todas').onclick = () => { caixas.forEach(c => c.checked = true); pintar(); };
+  document.getElementById('nenhuma').onclick = () => { caixas.forEach(c => c.checked = false); pintar(); };
+  document.querySelectorAll('#quantas button').forEach(b => b.onclick = () => { quantas = +b.dataset.n; pintar(); });
+  gerar.onclick = () => {
+    const mods = caixas.filter(c => c.checked).map(c => +c.value);
+    guarda('testes-escolha', { mods, quantas });
+    irPara(`#/testes/${mods.join('-')}/${quantas}/${novoCodigo()}/A`);
+  };
+  pintar();
+}
+const novoCodigo = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+
+function corpoPergunta(p, i, letra, resposta){
+  if(p.tipo === 'quiz') return `<p>${emLinha(p.q.p)}</p><div role="radiogroup" aria-label="Pergunta ${i + 1}">` + opcoesDe(p, letra).map(o =>
+    `<label class="escolha caixa"><input type="radio" name="r${i}" value="${o}" ${resposta === o ? 'checked' : ''}><span>${emLinha(p.q.o[o])}</span></label>`).join('') + '</div>';
+  if(p.tipo === 'saida') return `${blocoCode(p.s.codigo, false)}
+    <p class="mini"><label for="r${i}">Escreve o que aparece no ecrã, linha a linha</label></p>
+    <textarea class="curta" id="r${i}" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(resposta || '')}</textarea>`;
+  const ex = p.l.exercicio, pasta = pastaDe(p.l);
+  const apoio = Object.entries(ex.apoio || {}).map(([nome, cont]) => blocoFicheiro(nome, 'ficheiro de apoio, já existe', cont, false)).join('');
+  if(ex.soLocal) return `<p>${emLinha(ex.enunciado)}</p>
+    <p class="mini">Este exercício só corre no teu computador. Guarda os dois ficheiros na mesma pasta e corre <code>python -m pytest ${esc(nomeTestes(ex))}</code>.</p>
+    ${blocoFicheiro(ex.ficheiro, 'o teu código, começa assim', ex.inicio, true)}${apoio}
+    ${blocoFicheiro(nomeTestes(ex), 'os testes, que não se alteram', ex.testes, false)}
+    <label class="escolha"><input type="checkbox" id="r${i}" ${resposta ? 'checked' : ''}><span>Os testes passam no meu computador</span></label>`;
+  return `<p>${emLinha(ex.enunciado)}</p>${apoio}
+    <p class="ficheiro"><label for="r${i}">${esc(ex.ficheiro)}</label></p>
+    <textarea id="r${i}" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(resposta ?? ex.inicio)}</textarea>
+    <div class="teclas" id="t${i}"></div>`;
+}
+
+function vistaTeste(mods, quantas, codigo, letra){
+  const ns = [...new Set(String(mods).split('-').map(Number))].sort((a, b) => a - b), nv = +quantas;
+  if(!ns.every(n => CURSO.modulos.some(m => m.n === n)) || !(Number.isInteger(nv) && nv >= 1 && nv <= LETRAS.length) || !/^[a-z0-9]{1,12}$/.test(codigo || '')) return vistaNaoExiste();
+  const versoes = gerarVersoes(ns, nv, codigo), t = versoes.find(v => v.letra === letra);
+  if(!t) return vistaNaoExiste();
+  const base = `#/testes/${mods}/${nv}/${codigo}/`, rota = base + letra;
+  const respostas = () => { const g = le('teste', {}); return g.base === base ? g.respostas : {}; };
+  const minhas = respostas()[letra] || {};
+  const guardar = (chave, valor) => {
+    minhas[chave] = valor;
+    guarda('teste', { base, rota, respostas: { ...respostas(), [letra]: minhas } });
+  };
+
+  const noutras = new Set(versoes.filter(v => v !== t).flatMap(v => v.perguntas.map(p => p.chave)));
+  const repetidas = t.perguntas.filter(p => noutras.has(p.chave)).length;
+  const defora = ns.filter(n => !t.perguntas.some(p => p.n === n));
+  const avisos = [
+    t.total < DURACAO - 8 && 'Estas matérias têm poucas perguntas, por isso o teste ficou mais curto do que o normal. Junta outra matéria para o completar.',
+    repetidas && `${repetidas} de ${plural(t.perguntas.length, 'pergunta', 'perguntas')} também ${repetidas === 1 ? 'aparece' : 'aparecem'} noutra versão, porque estas matérias não têm mais. Com mais matérias ou menos versões há menos repetições.`,
+    defora.length && `Não couberam todas as matérias neste teste. Ficaram de fora: ${listaMaterias(defora)}.`
+  ].filter(Boolean);
+
+  document.getElementById('sub').textContent = 'Teste';
+  app.innerHTML = `<p class="trilho"><a href="#/testes">Testes</a> › Código ${esc(codigo)}</p>
+    <h1>Teste${nv > 1 ? ', versão ' + letra : ''}</h1>
+    <p class="mini" style="margin-bottom:16px">${esc(listaMaterias(ns))}</p>
+    ${nv > 1 ? `<div class="so">Versão: ${versoes.map(v => `<a class="btn claro peq ${v === t ? 'on' : ''}" ${v === t ? 'aria-current="page"' : ''} href="${base + v.letra}">${v.letra}</a>`).join('')}</div>` : ''}
+    <div class="acoes" style="flex-wrap:wrap">
+      <button class="btn claro peq" id="imprimir">Imprimir${nv > 1 ? ' todas as versões' : ''}</button>
+      <button class="btn claro peq" id="imprimir-correcao">Imprimir a correção</button>
+      <button class="btn claro peq" id="outro">Gerar outro teste</button></div>
+    ${avisos.map(a => `<p class="aviso">${esc(a)}</p>`).join('')}
+    <p>${t.perguntas.length} perguntas, 20 valores. As respostas ficam guardadas neste browser. Para dares este teste a outra pessoa, envia-lhe o endereço desta página.</p>
+    ${t.perguntas.map((p, i) => `<section class="pergunta" id="p${i}">
+      <h2><span>${i + 1}. ${NOMES_TIPO[p.tipo]}</span><small>${valores(p.cotacao)}</small></h2>
+      ${corpoPergunta(p, i, letra, minhas[p.chave])}
+      <div class="res" id="c${i}"></div></section>`).join('')}
+    <div class="seguir"><div id="nota" role="status"></div>
+      <button class="btn" id="corrigir">Corrigir o teste</button>
+      <button class="btn claro" id="limpar-teste">Apagar as respostas</button></div>`;
+  ligarBotoes({});
+  t.perguntas.forEach((p, i) => {
+    if(p.tipo === 'quiz') document.getElementsByName('r' + i).forEach(r => r.onchange = () => guardar(p.chave, +r.value));
+    else {
+      const campo = document.getElementById('r' + i), barra = document.getElementById('t' + i);
+      if(campo.type === 'checkbox') campo.onchange = () => guardar(p.chave, campo.checked);
+      else campo.oninput = () => guardar(p.chave, campo.value);
+      if(barra) ligarEditor(campo, barra);
+    }
+  });
+  document.getElementById('imprimir').onclick = () => imprimirTeste(versoes, ns, codigo, false);
+  document.getElementById('imprimir-correcao').onclick = () => imprimirTeste(versoes, ns, codigo, true);
+  document.getElementById('outro').onclick = () => irPara(`#/testes/${ns.join('-')}/${nv}/${novoCodigo()}/A`);
+  document.getElementById('limpar-teste').onclick = () => {
+    if(!confirm('Apagar as respostas desta versão?')) return;
+    guarda('teste', { base, rota, respostas: { ...respostas(), [letra]: {} } });
+    porLink = true; rotear();
+  };
+  document.getElementById('corrigir').onclick = ev => corrigirTeste(t, minhas, ev.target);
+}
+
+// Espaços a mais e o tipo de aspas não contam: o que se avalia é perceber o programa.
+const normalizar = s => s.trim().split('\n').map(l => l.trim().replace(/\s+/g, ' ').replace(/["“”‘’]/g, "'")).join('\n');
+
+async function corrigirTeste(t, minhas, botao){
+  const nota = document.getElementById('nota');
+  const porResponder = t.perguntas.filter(p => minhas[p.chave] === undefined || minhas[p.chave] === '' || minhas[p.chave] === false).length;
+  if(porResponder && !confirm(`${porResponder === 1 ? 'Falta 1 resposta' : `Faltam ${porResponder} respostas`}. Corrigir na mesma?`)) return;
+  botao.disabled = true;
+  document.querySelectorAll('.pergunta input, .pergunta textarea, .teclas button').forEach(c => c.disabled = true);
+  nota.innerHTML = '<p>A corrigir. Na primeira vez carrega o Python, cerca de 6 MB...</p>';
+  let pontos = 0, porCorrigir = 0;
+  for(const [i, p] of t.perguntas.entries()){
+    const r = minhas[p.chave], caixa = document.getElementById('c' + i);
+    let parte = 0, html = '';
+    if(p.tipo === 'quiz'){
+      parte = r === p.q.c ? 1 : 0;
+      document.getElementsByName('r' + i).forEach(x => {
+        if(+x.value === p.q.c) x.parentElement.classList.add('certa');
+        else if(x.checked) x.parentElement.classList.add('errada');
+      });
+      html = `<p>${emLinha(p.q.e)}</p>`;
+    } else if(p.tipo === 'saida'){
+      parte = normalizar(r || '') === normalizar(p.s.r) ? 1 : 0;
+      html = (parte ? '' : `<p>O programa mostra:</p><div class="saida" style="margin-top:0">${esc(p.s.r)}</div>`) + `<p>${emLinha(p.s.e)}</p>`;
+    } else if(p.l.exercicio.soLocal) parte = r ? 1 : 0;
+    else if(r !== undefined && r.trim() !== p.l.exercicio.inicio.trim()){
+      const ex = p.l.exercicio;
+      try{
+        const x = await correrTestes({ ...(ex.apoio || {}), [ex.ficheiro]: r, [nomeTestes(ex)]: ex.testes }, nomeTestes(ex));
+        parte = x.erro || !x.resultados.length ? 0 : x.resultados.filter(y => y.ok).length / x.resultados.length;
+        html = linhasResultado(x);
+      }catch(e){ parte = null; porCorrigir++; html = `<p class="mau">Ficou por corrigir. ${esc(e.message)}</p>`; }
+    }
+    // o aluno pode ter mudado de página enquanto o Python corria
+    if(!caixa.isConnected) return;
+    if(parte !== null){
+      pontos += parte * p.cotacao;
+      html = `<p class="veredicto ${parte === 1 ? 'ok">Certo' : parte ? '">Em parte' : 'mau">Errado'}: ${valores(parte * p.cotacao)} em ${valores(p.cotacao)}</p>` + html;
+    }
+    if(p.tipo === 'ex') html += `<p><a href="#/l/${p.l.id}">Rever a aula ${p.l.id}</a></p>`;
+    caixa.innerHTML = html;
+  }
+  nota.innerHTML = `<p class="nota">${valores(pontos)} em 20</p>
+    <p>${porCorrigir ? `${plural(porCorrigir, 'exercício ficou', 'exercícios ficaram')} por corrigir e não ${porCorrigir === 1 ? 'conta' : 'contam'} nesta nota. ` : ''}A correção está por baixo de cada pergunta.</p>
+    <p><button class="btn claro" id="alterar">Alterar respostas e corrigir de novo</button></p>`;
+  document.getElementById('alterar').onclick = () => { porLink = true; rotear(); };
+}
+
+function imprimirTeste(versoes, ns, codigo, correcao){
+  document.getElementById('folhas').innerHTML = versoes.map(t => `<section class="folha">
+    <h1>${correcao ? 'Correção' : 'Teste de Python'}${versoes.length > 1 ? ', versão ' + t.letra : ''}</h1>
+    <p>${esc(listaMaterias(ns))}<br>Código ${esc(codigo)}</p>
+    ${correcao ? '' : '<p>Nome: ______________________________________  Data: ______________</p>'}
+    ${t.perguntas.map((p, i) => '<article>' + (() => {
+      const cab = `<h2>${i + 1}. ${NOMES_TIPO[p.tipo]} <small>(${valores(p.cotacao)})</small></h2>`;
+      if(p.tipo === 'quiz'){
+        const ordem = opcoesDe(p, t.letra);
+        return cab + (correcao
+          ? `<p><b>${LETRAS[ordem.indexOf(p.q.c)]}.</b> ${emLinha(p.q.o[p.q.c])}</p><p>${emLinha(p.q.e)}</p>`
+          : `<p>${emLinha(p.q.p)}</p><ol type="A">${ordem.map(o => `<li>${emLinha(p.q.o[o])}</li>`).join('')}</ol>`);
+      }
+      if(p.tipo === 'saida') return cab + (correcao
+        ? `<pre>${esc(p.s.r)}</pre><p>${emLinha(p.s.e)}</p>`
+        : `<pre>${esc(p.s.codigo)}</pre><div class="espaco"></div>`);
+      const ex = p.l.exercicio;
+      return cab + (correcao
+        ? `<p>Exercício da aula ${p.l.id}. A resposta está certa se passar nestes testes:</p><pre>${esc(ex.testes)}</pre>`
+        : `<p>${emLinha(ex.enunciado)}</p>${Object.entries(ex.apoio || {}).map(([nome, c]) => `<p>Ficheiro de apoio <code>${esc(nome)}</code>:</p><pre>${esc(c)}</pre>`).join('')}
+           <p>Começa assim:</p><pre>${esc(ex.inicio.trim())}</pre><div class="espaco grande"></div>`);
+    })() + '</article>').join('')}</section>`).join('');
+  document.body.classList.add('a-imprimir');
+  window.addEventListener('afterprint', () => document.body.classList.remove('a-imprimir'), { once: true });
+  window.print();
+}
+
 function vistaPercurso(){
   const t = prontas().length, f = prontas().filter(l => feitas[l.id]).length;
   document.getElementById('sub').textContent = `${f} de ${t} aulas concluídas`;
@@ -1119,7 +1426,7 @@ function vistaPercurso(){
   document.getElementById('limpar').onclick = () => {
     if(confirm('Apagar o progresso guardado neste dispositivo?')){
       feitas = {}; guarda('feitas', {});
-      try{ Object.keys(localStorage).filter(k => k.startsWith(CH + 'passos:')).forEach(k => localStorage.removeItem(k)); }catch(e){}
+      try{ Object.keys(localStorage).filter(k => k.startsWith(CH + 'passos:') || k === CH + 'teste').forEach(k => localStorage.removeItem(k)); }catch(e){}
       pintarBarra(); vistaPercurso();
     }
   };
@@ -1147,6 +1454,7 @@ function vistaAjuda(seccao){
     <ul>
       <li><b>Curso</b> é a lista de todas as aulas. Em cima, um botão leva-te sempre à aula onde ficaste.</li>
       <li><b>Praticar</b> junta todos os exercícios, para quando quiseres rever.</li>
+      <li><b>Testes</b> gera testes com as matérias que escolheres, em uma ou várias versões, para fazer no site ou imprimir.</li>
       <li><b>Percurso</b> mostra quanto já fizeste.</li>
       <li>No fim de cada aula, <b>Concluir e seguir</b> guarda o progresso e abre a seguinte.</li>
     </ul>
@@ -1237,16 +1545,7 @@ function ligarBotoes(l){
 
   const ed = document.getElementById('editor');
   if(ed){
-    // teclado auxiliar: os telemóveis não têm tab nem estes símbolos à mão
-    const teclas = ['    ', ':', '(', ')', '[', ']', '{', '}', '"', '_', '=', '#'];
-    document.getElementById('teclas').innerHTML = teclas.map(t =>
-      `<button data-t="${t === '    ' ? 'IND' : esc(t)}">${t === '    ' ? '→|' : esc(t)}</button>`).join('');
-    document.querySelectorAll('#teclas button').forEach(b => {
-      b.onclick = () => inserir(ed, b.dataset.t === 'IND' ? '    ' : b.dataset.t);
-    });
-    ed.addEventListener('keydown', e => {
-      if(e.key === 'Tab'){ e.preventDefault(); inserir(ed, '    '); }
-    });
+    ligarEditor(ed, document.getElementById('teclas'));
     document.getElementById('testar').onclick = async ev => {
       const res = document.getElementById('res');
       const ex = l.exercicio;
@@ -1254,12 +1553,8 @@ function ligarBotoes(l){
       ev.target.disabled = true;
       try{
         const r = await correrTestes({ ...(ex.apoio || {}), [ex.ficheiro]: ed.value, [nomeTestes(ex)]: ex.testes }, nomeTestes(ex));
-        const linhas = r.resultados.map(x =>
-          `<div class="${x.ok ? 'ok' : 'mau'}">${x.ok ? '✓' : '✗'} ${esc(x.nome)}</div>` +
-          (x.detalhe && !x.ok ? `<pre>${esc(x.detalhe)}</pre>` : '')).join('');
         const passou = !r.erro && r.resultados.length > 0 && r.resultados.every(x => x.ok);
-        res.innerHTML = linhas +
-          (r.erro ? `<div class="mau">Os testes nem chegaram a correr:</div><pre>${esc(r.erro)}</pre>` : '') +
+        res.innerHTML = linhasResultado(r) +
           (r.saida ? `<pre style="padding:8px 0;font-size:16px">${esc(r.saida)}</pre>` : '') +
           (passou ? '<div class="ok" style="margin-top:8px">Todos os testes passam. Agora passa a solução para o teu editor e corre-os lá.</div>' : '');
       }catch(e){ res.innerHTML = `<div class="mau">${esc(e.message)}</div>`; }
@@ -1281,11 +1576,29 @@ function ligarBotoes(l){
     };
   });
 }
+const linhasResultado = r => r.resultados.map(x =>
+  `<div class="${x.ok ? 'ok' : 'mau'}">${x.ok ? '✓' : '✗'} ${esc(x.nome)}</div>` +
+  (x.detalhe && !x.ok ? `<pre>${esc(x.detalhe)}</pre>` : '')).join('') +
+  (r.erro ? `<div class="mau">Os testes nem chegaram a correr:</div><pre>${esc(r.erro)}</pre>` : '');
+
+// teclado auxiliar: os telemóveis não têm tab nem estes símbolos à mão
+function ligarEditor(ed, barra){
+  const teclas = ['    ', ':', '(', ')', '[', ']', '{', '}', '"', '_', '=', '#'];
+  barra.innerHTML = teclas.map(t =>
+    `<button data-t="${t === '    ' ? 'IND' : esc(t)}">${t === '    ' ? '→|' : esc(t)}</button>`).join('');
+  barra.querySelectorAll('button').forEach(b => {
+    b.onclick = () => inserir(ed, b.dataset.t === 'IND' ? '    ' : b.dataset.t);
+  });
+  ed.addEventListener('keydown', e => {
+    if(e.key === 'Tab'){ e.preventDefault(); inserir(ed, '    '); }
+  });
+}
 function inserir(ed, txt){
   const i = ed.selectionStart, f = ed.selectionEnd;
   ed.value = ed.value.slice(0, i) + txt + ed.value.slice(f);
   ed.selectionStart = ed.selectionEnd = i + txt.length;
   ed.focus();
+  ed.dispatchEvent(new Event('input'));
 }
 
 /* ---------- rotas ---------- */
@@ -1311,6 +1624,10 @@ function rotear(){
   if(p[0] === 'm'){ vistaModulo(p[1]); marg.textContent = p[1] || 'py'; }
   else if(p[0] === 'l'){ vistaLicao(p[1]); marg.textContent = p[1] || 'py'; if(p[2] === 'exercicio') ancora = 'ex'; }
   else if(p[0] === 'praticar'){ vistaPraticar(); marg.textContent = 'ex'; aba = 'praticar'; }
+  else if(p[0] === 'testes'){
+    if(p.length > 1) vistaTeste(p[1], p[2], p[3], p[4]); else vistaTestes();
+    marg.textContent = p[4] || 'T'; aba = 'testes';
+  }
   else if(p[0] === 'percurso'){ vistaPercurso(); marg.textContent = '%'; aba = 'percurso'; }
   else if(p[0] === 'ajuda'){ vistaAjuda(); marg.textContent = '?'; aba = 'ajuda'; ancora = p[1] || ''; }
   else if(p[0] === ''){ vistaIndice(); marg.textContent = 'py'; }
