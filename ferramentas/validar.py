@@ -6,13 +6,18 @@ Para cada exercício, confirma que:
   3. o corredor do browser dá o mesmo veredicto nos dois casos (exceto exercícios só locais);
   4. o nome do ficheiro é único no curso e não tapa um módulo da biblioteca padrão.
 
+Confirma também que as pistas apontam para exercícios que existem e que os exemplos que o site manda
+escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha.
+
 Uso, na raiz do repositório:
     python -m pip install pytest
     python ferramentas/validar.py            # tudo
     python ferramentas/validar.py 4.3 6.1    # só estes exercícios
 """
 
+import codeop
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -38,6 +43,34 @@ def exercicios(curso):
         for licao in modulo["licoes"]:
             if licao.get("exercicio"):
                 yield licao["id"], pasta, licao["exercicio"]
+
+
+def recusado_no_repl(codigo):
+    """Escreve o exemplo no REPL, uma linha de cada vez. Devolve o erro de sintaxe, ou None se for aceite."""
+    compilar = codeop.CommandCompiler()
+    pendente = []
+    for linha in [*codigo.split("\n"), ""]:
+        pendente.append(linha)
+        try:
+            if compilar("\n".join(pendente), "<exemplo>", "single") is not None:
+                pendente = []
+        except (SyntaxError, ValueError) as erro:
+            return str(erro)
+    return None
+
+
+def problemas_nos_textos(curso):
+    com_exercicio = {id_ for id_, _, _ in exercicios(curso)}
+    for id_ in curso["pistas"]:
+        if id_ not in com_exercicio:
+            yield f"{id_}: há pistas para uma aula sem exercício"
+    for modulo in curso["modulos"]:
+        for licao in modulo["licoes"]:
+            for tipo, conteudo in licao["blocos"]:
+                # o mesmo critério do ondeEscrever, no index.html
+                if tipo == "py" and not re.search(r"^[ \t]+\S", conteudo, re.MULTILINE):
+                    if erro := recusado_no_repl(conteudo):
+                        yield f"{licao['id']}: o REPL recusa um exemplo: {erro}"
 
 
 def nome_testes(ex):
@@ -72,7 +105,7 @@ def corredor_passa(dir_, ex, corredor):
 
 def main(pedidos):
     curso, corredor = carregar()
-    problemas = []
+    problemas = list(problemas_nos_textos(curso))
     vistos = {}
     padrao = set(sys.stdlib_module_names) | {"pytest", "requests", "httpx", "fastapi", "pydantic", "sqlalchemy"}
     todos = list(exercicios(curso))

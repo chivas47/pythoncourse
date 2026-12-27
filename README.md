@@ -16,7 +16,9 @@ A explicação lê-se no site; o trabalho faz-se no computador do aluno, como nu
 No fim, o caderno é um repositório com mais de cem exercícios testados e um histórico de commits, e
 `python -m pytest` na raiz corre a suite inteira.
 
-Os exemplos das aulas são para o aluno escrever no REPL e prever o resultado; o botão só mostra a resposta.
+Os exemplos das aulas são para o aluno escrever e prever o resultado; o botão só mostra a resposta. O site diz
+onde escrever cada um: no REPL, ou em `rascunho.py` quando o exemplo tem blocos indentados, que no REPL dão erro.
+Cada exemplo tem de correr sozinho.
 Cada exercício tem também, escondida, uma verificação no browser (Pyodide), para quando o aluno não tem o
 computador à mão. Corre os mesmos ficheiros de testes com um pequeno corredor compatível com pytest, embutido
 no `index.html`. Os exercícios marcados `soLocal` (threads e asyncio) não têm essa verificação.
@@ -39,6 +41,7 @@ São 130 aulas e 124 exercícios. As restantes aulas (preparação da máquina, 
 ```
 index.html               o site: vistas, rotina dos exercícios e o corredor de testes do browser
 curso/indice.js          fases, pasta de trabalho e a partir de que aula entram o git e o ruff na rotina
+curso/ajuda.js           glossário e pistas dos exercícios (módulos 1 a 11)
 curso/mNN.js             um ficheiro por módulo
 ferramentas/validar.py   valida todos os exercícios
 ferramentas/exportar.js  lê o curso como o browser o lê (usado pelo validar.py)
@@ -58,7 +61,7 @@ Cada módulo é um `CURSO.modulos.push({...})` no seu ficheiro. Um módulo novo 
     ["h", "subtítulo"],
     ["lista", ["item", "item"]],
     ["code", "só para ler"],
-    ["py", "exemplo para o aluno escrever no REPL"],
+    ["py", "exemplo para o aluno escrever, que corre sozinho"],
     ["obra", "como isto aparece no trabalho"],
     ["aviso", "erro comum"]
   ],

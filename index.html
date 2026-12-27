@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBFAF7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --papel:#FBFAF7;
@@ -55,15 +55,15 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--caix
 
 /* cabeçalho */
 header{padding:26px 20px 18px var(--rail);position:relative}
-.mini{font-family:"IBM Plex Sans";font-size:16px;color:var(--suave);margin:0 0 4px}
+.mini{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;color:var(--suave);margin:0 0 4px}
 .marca{display:flex;align-items:baseline;gap:10px}
 .marca b{font-weight:600}
 .n-margem{position:absolute;left:0;width:var(--rail);text-align:center;
-  font-family:"IBM Plex Mono";font-size:16px;color:var(--margem);padding-top:4px}
+  font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--margem);padding-top:4px}
 
 
 /* botões */
-button{font-family:"IBM Plex Sans";font-size:17px;cursor:pointer}
+button{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;cursor:pointer}
 .btn{background:var(--tinta);color:var(--papel);border:1px solid var(--tinta);
   padding:11px 18px;min-height:46px}
 .btn:active{transform:translateY(1px)}
@@ -73,19 +73,19 @@ button{font-family:"IBM Plex Sans";font-size:17px;cursor:pointer}
 /* blocos de conteúdo */
 .bloco-code{position:relative;background:var(--caixa);border-left:2px solid var(--tinta);
   margin:0 0 20px;overflow-x:auto}
-pre{margin:0;padding:14px 14px 14px 16px;font-family:"IBM Plex Mono";font-size:17px;line-height:1.55}
+pre{margin:0;padding:14px 14px 14px 16px;font-family:"IBM Plex Mono",monospace;font-size:17px;line-height:1.55}
 .k{color:#8A3FA0;font-style:normal;font-weight:500}
 .s{color:var(--verde);font-style:normal}
 .c{color:var(--suave);font-style:italic}
 .nm{color:#9A5B18;font-style:normal}
 .acoes{display:flex;gap:8px;padding:0 0 20px}
 .saida{border-left:2px solid var(--verde);background:#fff;padding:10px 14px;margin:-14px 0 20px;
-  font-family:"IBM Plex Mono";font-size:16px;white-space:pre-wrap}
+  font-family:"IBM Plex Mono",monospace;font-size:16px;white-space:pre-wrap}
 .saida.mau{border-color:var(--margem)}
 .obra{background:linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
   padding:2px 0;margin:0 0 20px;max-width:64ch}
 .aviso{border-left:2px solid var(--margem);padding:2px 0 2px 14px;margin:0 0 20px;max-width:64ch;color:var(--tinta)}
-.rotulo{font-family:"IBM Plex Sans";font-size:16px;color:var(--suave);display:block}
+.rotulo{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;color:var(--suave);display:block}
 ul{padding-left:22px;max-width:66ch}li{margin-bottom:8px}
 
 /* índice */
@@ -93,43 +93,45 @@ ul{padding-left:22px;max-width:66ch}li{margin-bottom:8px}
 .fase-cab{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--tinta);padding-bottom:6px}
 .fase-cab h2{margin:0}
 .mod{display:block;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--linha);position:relative}
-.mod b{font-family:"IBM Plex Sans";font-weight:500;font-size:19px}
-.mod span{display:block;color:var(--suave);font-size:17px;font-family:"IBM Plex Sans"}
+.mod b{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:500;font-size:19px}
+.mod span{display:block;color:var(--suave);font-size:17px;font-family:"IBM Plex Sans",system-ui,sans-serif}
 .mod .num{position:absolute;left:calc(-1 * var(--rail));width:var(--rail);text-align:center;
-  font-family:"IBM Plex Mono";color:var(--margem);font-size:16px}
+  font-family:"IBM Plex Mono",monospace;color:var(--margem);font-size:16px}
 .mod .tick{position:absolute;left:calc(-1 * var(--rail));width:var(--rail);text-align:center;color:var(--verde)}
 
 /* lições */
 .licao{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linha);text-decoration:none}
-.licao .id{font-family:"IBM Plex Mono";font-size:16px;color:var(--margem);min-width:34px}
-.licao .tt{font-family:"IBM Plex Sans";font-size:18px}
-.licao .dur{margin-left:auto;font-family:"IBM Plex Mono";font-size:16px;color:var(--suave)}
+.licao .id{font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--margem);min-width:34px}
+.licao .tt{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:18px}
+.licao .dur{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--suave)}
 .esboco{opacity:.55}
 
 /* exercício */
 .ex{border:1px solid var(--tinta);background:#fff;margin:24px 0}
-.ex-cab{padding:12px 14px;border-bottom:1px solid var(--linha);font-family:"IBM Plex Sans";font-size:17px}
+.ex-cab{padding:12px 14px;border-bottom:1px solid var(--linha);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px}
 .ex-corpo{padding:14px}
 textarea{width:100%;min-height:200px;border:1px solid var(--linha);background:var(--caixa);
-  font-family:"IBM Plex Mono";font-size:17px;line-height:1.55;padding:12px;resize:vertical;color:var(--tinta)}
+  font-family:"IBM Plex Mono",monospace;font-size:17px;line-height:1.55;padding:12px;resize:vertical;color:var(--tinta)}
 .teclas{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
 .teclas button{border:1px solid var(--linha);background:#fff;min-width:44px;min-height:42px;
-  font-family:"IBM Plex Mono";font-size:17px}
-.res{margin-top:12px;font-family:"IBM Plex Sans";font-size:17px}
+  font-family:"IBM Plex Mono",monospace;font-size:17px}
+.res{margin-top:12px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px}
 .res div{display:flex;gap:8px;padding:4px 0}
 .ok{color:var(--verde)}.mau{color:var(--margem)}
 
 /* quiz */
 .quiz{border-top:1px solid var(--tinta);padding-top:16px;margin-top:30px}
 .opc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--linha);
-  padding:12px 14px;margin-bottom:8px;font-size:18px;font-family:"IBM Plex Sans"}
+  padding:12px 14px;margin-bottom:8px;font-size:18px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.opc{color:var(--tinta)}
+.opc[disabled]{cursor:default}
 .opc.certa{border-color:var(--verde);background:#F1F7F3}
 .opc.errada{border-color:var(--margem);background:#FBF1EF}
 
 /* navegação inferior */
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--papel);
   border-top:1px solid var(--tinta);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:12px 4px;text-decoration:none;font-family:"IBM Plex Sans";font-size:17px;color:var(--suave)}
+nav a{flex:1;text-align:center;padding:12px 4px;text-decoration:none;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;color:var(--suave)}
 nav a.on{color:var(--tinta);box-shadow:inset 0 3px 0 var(--margem)}
 .progresso{height:3px;background:var(--linha);margin:10px 0 0;max-width:660px}
 .progresso i{display:block;height:3px;background:var(--margem)}
@@ -145,58 +147,97 @@ nav a.on{color:var(--tinta);box-shadow:inset 0 3px 0 var(--margem)}
 /* terminal da página inicial */
 .terminal{background:#16233B;color:#E8ECF3;border:1px solid var(--tinta);margin:8px 0 26px;max-width:660px}
 .terminal-topo{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #2C3B57;
-  font-family:"IBM Plex Sans";font-size:15px;color:#A9B3C4}
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;color:#A9B3C4}
 .terminal pre{color:#E8ECF3;font-size:16px;white-space:pre-wrap;word-break:break-word}
 .terminal .ok{color:#7FD4A4}
 .terminal .p{color:#F4A38F}
 
 /* exemplos: prever antes de ver */
-.prever{font-family:"IBM Plex Sans";font-size:15px;color:var(--suave);margin:-12px 0 6px}
+.prever{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;color:var(--suave);margin:-12px 0 6px}
 
 /* exercício */
 .ex-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ex-cab .pasta{font-family:"IBM Plex Mono";color:var(--suave);font-size:16px}
-.ficheiro{font-family:"IBM Plex Mono";font-size:17px;font-weight:500;margin:22px 0 6px;display:flex;
+.ex-cab .pasta{font-family:"IBM Plex Mono",monospace;color:var(--suave);font-size:16px}
+.ficheiro{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:500;margin:22px 0 6px;display:flex;
   flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.ficheiro small{font-family:"IBM Plex Sans";font-weight:400;color:var(--suave);font-size:15px}
+.ficheiro small{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:400;color:var(--suave);font-size:15px}
 .ex .bloco-code{margin-bottom:8px}
 .ex .acoes{padding:0 0 8px}
 .btn.peq{padding:7px 12px;min-height:40px;font-size:16px}
 details{margin:6px 0 10px}
-summary{cursor:pointer;font-family:"IBM Plex Sans";font-size:17px;padding:6px 0;color:var(--tinta)}
+summary{cursor:pointer;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;padding:6px 0;color:var(--tinta)}
 summary::marker{color:var(--margem)}
 .rotina{list-style:none;padding:0;margin:8px 0 18px;max-width:none}
 .rotina li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--linha);margin:0}
 .rotina input{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--verde)}
-.rotina label{font-family:"IBM Plex Sans";font-size:17px;line-height:1.5}
+.rotina label{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}
 .rotina code{overflow-wrap:anywhere}
 .fallback{border-top:1px dashed var(--linha);margin-top:18px;padding-top:6px}
-.fallback p{font-family:"IBM Plex Sans";font-size:16px;color:var(--suave)}
+.fallback p{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;color:var(--suave)}
 .tarefa .ex-cab{background:var(--caixa)}
 .res pre{white-space:pre-wrap;margin:0 0 4px 22px;padding:0;font-size:15px;color:var(--suave)}
-h3{font-family:"IBM Plex Sans";font-size:19px;font-weight:600;margin:24px 0 8px}
-p code,li code,.opc code{overflow-wrap:anywhere}
+h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:19px;font-weight:600;margin:24px 0 8px}
+p code,li code,.opc code,.ficheiro,.ex-cab .pasta,.licao .tt,h1,h2,dt,dd{overflow-wrap:anywhere}
+
+/* saber onde se está e o que fazer a seguir */
+a.btn{display:inline-block;text-decoration:none;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.35}
+.agora{border:2px solid var(--tinta);background:#fff;padding:18px;margin:8px 0 26px;max-width:660px}
+.agora h2{margin:0 0 6px}
+.agora p{margin-bottom:14px}
+.agora .btn{margin:0 8px 6px 0}
+.passos-inicio{padding-left:24px;max-width:66ch}
+.passos-inicio li{margin-bottom:8px}
+.trilho{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;color:var(--suave);margin:0 0 10px;max-width:none}
+.seguir{border-top:1px solid var(--tinta);margin-top:34px;padding-top:20px}
+.vizinhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;hyphens:auto;gap:12px;margin-top:18px}
+.vizinhas a{border:1px solid var(--linha);background:#fff;padding:12px 14px;text-decoration:none;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.35}
+.vizinhas a:hover{border-color:var(--tinta)}
+.vizinhas small{display:block;color:var(--suave);font-size:15px;margin-bottom:2px}
+.vizinhas .dir{text-align:right;grid-column:2}
+.mod .conta{color:var(--verde);font-size:16px}
+.licao.a-seguir{background:var(--marcador)}
+.so{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;margin:0 0 8px}
+.so .btn.on{background:var(--tinta);color:var(--papel)}
+.palavras{background:#fff;border:1px solid var(--linha);padding:6px 14px;margin:0 0 22px;max-width:66ch}
+dl{margin:0;max-width:66ch}
+dt{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:17px;margin-top:10px}
+dd{margin:0 0 10px;font-size:17px;line-height:1.5}
+#procurar{width:100%;max-width:420px;padding:11px 12px;font-size:17px;border:1px solid var(--tinta);background:#fff;color:var(--tinta);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.veredicto{font-weight:600}
+h1:focus{outline:none}
+header.curto{padding-bottom:6px}
+header.curto h1,header.curto #sub{display:none}
+@media (max-width:899px){nav a{font-size:16px}}
+@media (min-width:900px){
+  nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--tinta);padding:0 0 0 var(--rail)}
+  nav a{flex:none;padding:12px 22px}
+  nav a.on{box-shadow:inset 0 -3px 0 var(--margem)}
+  body{padding-top:50px}
+}
 </style>
 </head>
 <body>
+<noscript><p style="padding:20px">Este curso precisa de JavaScript. Ativa-o nas definições do browser e recarrega a página.</p></noscript>
 
-<header>
+<header id="cabeca">
   <div class="n-margem" id="marg">py</div>
   <p class="mini">Caderno de exercícios</p>
-  <div class="marca"><h1>Python até ao primeiro emprego</h1></div>
+  <div class="marca"><h1 id="titulo-site">Python até ao primeiro emprego</h1></div>
   <p class="mini" id="sub">Do primeiro comando no terminal ao primeiro emprego.</p>
   <div class="progresso"><i id="barra" style="width:0"></i></div>
 </header>
 
 <main class="pag" id="app"></main>
 
-<nav>
+<nav aria-label="Principal">
   <a href="#/" id="nav-curso">Curso</a>
   <a href="#/praticar" id="nav-praticar">Praticar</a>
   <a href="#/percurso" id="nav-percurso">Percurso</a>
+  <a href="#/ajuda" id="nav-ajuda">Ajuda</a>
 </nav>
 
 <script src="curso/indice.js"></script>
+<script src="curso/ajuda.js"></script>
 <script src="curso/m01.js"></script>
 <script src="curso/m02.js"></script>
 <script src="curso/m03.js"></script>
@@ -654,6 +695,8 @@ def correr_testes(pasta, ficheiro_testes):
 <script>
 const PYV = "0.27.2"; // versão do motor de Python; para atualizar, muda só aqui
 const app = document.getElementById('app');
+if(!window.CURSO || !CURSO.modulos.length || !CURSO.glossario)
+  app.innerHTML = '<p class="aviso">O curso não carregou por completo. Verifica a ligação à internet e recarrega a página.</p>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- memória local ---------- */
@@ -684,9 +727,20 @@ if(le('versao', 1) < 2){
   feitas = novas; guarda('feitas', feitas); guarda('versao', 2);
 }
 const marcar = id => { feitas[id] = true; guarda('feitas', feitas); pintarBarra(); };
+const desmarcar = id => { delete feitas[id]; guarda('feitas', feitas); pintarBarra(); };
+
+// Windows ou macOS/Linux: adivinha-se pelo browser e o aluno pode trocar. Muda os comandos da rotina.
+let sistema = le('so', /Win/i.test(navigator.userAgent) ? 'win' : 'unix');
+const comandoAtivar = () => sistema === 'win' ? '.venv\\Scripts\\activate' : 'source .venv/bin/activate';
+const comandoPython = () => sistema === 'win' ? 'py' : 'python3';
 
 const todasLicoes = () => CURSO.modulos.flatMap(m => m.licoes.map(l => ({...l, mod:m})));
 const prontas = () => todasLicoes().filter(l => l.estado === 'pronta');
+// a aula onde o aluno vai: a primeira por concluir a seguir à última concluída; se não houver, a primeira que ficou para trás
+function aulaAtual(){
+  const todas = prontas(), ultima = todas.reduce((u, l, i) => feitas[l.id] ? i : u, -1);
+  return todas.slice(ultima + 1).find(l => !feitas[l.id]) || todas.find(l => !feitas[l.id]);
+}
 const posicao = id => todasLicoes().findIndex(l => l.id === id);
 function pintarBarra(){
   const t = prontas().length || 1;
@@ -758,10 +812,17 @@ async function correrTestes(ficheiros, ficheiroTestes){
 /* ---------- blocos ---------- */
 let contador = 0;
 const novoId = () => 'c' + (++contador);
+// No REPL, um bloco indentado só acaba com uma linha vazia, e as linhas vazias dentro de uma classe cortam-na a meio.
+// Por isso os exemplos com blocos escrevem-se num ficheiro.
+function ondeEscrever(codigo){
+  return /^[ \t]+\S/m.test(codigo)
+    ? 'Escreve-o no ficheiro <code>rascunho.py</code> e prevê o resultado. Guarda, corre <code>python rascunho.py</code> no terminal e confirma.'
+    : 'Escreve-o no REPL, uma linha de cada vez, e prevê o resultado. Depois confirma.';
+}
 function blocoCode(codigo, corrivel){
   const id = novoId();
   return `<div class="bloco-code"><pre id="${id}">${realce(codigo)}</pre></div>` +
-    (corrivel ? `<p class="prever">Escreve-o no teu REPL e prevê o resultado. Depois confirma.</p>
+    (corrivel ? `<p class="prever">${ondeEscrever(codigo)}</p>
        <div class="acoes"><button class="btn claro peq" data-correr="${id}">Ver o resultado</button></div>
        <div class="saida" id="s-${id}" hidden></div>` : '');
 }
@@ -769,7 +830,7 @@ function renderBlocos(blocos){
   return blocos.map(b => {
     const [t, v] = b;
     if(t === 'p') return `<p>${emLinha(v)}</p>`;
-    if(t === 'h') return `<h2>${esc(v)}</h2>`;
+    if(t === 'h') return `<h2>${emLinha(v)}</h2>`;
     if(t === 'lista') return `<ul>${v.map(i => `<li>${emLinha(i)}</li>`).join('')}</ul>`;
     if(t === 'code') return blocoCode(v, false);
     if(t === 'py') return blocoCode(v, true);
@@ -780,43 +841,87 @@ function renderBlocos(blocos){
 }
 
 /* ---------- vistas ---------- */
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 function vistaIndice(){
   document.getElementById('sub').textContent =
     `${CURSO.modulos.length} módulos, ${prontas().length} aulas. Lês aqui, programas no teu computador.`;
-  const terminal = `
-   <div class="terminal">
-     <div class="terminal-topo"><span>o teu terminal, a meio do curso</span><span>caderno-python</span></div>
-     <pre><span class="p">$</span> python -m pytest m04/test_notas.py
-....                                      [100%]
-<span class="ok">4 passed in 0.02s</span>
-<span class="p">$</span> git commit -m "Resolver o exercício 4.3"</pre>
-   </div>
-   <p>Cada aula tem uma parte para ler aqui e uma parte para fazer no teu computador: crias o ficheiro no editor,
-   corres os testes no terminal e guardas o trabalho no git. É a mesma rotina que vais ter numa equipa,
-   repetida em cada exercício até deixar de custar.</p>`;
+  const nFeitas = prontas().filter(l => feitas[l.id]).length, atual = aulaAtual(), primeira = prontas()[0];
+  let agora;
+  if(!atual) agora = `<h2>Chegaste ao fim do curso</h2><p>Concluíste as ${nFeitas} aulas.</p><a class="btn" href="#/percurso">Ver o que mostrar a quem recruta</a>`;
+  else if(!nFeitas) agora = `<h2>Nunca programaste? Começa aqui</h2>
+    <p>Não precisas de saber nada nem de ter nada instalado. A primeira aula demora ${primeira.min} minutos e é quase só ler.</p>
+    <a class="btn" href="#/l/${primeira.id}">Começar a aula ${primeira.id}</a>
+    <a class="btn claro" href="#/ajuda">Como funciona o curso</a>`;
+  else agora = `<h2>Continua onde ficaste</h2>
+    <p>${esc(atual.id)} ${esc(atual.titulo)}. ${plural(nFeitas, 'aula concluída', 'aulas concluídas')} de ${prontas().length}.</p>
+    <a class="btn" href="#/l/${atual.id}">Continuar na aula ${atual.id}</a>`;
+  const passos = nFeitas ? '' : `<h2>O que vais fazer em cada aula</h2>
+    <ol class="passos-inicio">
+      <li><b>Ler</b> a explicação aqui no site.</li>
+      <li><b>Experimentar</b> os exemplos no teu computador. As primeiras seis aulas ensinam-te a prepará-lo.</li>
+      <li><b>Responder</b> às perguntas rápidas do fim.</li>
+      <li><b>Fazer o exercício</b> ou a tarefa. Se ficares preso, há pistas.</li>
+      <li><b>Carregar em "Concluir e seguir"</b>, que te leva à aula seguinte.</li>
+    </ol>
+    <p>Segue as aulas por ordem: cada uma usa só o que as anteriores ensinaram.</p>`;
   const fases = CURSO.fases.map(f => {
     const mods = CURSO.modulos.filter(m => m.fase === f.id).map(m => {
-      const done = m.licoes.filter(l => l.estado === 'pronta' && feitas[l.id]).length;
-      const total = m.licoes.filter(l => l.estado === 'pronta').length;
-      const marca = total && done === total ? '<span class="tick">v</span>' : `<span class="num">${m.n}</span>`;
-      return `<a class="mod" href="#/m/${m.n}">${marca}<b>${esc(m.titulo)}</b><span>${esc(m.objetivo)}</span></a>`;
+      const aulas = m.licoes.filter(l => l.estado === 'pronta');
+      const done = aulas.filter(l => feitas[l.id]).length, total = aulas.length;
+      const marca = total && done === total ? '<span class="tick">✓</span>' : `<span class="num">${m.n}</span>`;
+      const conta = done ? `<span class="conta">${done} de ${plural(total, 'aula', 'aulas')}</span>` : `<span>${plural(total, 'aula', 'aulas')}</span>`;
+      return `<a class="mod" href="#/m/${m.n}">${marca}<b>${esc(m.titulo)}</b><span>${esc(m.objetivo)}</span>${conta}</a>`;
     }).join('');
     return `<section class="fase"><div class="fase-cab"><h2>${esc(f.nome)}</h2></div>
       <p class="mini" style="margin:8px 0 4px">${esc(f.nota)}</p>${mods}</section>`;
   }).join('');
-  app.innerHTML = terminal + fases;
+  app.innerHTML = `<section class="agora">${agora}</section>${passos}<h2 style="margin-top:40px">Todas as aulas</h2>${fases}`;
+}
+
+function vistaNaoExiste(){
+  app.innerHTML = `<h1>Esta página não existe</h1>
+    <p>O endereço pode estar mal escrito, ou a aula mudou de número.</p>
+    <p><a class="btn" href="#/">Ir para o início do curso</a></p>`;
 }
 
 function vistaModulo(n){
   const m = CURSO.modulos.find(x => x.n === +n);
-  if(!m) return vistaIndice();
-  document.getElementById('sub').textContent = m.objetivo;
-  app.innerHTML = `<p class="mini"><a href="#/">Voltar ao curso</a></p>
+  if(!m) return vistaNaoExiste();
+  const aulas = m.licoes.filter(l => l.estado === 'pronta');
+  const proxima = aulas.find(l => !feitas[l.id]), done = aulas.filter(l => feitas[l.id]).length;
+  const antes = CURSO.modulos.find(x => x.n === m.n - 1), depois = CURSO.modulos.find(x => x.n === m.n + 1);
+  app.innerHTML = `<p class="trilho"><a href="#/">Curso</a> › Módulo ${m.n}</p>
     <h1>${esc(m.titulo)}</h1><p>${esc(m.objetivo)}</p>` +
-    m.licoes.map(l => `<a class="licao ${l.estado === 'esboco' ? 'esboco' : ''}" href="#/l/${l.id}">
-      <span class="id">${feitas[l.id] ? 'v' : l.id}</span>
+    (proxima ? `<p><a class="btn" href="#/l/${proxima.id}">${done ? 'Continuar' : 'Começar'} na aula ${proxima.id}</a></p>`
+             : `<p class="ok">✓ Concluíste todas as aulas deste módulo.</p>`) +
+    m.licoes.map(l => `<a class="licao ${l.estado === 'esboco' ? 'esboco' : ''} ${l === proxima ? 'a-seguir' : ''}" href="#/l/${l.id}">
+      <span class="id">${feitas[l.id] ? '✓ ' : ''}${l.id}</span>
       <span class="tt">${esc(l.titulo)}<br><span class="mini">${esc(l.meta || '')}</span></span>
-      <span class="dur">${l.min}m</span></a>`).join('');
+      <span class="dur">${l.min}&nbsp;min</span></a>`).join('') +
+    `<div class="vizinhas">
+      ${antes ? `<a href="#/m/${antes.n}"><small>← Módulo anterior</small>${antes.n}. ${esc(antes.titulo)}</a>` : ''}
+      ${depois ? `<a class="dir" href="#/m/${depois.n}"><small>Módulo seguinte →</small>${depois.n}. ${esc(depois.titulo)}</a>` : ''}</div>`;
+}
+
+/* As palavras técnicas de uma aula. Cada uma aparece nas três primeiras aulas que a usam; depois já é conhecida. */
+let palavrasPorAula = null;
+function palavrasDe(id){
+  if(!palavrasPorAula){
+    palavrasPorAula = {};
+    const textos = prontas().map(l => [l.id, l.blocos.filter(b => b[0] !== 'code' && b[0] !== 'py').map(b => [].concat(b[1]).join(' ')).join(' ')]);
+    for(const [palavra, definicao, formas] of CURSO.glossario){
+      const todas = formas || [palavra];
+      const padrao = new RegExp('(?<![\\p{L}\\d_])(' + todas.map(f => f.replace(/[.]/g, '\\.')).join('|') + ')(?![\\p{L}\\d_])', todas.some(f => /[A-Z]/.test(f)) ? 'u' : 'iu');
+      textos.filter(([, t]) => padrao.test(t)).slice(0, 3).forEach(([aula]) => (palavrasPorAula[aula] ||= []).push([palavra, definicao]));
+    }
+  }
+  return palavrasPorAula[id] || [];
+}
+const definicoes = lst => `<dl>${lst.map(([p, d]) => `<dt>${esc(p)}</dt><dd>${emLinha(d)}</dd>`).join('')}</dl>`;
+function caixaPalavras(l){
+  const lst = palavrasDe(l.id);
+  return lst.length ? `<details class="palavras"><summary>Palavras técnicas desta aula (${lst.length})</summary>${definicoes(lst)}
+    <p class="mini"><a href="#/ajuda/glossario">Ver o glossário completo</a></p></details>` : '';
 }
 
 function vizinhas(l){
@@ -826,7 +931,7 @@ function vizinhas(l){
 
 function vistaLicao(id){
   const l = todasLicoes().find(x => x.id === id);
-  if(!l) return vistaIndice();
+  if(!l) return vistaNaoExiste();
   document.getElementById('sub').textContent = l.titulo;
   if(l.estado === 'esboco'){
     app.innerHTML = `<p class="mini"><a href="#/m/${l.mod.n}">Voltar ao módulo ${l.mod.n}</a></p>
@@ -835,19 +940,41 @@ function vistaLicao(id){
     return;
   }
   const [antes, depois] = vizinhas(l);
-  app.innerHTML = `<p class="mini"><a href="#/m/${l.mod.n}">Módulo ${l.mod.n}</a></p>
-    <h1>${esc(l.titulo)}</h1><p class="mini" style="margin-bottom:22px">${esc(l.meta)}</p>
+  const irmas = l.mod.licoes;
+  app.innerHTML = `<p class="trilho"><a href="#/">Curso</a> › <a href="#/m/${l.mod.n}">Módulo ${l.mod.n}: ${esc(l.mod.titulo)}</a><br>
+      Aula ${irmas.findIndex(x => x.id === l.id) + 1} de ${irmas.length} · cerca de ${l.min} minutos<span id="estado"></span></p>
+    <h1>${esc(l.titulo)}</h1><p class="mini" style="margin-bottom:22px">${emLinha(l.meta)}</p>
+    ${caixaPalavras(l)}
     ${renderBlocos(l.blocos)}
     ${l.quiz ? caixaQuiz(l) : ''}
     ${l.exercicio ? caixaExercicio(l) : ''}
     ${l.tarefa ? caixaTarefa(l) : ''}
-    <p style="margin-top:34px"><button class="btn" id="concluir">${feitas[l.id] ? 'Aula concluída' : 'Marcar como concluída'}</button></p>
-    <p class="mini" style="display:flex;justify-content:space-between;gap:12px;margin-top:26px">
-      <span>${antes ? `<a href="#/l/${antes.id}">${esc(antes.id)} ${esc(antes.titulo)}</a>` : ''}</span>
-      <span style="text-align:right">${depois ? `<a href="#/l/${depois.id}">${esc(depois.id)} ${esc(depois.titulo)}</a>` : ''}</span></p>`;
+    <div class="seguir">
+      <button class="btn" id="concluir"></button>
+      <button class="btn claro" id="desfazer">Marcar como por fazer</button>
+      <div class="vizinhas">
+        ${antes ? `<a href="#/l/${antes.id}"><small>← Aula anterior</small>${esc(antes.id)} ${esc(antes.titulo)}</a>` : ''}
+        ${depois ? `<a class="dir" href="#/l/${depois.id}"><small>Aula seguinte →</small>${esc(depois.id)} ${esc(depois.titulo)}</a>` : ''}
+      </div></div>`;
   ligarBotoes(l);
-  const b = document.getElementById('concluir');
-  b.onclick = () => { marcar(l.id); b.textContent = 'Aula concluída'; };
+  pintarEstado(l);
+  document.getElementById('concluir').onclick = () => {
+    marcar(l.id);
+    irPara(depois ? '#/l/' + depois.id : '#/percurso');
+  };
+  document.getElementById('desfazer').onclick = () => { desmarcar(l.id); pintarEstado(l); };
+}
+
+// tudo o que na página da aula depende de ela estar concluída
+function pintarEstado(l){
+  const feita = !!feitas[l.id], depois = vizinhas(l)[1];
+  document.getElementById('estado').innerHTML = feita ? ' · <span class="ok">✓ concluída</span>' : '';
+  document.getElementById('desfazer').hidden = !feita;
+  document.getElementById('concluir').textContent = depois
+    ? (feita ? `Seguir para a aula ${depois.id} →` : `Concluir e seguir para a aula ${depois.id} →`)
+    : (feita ? 'Ver o meu percurso →' : 'Concluir o curso →');
+  const passou = document.getElementById('passou');
+  if(passou) passou.textContent = feita ? '✓ Feito' : (l.exercicio ? 'Os testes passam no meu computador' : 'Fiz tudo');
 }
 
 /* A pasta de cada módulo dentro do caderno: m01, m02, ... */
@@ -858,14 +985,14 @@ const depoisDe = (l, id) => posicao(id) >= 0 && posicao(l.id) >= posicao(id);
 function passosRotina(l){
   const ex = l.exercicio, pasta = pastaDe(l), r = CURSO.rotina;
   const passos = [
-    `No terminal, entra em <code>${esc(CURSO.pasta)}</code> e ativa o ambiente: <code>source .venv/bin/activate</code> (no Windows: <code>.venv\\Scripts\\activate</code>).`,
-    `Cria a pasta <code>${pasta}</code> se ainda não existir e, lá dentro, o ficheiro <code>${esc(ex.ficheiro)}</code> no editor.`,
-    `Cria <code>${pasta}/${esc(nomeTestes(ex))}</code> com os testes, sem os alterar.` +
+    `Abre a pasta <code>${esc(CURSO.pasta)}</code> no VS Code (File, Open Folder) e abre o terminal dele (Terminal, New Terminal). Se a linha onde escreves não começar por <code>(.venv)</code>, ativa o ambiente: <code>${esc(comandoAtivar())}</code>.`,
+    `Na lista de ficheiros à esquerda, cria a pasta <code>${pasta}</code> se ainda não existir. Lá dentro, cria o ficheiro <code>${esc(ex.ficheiro)}</code> e cola o código inicial que está aqui em cima.`,
+    `Na mesma pasta, cria <code>${esc(nomeTestes(ex))}</code> e cola os testes, sem os alterar. Não precisas de os perceber.` +
       (ex.apoio ? ` Cria também ${Object.keys(ex.apoio).map(n => `<code>${pasta}/${esc(n)}</code>`).join(' e ')}.` : ''),
     ex.script
-      ? `Corre o programa e olha para o que ele faz: <code>python ${pasta}/${esc(ex.ficheiro)}</code>.`
-      : `Experimenta à mão antes dos testes: <code>python -i ${pasta}/${esc(ex.ficheiro)}</code> e chama as tuas funções no <code>&gt;&gt;&gt;</code>.`,
-    `Corre os testes até ficarem todos verdes: <code>python -m pytest ${pasta}/${esc(nomeTestes(ex))}</code>.`
+      ? `Escreve a tua solução em <code>${esc(ex.ficheiro)}</code>, guarda (Ctrl+S ou Cmd+S), corre o programa e olha para o que ele faz: <code>python ${pasta}/${esc(ex.ficheiro)}</code>.`
+      : `Escreve a tua solução em <code>${esc(ex.ficheiro)}</code> e guarda (Ctrl+S ou Cmd+S). Experimenta à mão antes dos testes: <code>python -i ${pasta}/${esc(ex.ficheiro)}</code> abre o <code>&gt;&gt;&gt;</code> com o teu ficheiro já carregado. Sai com <code>exit()</code>.`,
+    `Corre os testes: <code>python -m pytest ${pasta}/${esc(nomeTestes(ex))}</code>. Se disser <code>failed</code>, é normal: lê a linha com <code>E</code>, corrige, guarda e corre outra vez, até dizer só <code>passed</code>.`
   ];
   if(depoisDe(l, r.ruff)) passos.push(`Arruma antes de guardar: <code>ruff format ${pasta}</code> e <code>ruff check ${pasta}</code> sem avisos.`);
   if(depoisDe(l, r.git)) passos.push(`Guarda no git: <code>git add ${pasta}</code> e <code>git commit -m "Resolver o exercício ${esc(l.id)}"</code>.`);
@@ -884,7 +1011,7 @@ function blocoFicheiro(nome, papel, conteudo, aberto){
       <div class="acoes"><button class="btn claro peq" data-copiar="${id}">Copiar</button>
       <button class="btn claro peq" data-descarregar="${id}" data-nome="${esc(nome.split('/').pop())}">Descarregar</button></div>`;
   return `<p class="ficheiro">${esc(nome)} <small>${esc(papel)}</small></p>` +
-    (aberto ? corpo : `<details><summary>Ver o ficheiro</summary>${corpo}</details>`);
+    (aberto ? corpo : `<details><summary>Abrir para copiar ou descarregar</summary>${corpo}</details>`);
 }
 
 function caixaExercicio(l){
@@ -906,11 +1033,27 @@ function caixaExercicio(l){
       ${blocoFicheiro(`${pasta}/${ex.ficheiro}`, 'o teu código, começa assim', ex.inicio || '', true)}
       ${apoio}
       ${blocoFicheiro(`${pasta}/${nomeTestes(ex)}`, 'os testes, que não se alteram', ex.testes, false)}
-      <h3>A rotina</h3>
-      ${listaVerificavel(l, passosRotina(l))}
-      <button class="btn" id="passou">${feitas[l.id] ? 'Feito' : 'Os testes passam no meu computador'}</button>
+      <h3>O que fazer, passo a passo</h3>
+      <div class="so">O teu computador:
+        <button class="btn claro peq" data-so="win">Windows</button>
+        <button class="btn claro peq" data-so="unix">macOS ou Linux</button></div>
+      <div id="rotina">${listaVerificavel(l, passosRotina(l))}</div>
+      ${caixaPistas(l)}
+      <button class="btn" id="passou"></button>
       <div class="fallback">${recurso}</div>
     </div></div>`;
+}
+
+function caixaPistas(l){
+  const pistas = CURSO.pistas[l.id] || [];
+  return `<details><summary>Fiquei preso. E agora?</summary>
+    <ul>
+      <li>Lê outra vez o enunciado e diz, por palavras tuas, o que entra e o que tem de sair.</li>
+      <li>Se há um erro, lê a última linha dele. Os mais comuns estão explicados na <a href="#/ajuda/erros">Ajuda</a>.</li>
+      <li>Resolve só o primeiro teste. Depois o segundo.</li>
+      <li>Põe um <code>print</code> a meio para veres que valor tem cada variável.</li>
+    </ul>
+    ${pistas.map((p, i) => `<details><summary>Pista ${i + 1} de ${pistas.length}</summary><p>${emLinha(p)}</p></details>`).join('')}</details>`;
 }
 
 function caixaTarefa(l){
@@ -920,15 +1063,27 @@ function caixaTarefa(l){
     <div class="ex-corpo">
       <p style="margin-bottom:12px">${emLinha(t.enunciado)}</p>
       ${listaVerificavel(l, t.passos.map(emLinha))}
-      <button class="btn" id="passou">${feitas[l.id] ? 'Feito' : 'Fiz tudo'}</button>
+      <button class="btn" id="passou"></button>
     </div></div>`;
 }
 
+// Baralha as opções sempre da mesma maneira para cada pergunta, para a posição não denunciar a resposta.
+function ordemOpcoes(chave, n){
+  let h = 2166136261;
+  for(const c of chave) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const ordem = [...Array(n).keys()];
+  for(let i = n - 1; i > 0; i--){
+    h = (Math.imul(h ^ (h >>> 15), 2246822519) + 1) >>> 0;
+    const j = (h >>> 8) % (i + 1);
+    [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+  }
+  return ordem;
+}
 function caixaQuiz(l){
-  return `<div class="quiz"><h2>Verificação</h2>` + l.quiz.map((q, i) =>
-    `<p>${emLinha(q.p)}</p>` + q.o.map((o, j) =>
-      `<button class="opc" data-q="${i}" data-o="${j}">${emLinha(o)}</button>`).join('') +
-    `<p class="mini" id="expl-${i}" hidden>${emLinha(q.e)}</p>`).join('') + `</div>`;
+  return `<div class="quiz"><h2>Verificação</h2><p class="mini">Escolhe uma resposta. Errar não conta para nada: a explicação aparece a seguir.</p>` + l.quiz.map((q, i) =>
+    `<p>${emLinha(q.p)}</p>` + ordemOpcoes(l.id + q.p, q.o.length).map(j =>
+      `<button class="opc" data-q="${i}" data-o="${j}">${emLinha(q.o[j])}</button>`).join('') +
+    `<p class="mini" id="expl-${i}" role="status"></p>`).join('') + `</div>`;
 }
 
 function vistaPraticar(){
@@ -937,8 +1092,12 @@ function vistaPraticar(){
   app.innerHTML = `<h1>Praticar</h1>
     <p>Cada exercício é um ficheiro teu e um ficheiro de testes, na pasta do módulo. No fim do curso,
     <code>python -m pytest</code> na raiz do caderno corre a suite inteira: são ${lst.length} exercícios a provar que o que aprendeste continua a funcionar.</p>` +
-    lst.map(l => `<a class="licao" href="#/l/${l.id}"><span class="id">${feitas[l.id] ? 'v' : l.id}</span>
-      <span class="tt">${esc(l.titulo)}<br><span class="mini">${pastaDe(l)}/${esc(l.exercicio.ficheiro)}</span></span></a>`).join('');
+    `<p>Os exercícios usam o que a sua aula ensina. Se estás a começar, vai antes pelas <a href="#/">aulas, por ordem</a>.</p>` +
+    CURSO.modulos.map(m => {
+      const deste = lst.filter(l => l.mod === m);
+      return deste.length ? `<h2>${m.n}. ${esc(m.titulo)}</h2>` + deste.map(l => `<a class="licao" href="#/l/${l.id}/exercicio"><span class="id">${feitas[l.id] ? '✓ ' : ''}${l.id}</span>
+      <span class="tt">${esc(l.titulo)}<br><span class="mini">${pastaDe(l)}/${esc(l.exercicio.ficheiro)}</span></span></a>`).join('') : '';
+    }).join('');
 }
 
 function vistaPercurso(){
@@ -947,6 +1106,8 @@ function vistaPercurso(){
   app.innerHTML = `<h1>Percurso</h1>
     <p>Aulas: ${t}. Concluídas: ${f}. Estão por ordem: cada uma usa só o que as anteriores ensinaram.
     Se saltares, volta atrás quando um exercício pedir uma coisa que não reconheces.</p>
+    ${aulaAtual() ? `<p><a class="btn" href="#/l/${aulaAtual().id}">${f ? 'Continuar' : 'Começar'} na aula ${aulaAtual().id}</a></p>` : ''}
+    <p class="mini">O progresso fica guardado neste browser. Noutro computador, ou se limpares os dados do browser, começa do zero.</p>
     <h2>O que precisas de mostrar a quem recruta</h2>
     <ul>
       <li>Um repositório com testes a passar e um README que explica o problema, não a tecnologia.</li>
@@ -962,6 +1123,54 @@ function vistaPercurso(){
       pintarBarra(); vistaPercurso();
     }
   };
+}
+
+const ERROS_COMUNS = [
+  ['command not found, ou is not recognized', 'O sistema não encontrou o programa. Confirma que o escreveste bem. No Windows, antes de ativares o ambiente, usa `py` em vez de `python3`. Se acabaste de instalar o Python, fecha o terminal e abre um novo.'],
+  ['running scripts is disabled on this system', 'O PowerShell está a bloquear a ativação do ambiente. Escreve `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma única vez e volta a ativar.'],
+  ["can't open file ... No such file or directory", 'Estás na pasta errada ou o nome está mal escrito. Vê onde estás com `pwd` e o que lá há com `ls`. Deves estar em `caderno-python`.'],
+  ['No module named pytest', 'O ambiente virtual não está ativo neste terminal. Ativa-o: o prompt tem de começar por `(.venv)`.'],
+  ['SyntaxError', 'O Python não conseguiu ler a linha. Procura uma aspa, um parêntese ou os dois pontos em falta, nessa linha ou na de cima. Se estavas no `>>>` e escreveste um comando do terminal, sai primeiro com `exit()`.'],
+  ['IndentationError', 'Os espaços no início da linha não batem certo. Dentro de um bloco são sempre quatro.'],
+  ['NameError', 'Usaste um nome que não existe. Compara-o letra a letra com o sítio onde o criaste, e confirma que esse sítio está acima.'],
+  ['TypeError', 'Misturaste tipos que não combinam, como texto com um número, ou chamaste uma função com argumentos a mais ou a menos.'],
+  ['ValueError', 'O tipo está certo mas o conteúdo não serve, como `int("dois")`.'],
+  ['ImportError ou ModuleNotFoundError ao correr os testes', 'O nome do teu ficheiro, ou da função lá dentro, não é o que o exercício pede, ou os dois ficheiros não estão na mesma pasta.'],
+  ['assert None == ...', 'A tua função não devolveu nada. Falta o `return`, ou usaste `print` no lugar dele.'],
+  ['Mudei o ficheiro e não mudou nada', 'Não o guardaste. Ctrl+S (Cmd+S no Mac) e corre outra vez.'],
+  ['O terminal ficou preso', 'Carrega em Ctrl+C. Se vires `>>>`, estás dentro do Python: escreve `exit()`. Se vires texto e uma linha com `:` no fundo, carrega em `q`.']
+];
+function vistaAjuda(seccao){
+  app.innerHTML = `<h1>Ajuda</h1>
+    <p><a href="#/ajuda/como">Como funciona o curso</a> · <a href="#/ajuda/erros">Mensagens de erro</a> · <a href="#/ajuda/glossario">Glossário</a></p>
+    <h2 id="como">Como funciona o curso</h2>
+    <ul>
+      <li><b>Curso</b> é a lista de todas as aulas. Em cima, um botão leva-te sempre à aula onde ficaste.</li>
+      <li><b>Praticar</b> junta todos os exercícios, para quando quiseres rever.</li>
+      <li><b>Percurso</b> mostra quanto já fizeste.</li>
+      <li>No fim de cada aula, <b>Concluir e seguir</b> guarda o progresso e abre a seguinte.</li>
+    </ul>
+    <h3>Os três sítios onde se escreve</h3>
+    <dl>
+      <dt>O terminal: a linha começa por $, % ou &gt;</dt><dd>Dás ordens ao computador: entrar numa pasta, correr um ficheiro, correr testes. Exemplo: <code>${comandoPython()} --version</code>.</dd>
+      <dt>O REPL: a linha começa por &gt;&gt;&gt;</dt><dd>Falas com o Python. Só aceita Python, e nada fica guardado. Exemplo: <code>2 + 3</code>. Sai-se com <code>exit()</code>.</dd>
+      <dt>O editor, VS Code: não há sinal nenhum</dt><dd>Escreves ficheiros que ficam guardados. Nada acontece até os correres no terminal.</dd>
+    </dl>
+    <h2 id="erros">Mensagens de erro, e o que fazer</h2>
+    <p>Um erro não estraga nada. Lê a última linha e procura-a aqui.</p>
+    ${definicoes(ERROS_COMUNS)}
+    <h2 id="glossario">Glossário</h2>
+    <p><label for="procurar">Procurar uma palavra</label><br><input id="procurar" type="search" autocomplete="off"></p>
+    <div id="palavras"></div>`;
+  document.getElementById('sub').textContent = 'Como usar o curso, erros comuns e glossário.';
+  const simples = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const campo = document.getElementById('procurar');
+  const pintar = () => {
+    const q = simples(campo.value.trim());
+    const lst = CURSO.glossario.filter(([p, d, f]) => !q || simples([p, d, ...(f || [])].join(' ')).includes(q));
+    document.getElementById('palavras').innerHTML = lst.length ? definicoes(lst) : '<p>Essa palavra não está no glossário.</p>';
+  };
+  campo.oninput = pintar; pintar();
 }
 
 /* ---------- interações ---------- */
@@ -991,26 +1200,40 @@ function ligarBotoes(l){
   });
   document.querySelectorAll('[data-copiar]').forEach(b => {
     b.onclick = () => {
-      navigator.clipboard.writeText(document.getElementById(b.dataset.copiar).textContent);
-      b.textContent = 'Copiado';
-      setTimeout(() => b.textContent = 'Copiar', 1500);
+      const pre = document.getElementById(b.dataset.copiar);
+      const dizer = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copiar', 2500); };
+      // sem acesso à área de transferência, deixa o texto selecionado para o aluno copiar
+      const selecionar = () => { getSelection().selectAllChildren(pre); dizer('Selecionado: carrega em Ctrl+C'); };
+      if(!navigator.clipboard) return selecionar();
+      navigator.clipboard.writeText(pre.textContent).then(() => dizer('Copiado'), selecionar);
     };
   });
   document.querySelectorAll('[data-descarregar]').forEach(b => {
     b.onclick = () => descarregar(b.dataset.nome, document.getElementById(b.dataset.descarregar).textContent);
   });
-  document.querySelectorAll('[data-passo]').forEach(c => {
+  const ligarPassos = () => document.querySelectorAll('[data-passo]').forEach(c => {
     c.onchange = () => {
       const marcados = le('passos:' + l.id, {});
       marcados[c.dataset.passo] = c.checked;
       guarda('passos:' + l.id, marcados);
     };
   });
+  ligarPassos();
+  const botoesSo = document.querySelectorAll('[data-so]');
+  const pintarSo = () => botoesSo.forEach(b => {
+    b.classList.toggle('on', b.dataset.so === sistema);
+    b.setAttribute('aria-pressed', b.dataset.so === sistema);
+  });
+  botoesSo.forEach(b => {
+    b.onclick = () => {
+      sistema = b.dataset.so; guarda('so', sistema); pintarSo();
+      document.getElementById('rotina').innerHTML = listaVerificavel(l, passosRotina(l));
+      ligarPassos();
+    };
+  });
+  pintarSo();
   const passou = document.getElementById('passou');
-  if(passou) passou.onclick = () => {
-    marcar(l.id); passou.textContent = 'Feito';
-    document.getElementById('concluir').textContent = 'Aula concluída';
-  };
+  if(passou) passou.onclick = () => { marcar(l.id); pintarEstado(l); };
 
   const ed = document.getElementById('editor');
   if(ed){
@@ -1032,7 +1255,7 @@ function ligarBotoes(l){
       try{
         const r = await correrTestes({ ...(ex.apoio || {}), [ex.ficheiro]: ed.value, [nomeTestes(ex)]: ex.testes }, nomeTestes(ex));
         const linhas = r.resultados.map(x =>
-          `<div class="${x.ok ? 'ok' : 'mau'}">${x.ok ? 'v' : 'x'} ${esc(x.nome)}</div>` +
+          `<div class="${x.ok ? 'ok' : 'mau'}">${x.ok ? '✓' : '✗'} ${esc(x.nome)}</div>` +
           (x.detalhe && !x.ok ? `<pre>${esc(x.detalhe)}</pre>` : '')).join('');
         const passou = !r.erro && r.resultados.length > 0 && r.resultados.every(x => x.ok);
         res.innerHTML = linhas +
@@ -1050,9 +1273,11 @@ function ligarBotoes(l){
       const certa = l.quiz[q].c;
       document.querySelectorAll(`.opc[data-q="${q}"]`).forEach(x => {
         if(+x.dataset.o === certa) x.classList.add('certa');
+        x.disabled = true;
       });
       if(o !== certa) b.classList.add('errada');
-      document.getElementById('expl-' + q).hidden = false;
+      document.getElementById('expl-' + q).innerHTML =
+        `<span class="veredicto ${o === certa ? 'ok">Certo.' : 'mau">Ainda não. A resposta certa ficou a verde.'}</span> ${emLinha(l.quiz[q].e)}`;
     };
   });
 }
@@ -1064,17 +1289,46 @@ function inserir(ed, txt){
 }
 
 /* ---------- rotas ---------- */
+// Um link abre a página no topo; os botões Recuar e Avançar do browser voltam ao ponto onde se estava.
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const alturas = {};
+let porLink = false, rotaAtual = location.hash;
+const irPara = hash => { porLink = true; location.hash = hash; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  // carregar no link da página onde já se está não muda o endereço, por isso leva-se lá à mão
+  if(a.getAttribute('href') === (location.hash || '#/')){ e.preventDefault(); porLink = true; rotear(); }
+  else porLink = true;
+});
+window.addEventListener('scroll', () => { if(location.hash === rotaAtual) alturas[rotaAtual] = scrollY; }, { passive: true });
+
 function rotear(){
-  const h = location.hash.replace('#/', '') || '';
-  const p = h.split('/');
-  window.scrollTo(0, 0);
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('on'));
-  const marg = document.getElementById('marg');
-  if(p[0] === 'm'){ vistaModulo(p[1]); marg.textContent = p[1]; document.getElementById('nav-curso').classList.add('on'); }
-  else if(p[0] === 'l'){ vistaLicao(p[1]); marg.textContent = p[1]; document.getElementById('nav-curso').classList.add('on'); }
-  else if(p[0] === 'praticar'){ vistaPraticar(); marg.textContent = 'ex'; document.getElementById('nav-praticar').classList.add('on'); }
-  else if(p[0] === 'percurso'){ vistaPercurso(); marg.textContent = '%'; document.getElementById('nav-percurso').classList.add('on'); }
-  else { vistaIndice(); marg.textContent = 'py'; document.getElementById('nav-curso').classList.add('on'); }
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  const cabeca = document.getElementById('cabeca'), marg = document.getElementById('marg');
+  cabeca.className = p[0] ? 'curto' : '';
+  let aba = 'curso', ancora = '';
+  if(p[0] === 'm'){ vistaModulo(p[1]); marg.textContent = p[1] || 'py'; }
+  else if(p[0] === 'l'){ vistaLicao(p[1]); marg.textContent = p[1] || 'py'; if(p[2] === 'exercicio') ancora = 'ex'; }
+  else if(p[0] === 'praticar'){ vistaPraticar(); marg.textContent = 'ex'; aba = 'praticar'; }
+  else if(p[0] === 'percurso'){ vistaPercurso(); marg.textContent = '%'; aba = 'percurso'; }
+  else if(p[0] === 'ajuda'){ vistaAjuda(); marg.textContent = '?'; aba = 'ajuda'; ancora = p[1] || ''; }
+  else if(p[0] === ''){ vistaIndice(); marg.textContent = 'py'; }
+  else { vistaNaoExiste(); marg.textContent = '?'; }
+  document.querySelectorAll('nav a').forEach(a => {
+    const ativa = a.id === 'nav-' + aba;
+    a.classList.toggle('on', ativa);
+    if(ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  const h1 = app.querySelector('h1');
+  document.title = (h1 ? h1.textContent + ' · ' : '') + 'Caderno de Python';
+  rotaAtual = location.hash;
+  const alvo = ancora && document.getElementById(ancora);
+  if(!porLink && alturas[rotaAtual] !== undefined) window.scrollTo(0, alturas[rotaAtual]);
+  else if(alvo) window.scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 70);
+  else window.scrollTo(0, 0);
+  if(porLink && h1 && !alvo){ h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+  porLink = false;
 }
 window.addEventListener('hashchange', rotear);
 pintarBarra();

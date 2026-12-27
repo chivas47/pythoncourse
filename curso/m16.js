@@ -263,7 +263,7 @@ def ola():
 
 
 ola()`],
-          ["p", "Encontraste o erro? O `decorador` devolve-se a si próprio em vez do `embrulho`, por isso `ola` passa a ser o `decorador`, e `ola()` rebenta com `TypeError: decorador() missing 1 required positional argument: 'funcao'`. Com três níveis, cada um tem de devolver o seguinte: `repetir` devolve `decorador`, `decorador` devolve `embrulho`, `embrulho` devolve o resultado. Corrige-o no REPL e confirma."],
+          ["p", "Encontraste o erro? O `decorador` devolve-se a si próprio em vez do `embrulho`, por isso `ola` passa a ser o `decorador`, e `ola()` rebenta com `TypeError: decorador() missing 1 required positional argument: 'funcao'`. Com três níveis, cada um tem de devolver o seguinte: `repetir` devolve `decorador`, `decorador` devolve `embrulho`, `embrulho` devolve o resultado. Corrige-o no teu `rascunho.py` e confirma."],
           ["h", "O caso real: tentar outra vez"],
           ["code", String.raw`import functools
 import time

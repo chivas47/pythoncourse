@@ -104,7 +104,7 @@ def test_pergunta_ate_ter_um_inteiro(monkeypatch, capsys):
           ["p", "Já sabes apanhar um erro. Esta aula é sobre apanhar o erro certo, no sítio certo, e sobre as duas partes do `try` que faltam."],
           ["h", "Apanhar o erro exato"],
           ["p", "`except ValueError` apanha um problema de conteúdo. `except TypeError` apanha um problema de tipo. `except Exception` apanha tudo, incluindo erros de programação que querias ver. E `except:` sozinho apanha até o Ctrl+C do utilizador."],
-          ["aviso", "Um `except` vazio é o pior código que podes escrever em Python. O programa continua a correr com dados errados, sem sinal nenhum, e quem for depurar daqui a seis meses não tem por onde começar. Se alguma vez precisares mesmo de apanhar tudo, regista o erro e volta a levantá-lo com `raise`."],
+          ["aviso", "Um `except` vazio é o pior código que podes escrever em Python. O programa continua a correr com dados errados, sem sinal nenhum, e quem for depurar daqui a seis meses não tem por onde começar. Se alguma vez precisares mesmo de apanhar tudo, regista o erro e volta a levantá-lo com `raise`. No exemplo, `processar` é uma função qualquer e `logger` é quem escreve num registo o que aconteceu; vais usá-lo na aula 12.5."],
           ["code", String.raw`# nunca
 try:
     processar(dados)

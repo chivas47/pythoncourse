@@ -652,10 +652,10 @@ print(rotulos)`],
           ["code", String.raw`quadrados = []
 for n in numeros:
     quadrados.append(n * n)`],
-          ["p", "Trocar as chavetas por parênteses dá um gerador: não constrói nada em memória, produz valor a valor. É o que queres dentro de `sum`, `any`, `max` e companhia."],
+          ["p", "Trocar os parênteses retos por curvos dá um gerador: em vez de construir a lista toda em memória, produz um valor de cada vez, à medida que são precisos. A aula 15.2 explica-os a fundo. É o que queres dentro de `sum`, `any`, `max` e companhia."],
           ["py", String.raw`numeros = range(1, 1_000_001)
 print(sum(n for n in numeros if n % 3 == 0))`],
-          ["obra", "`any(...)` e `all(...)` com um gerador lá dentro substituem meia dúzia de linhas de ciclo com uma flag booleana. Sempre que vires uma variável chamada `encontrado = False`, há uma compreensão à espera de nascer."],
+          ["obra", "`any(...)` e `all(...)` com um gerador lá dentro substituem meia dúzia de linhas de ciclo com uma variável que só guarda verdadeiro ou falso (a que se chama flag). `any` diz se pelo menos um é verdadeiro, `all` diz se são todos. Sempre que vires uma variável chamada `encontrado = False`, há uma compreensão à espera de nascer."],
           ["py", String.raw`linhas = ["ok", "ok", "ERRO 500", "ok"]
 print(any(l.startswith("ERRO") for l in linhas))
 print(all(l == "ok" for l in linhas))`],

@@ -27,7 +27,7 @@ print(dividir(**nomeados))`],
           ["h", "Obrigar a nomear"],
           ["p", "Tudo o que vier depois de um `*` sozinho na assinatura só pode ser passado por nome. Usa-o em booleanos: `enviar(email, forcar=True)` lê-se, `enviar(email, True)` não."],
           ["code", String.raw`def exportar(dados, *, formato="csv", comprimir=False):
-    ...
+    ...     # três pontos: "aqui viria o corpo", tal como o pass
 
 exportar(dados, formato="json")     # ok
 exportar(dados, "json")             # TypeError`],
@@ -103,7 +103,11 @@ f = dobro
 print(f(21))
 print(dobro)`],
           ["h", "Passar uma função a outra"],
-          ["py", String.raw`def aplicar(funcao, valores):
+          ["py", String.raw`def dobro(n):
+    return n * 2
+
+
+def aplicar(funcao, valores):
     return [funcao(v) for v in valores]
 
 
@@ -112,7 +116,11 @@ print(aplicar(str.upper, ["a", "b"]))
 print(aplicar(len, ["olá", "mundo"]))`],
           ["p", "Repara que se passa `dobro`, sem parênteses. Com parênteses estarias a chamá-la e a passar o resultado. `aplicar` não sabe que função recebeu: sabe só que a pode chamar com um valor."],
           ["h", "lambda"],
-          ["py", String.raw`print(aplicar(lambda n: n + 1, [1, 2, 3]))
+          ["py", String.raw`def aplicar(funcao, valores):
+    return [funcao(v) for v in valores]
+
+
+print(aplicar(lambda n: n + 1, [1, 2, 3]))
 print(aplicar(lambda nome: nome.strip().title(), [" ana ", "RUI"]))`],
           ["p", "`lambda n: n + 1` é uma função sem nome, que recebe `n` e devolve `n + 1`. Só pode ter uma expressão. Serve para funções pequenas passadas como argumento; se precisa de nome ou de mais do que uma linha, é um `def`."],
           ["h", "Funções do Python que recebem funções"],
