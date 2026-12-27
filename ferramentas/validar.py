@@ -81,6 +81,8 @@ def problemas_nas_saidas(curso):
         if n not in modulos:
             yield f"testes.js: não existe o módulo {n}"
         for i, pergunta in enumerate(perguntas, start=1):
+            if len({pergunta["r"], *pergunta["x"]}) != 3:
+                yield f"testes.js, módulo {n}, pergunta {i}: precisa de duas respostas erradas, diferentes da certa"
             with tempfile.TemporaryDirectory() as tmp:
                 programa = Path(tmp) / "programa.py"
                 programa.write_text(pergunta["codigo"], encoding="utf-8")

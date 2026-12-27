@@ -25,7 +25,8 @@ no `index.html`. Os exercícios marcados `soLocal` (threads e asyncio) não têm
 
 ## Testes
 
-O separador Testes gera testes com as matérias escolhidas, de uma a seis versões, com correção automática e folhas
+O separador Testes gera testes com as matérias escolhidas, só com escolha múltipla, só com
+exercícios de programar ou com os dois, de uma a seis versões, com correção automática e folhas
 para imprimir. Cada teste é calibrado para cerca de 60 minutos, sem o mostrar, e vale 20 valores. Junta perguntas das
 aulas, exercícios do curso e perguntas de prever o resultado, que só existem em `curso/testes.js`. O teste é calculado
 a partir do endereço da página: o mesmo endereço dá sempre o mesmo teste, enquanto o banco de perguntas não mudar.
