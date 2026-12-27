@@ -14,6 +14,7 @@ Uso, na raiz do repositório:
     python -m pip install pytest
     python ferramentas/validar.py            # tudo
     python ferramentas/validar.py 4.3 6.1    # só estes exercícios
+    python ferramentas/validar.py t10.1      # o primeiro dos exercícios que só existem nos testes do módulo 10
 """
 
 import codeop
@@ -44,6 +45,16 @@ def exercicios(curso):
         for licao in modulo["licoes"]:
             if licao.get("exercicio"):
                 yield licao["id"], pasta, licao["exercicio"]
+        # os que só existem nos testes: t10.1 é o primeiro do módulo 10
+        for i, ex in enumerate(curso["exerciciosTeste"].get(str(modulo["n"]), []), start=1):
+            yield f"t{modulo['n']}.{i}", pasta, ex
+
+
+def problemas_nas_perguntas(curso):
+    for n, perguntas in curso["perguntasTeste"].items():
+        for i, q in enumerate(perguntas, start=1):
+            if not 0 <= q["c"] < len(q["o"]) or len(set(q["o"])) != len(q["o"]) or not q["e"]:
+                yield f"testes-extra.js, módulo {n}, pergunta {i}: opções repetidas, resposta fora da lista ou sem explicação"
 
 
 def recusado_no_repl(codigo):
@@ -127,7 +138,7 @@ def corredor_passa(dir_, ex, corredor):
 
 def main(pedidos):
     curso, corredor = carregar()
-    problemas = list(problemas_nos_textos(curso))
+    problemas = [*problemas_nos_textos(curso), *problemas_nas_perguntas(curso)]
     if not pedidos:
         problemas += problemas_nas_saidas(curso)
     vistos = {}

@@ -302,6 +302,7 @@ header.curto h1,header.curto #sub{display:none}
 <script src="curso/m29.js"></script>
 <script src="curso/m30.js"></script>
 <script src="curso/testes.js"></script>
+<script src="curso/testes-extra.js"></script>
 <!-- Corredor de testes para a verificação no browser. É Python, lido pelo motor quando é preciso. -->
 <script type="text/x-python" id="corredor">
 # Corredor de testes do Caderno.
@@ -1165,12 +1166,14 @@ function baralhar(lista, rnd){
 }
 
 function bancoDe(n){
-  const aulas = prontas().filter(l => l.mod.n === n);
+  const aulas = prontas().filter(l => l.mod.n === n), mod = CURSO.modulos.find(m => m.n === n);
   return {
-    quiz: aulas.flatMap(l => (l.quiz || []).map((q, i) => ({ tipo: 'quiz', chave: `q${l.id}-${i}`, n, min: 2, q }))),
+    quiz: [...aulas.flatMap(l => (l.quiz || []).map((q, i) => ({ tipo: 'quiz', chave: `q${l.id}-${i}`, n, min: 2, q }))),
+      ...(CURSO.perguntasTeste[n] || []).map((q, i) => ({ tipo: 'quiz', chave: `p${n}-${i}`, n, min: 2, q }))],
     saida: (CURSO.saidas[n] || []).map((s, i) => ({ tipo: 'saida', chave: `s${n}-${i}`, n, min: 3, s, q: { o: [s.r, ...s.x], c: 0, e: s.e } })),
     // a duração de uma aula inclui a leitura; o exercício sozinho é cerca de dois terços
-    ex: aulas.filter(l => l.exercicio).map(l => ({ tipo: 'ex', chave: `e${l.id}`, n, min: Math.round(l.min * .7), l }))
+    ex: [...aulas.filter(l => l.exercicio).map(l => ({ tipo: 'ex', chave: `e${l.id}`, n, min: Math.round(l.min * .7), l })),
+      ...(CURSO.exerciciosTeste[n] || []).map((ex, i) => ({ tipo: 'ex', chave: `x${n}-${i}`, n, min: ex.min, l: { mod, exercicio: ex } }))]
   };
 }
 
@@ -1378,7 +1381,7 @@ async function corrigirTeste(t, minhas, botao){
       pontos += parte * p.cotacao;
       html = `<p class="veredicto ${parte === 1 ? 'ok">Certo' : parte ? '">Em parte' : 'mau">Errado'}: ${valores(parte * p.cotacao)} em ${valores(p.cotacao)}</p>` + html;
     }
-    if(p.tipo === 'ex') html += `<p><a href="#/l/${p.l.id}">Rever a aula ${p.l.id}</a></p>`;
+    if(p.tipo === 'ex') html += p.l.id ? `<p><a href="#/l/${p.l.id}">Rever a aula ${p.l.id}</a></p>` : `<p><a href="#/m/${p.n}">Rever o módulo ${p.n}</a></p>`;
     caixa.innerHTML = html;
   }
   nota.innerHTML = `<p class="nota">${valores(pontos)} em 20</p>
@@ -1402,7 +1405,7 @@ function imprimirTeste(versoes, ns, codigo, correcao){
       }
       const ex = p.l.exercicio;
       return cab + (correcao
-        ? `<p>Exercício da aula ${p.l.id}. A resposta está certa se passar nestes testes:</p><pre>${esc(ex.testes)}</pre>`
+        ? `<p>${p.l.id ? `Exercício da aula ${p.l.id}` : `Matéria do módulo ${p.n}`}. A resposta está certa se passar nestes testes:</p><pre>${esc(ex.testes)}</pre>`
         : `<p>${emLinha(ex.enunciado)}</p>${Object.entries(ex.apoio || {}).map(([nome, c]) => `<p>Ficheiro de apoio <code>${esc(nome)}</code>:</p><pre>${esc(c)}</pre>`).join('')}
            <p>Começa assim:</p><pre>${esc(ex.inicio.trim())}</pre><div class="espaco"></div>`);
     })() + '</article>').join('')}</section>`).join('');
