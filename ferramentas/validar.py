@@ -7,12 +7,14 @@ Para cada exercício, confirma que:
   4. o nome do ficheiro é único no curso e não tapa um módulo da biblioteca padrão.
 
 Confirma também que as pistas apontam para exercícios que existem e que os exemplos que o site manda
-escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha.
+escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha, e que as perguntas
+"O que mostra este programa?" dos testes (curso/testes.js) têm a resposta certa.
 
 Uso, na raiz do repositório:
     python -m pip install pytest
     python ferramentas/validar.py            # tudo
     python ferramentas/validar.py 4.3 6.1    # só estes exercícios
+    python ferramentas/validar.py t10.1      # o primeiro dos exercícios que só existem nos testes do módulo 10
 """
 
 import codeop
@@ -43,6 +45,16 @@ def exercicios(curso):
         for licao in modulo["licoes"]:
             if licao.get("exercicio"):
                 yield licao["id"], pasta, licao["exercicio"]
+        # os que só existem nos testes: t10.1 é o primeiro do módulo 10
+        for i, ex in enumerate(curso["exerciciosTeste"].get(str(modulo["n"]), []), start=1):
+            yield f"t{modulo['n']}.{i}", pasta, ex
+
+
+def problemas_nas_perguntas(curso):
+    for n, perguntas in curso["perguntasTeste"].items():
+        for i, q in enumerate(perguntas, start=1):
+            if not 0 <= q["c"] < len(q["o"]) or len(set(q["o"])) != len(q["o"]) or not q["e"]:
+                yield f"testes-extra.js, módulo {n}, pergunta {i}: opções repetidas, resposta fora da lista ou sem explicação"
 
 
 def recusado_no_repl(codigo):
@@ -71,6 +83,27 @@ def problemas_nos_textos(curso):
                 if tipo == "py" and not re.search(r"^[ \t]+\S", conteudo, re.MULTILINE):
                     if erro := recusado_no_repl(conteudo):
                         yield f"{licao['id']}: o REPL recusa um exemplo: {erro}"
+
+
+def problemas_nas_saidas(curso):
+    """Corre os programas das perguntas "O que mostra este programa?" e compara com a resposta guardada."""
+    modulos = {str(m["n"]) for m in curso["modulos"]}
+    for n, perguntas in curso["saidas"].items():
+        if n not in modulos:
+            yield f"testes.js: não existe o módulo {n}"
+        for i, pergunta in enumerate(perguntas, start=1):
+            if len({pergunta["r"], *pergunta["x"]}) != 3:
+                yield f"testes.js, módulo {n}, pergunta {i}: precisa de duas respostas erradas, diferentes da certa"
+            with tempfile.TemporaryDirectory() as tmp:
+                programa = Path(tmp) / "programa.py"
+                programa.write_text(pergunta["codigo"], encoding="utf-8")
+                r = subprocess.run(
+                    [sys.executable, "-X", "utf8", str(programa)],
+                    cwd=tmp, capture_output=True, text=True, encoding="utf-8", timeout=30,
+                )
+            obtido = "\n".join(linha.rstrip() for linha in r.stdout.rstrip().split("\n"))
+            if r.returncode != 0 or obtido != pergunta["r"]:
+                yield f"testes.js, módulo {n}, pergunta {i}: mostra {obtido!r} e não {pergunta['r']!r}\n{r.stderr}"
 
 
 def nome_testes(ex):
@@ -105,7 +138,9 @@ def corredor_passa(dir_, ex, corredor):
 
 def main(pedidos):
     curso, corredor = carregar()
-    problemas = list(problemas_nos_textos(curso))
+    problemas = [*problemas_nos_textos(curso), *problemas_nas_perguntas(curso)]
+    if not pedidos:
+        problemas += problemas_nas_saidas(curso)
     vistos = {}
     padrao = set(sys.stdlib_module_names) | {"pytest", "requests", "httpx", "fastapi", "pydantic", "sqlalchemy"}
     todos = list(exercicios(curso))
