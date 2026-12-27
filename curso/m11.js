@@ -110,7 +110,7 @@ def main(caminho):
           ["h", "Um nível de abstração por função"],
           ["p", "Se uma função abre ficheiros **e** calcula IVA, são duas funções. A regra prática: o corpo de uma função deve ler-se todo à mesma altura, como um resumo. Misturar `open()` com `round(preco * 1.23, 2)` na mesma função é misturar duas alturas."],
           ["h", "Empurra a entrada e a saída para as bordas"],
-          ["p", "Uma função pura recebe valores, devolve valores, e não toca em mais nada: nem ficheiros, nem rede, nem relógio, nem variáveis globais. Dá a mesma resposta para a mesma pergunta, sempre. É trivial de testar e é onde deve viver a lógica de negócio."],
+          ["p", "Uma função pura recebe valores, devolve valores, e não toca em mais nada: nem ficheiros, nem rede, nem relógio, nem variáveis globais. Dá a mesma resposta para a mesma pergunta, sempre. É trivial de testar e é onde deve viver a lógica de negócio. No exemplo, `open(caminho)` abre um ficheiro para o ler: é o assunto da aula 12.1, e aqui só interessa que a primeira função não funciona sem um ficheiro."],
           ["py", String.raw`# difícil de testar: lê, calcula e escreve tudo junto
 def relatorio_mau(caminho):
     with open(caminho) as f:
@@ -426,7 +426,7 @@ def test_correr_como_programa_sai_com_o_codigo(monkeypatch, capsys):
         id: "11.5", titulo: "Projeto: um programa completo, do princípio ao fim", min: 30, estado: "pronta",
         meta: "No fim: construíste um programa inteiro com o método dos dois últimos módulos: perguntas, exemplos, esqueleto, funções puras, bordas e testes.",
         blocos: [
-          ["p", "Esta aula junta tudo o que aprendeste até aqui num programa pequeno e completo: um registo de despesas no terminal. Escreves-se linhas como `almoço; 12,50`, e no fim o programa mostra o total por categoria. Não há nada de novo para aprender; há muito para combinar."],
+          ["p", "Esta aula junta tudo o que aprendeste até aqui num programa pequeno e completo: um registo de despesas no terminal. Escreves linhas como `almoço; 12,50`, e no fim o programa mostra o total por categoria. Não há nada de novo para aprender; há muito para combinar."],
           ["h", "Passo 1: perguntas"],
           ["lista", [
             "O que entra? Linhas escritas por uma pessoa, uma de cada vez, até ela escrever `fim`.",

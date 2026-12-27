@@ -30,7 +30,16 @@ print(outro.area())`],
             "Um método é uma função dentro da classe, e o primeiro parâmetro é sempre `self`. Em `r.area()`, o Python passa o `r` como `self` sem o escreveres."
           ]],
           ["h", "Cada objeto tem o seu estado"],
-          ["py", String.raw`a = Retangulo(1, 1)
+          ["py", String.raw`class Retangulo:
+    def __init__(self, largura, altura):
+        self.largura = largura
+        self.altura = altura
+
+    def area(self):
+        return self.largura * self.altura
+
+
+a = Retangulo(1, 1)
 b = Retangulo(5, 5)
 a.largura = 2
 print(a.area(), b.area())`],
@@ -389,7 +398,23 @@ class Gestor(Funcionario):
 print(Gestor("Ana", 2000, 500).salario())`],
           ["p", "`super()` dá acesso aos métodos da mãe. No `__init__` serve para a mãe preparar a sua parte antes de a filha acrescentar a dela; no `salario`, para estender o cálculo em vez de o copiar."],
           ["h", "isinstance"],
-          ["py", String.raw`rex = Cao("Rex")
+          ["py", String.raw`class Animal:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def apresentar(self):
+        return f"Sou o {self.nome} e faço {self.som()}"
+
+    def som(self):
+        return "..."
+
+
+class Cao(Animal):
+    def som(self):
+        return "béu"
+
+
+rex = Cao("Rex")
 print(isinstance(rex, Cao), isinstance(rex, Animal), isinstance(rex, str))`],
           ["p", "Um cão é um animal: `isinstance` responde que sim para a classe e para todas as mães. As tuas exceções da aula 10.3 são herança pura: `except ErroDeValidacao` apanha também as filhas."],
           ["aviso", "Esquecer o `super().__init__(...)` no `__init__` da filha é o erro clássico: a parte da mãe nunca é preparada, e mais tarde aparece `AttributeError: 'Gestor' object has no attribute 'nome'`."],

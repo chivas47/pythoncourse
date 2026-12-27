@@ -6,7 +6,8 @@
    ['h', texto]            subtítulo
    ['lista', [a, b, c]]    lista
    ['code', codigo]        bloco de código só para leitura
-   ['py', codigo]          exemplo para o aluno escrever no REPL; o botão só mostra o resultado
+   ['py', codigo]          exemplo para o aluno escrever, no REPL ou no rascunho.py se tiver blocos; o botão só
+                           mostra o resultado. Corre sozinho: não pode depender dos exemplos anteriores
    ['obra', texto]         nota "no trabalho isto aparece assim"
    ['aviso', texto]        erro comum
 */

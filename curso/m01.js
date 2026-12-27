@@ -44,16 +44,23 @@ CURSO.modulos.push({
         meta: "No fim: navegas pelo disco, corres comandos e percebes porque é que 'comando não encontrado' acontece.",
         blocos: [
           ["p", "O terminal é um programa que recebe comandos escritos e responde com texto. Não é mais místico do que isso. Acontece que quase tudo o que é trabalho de Python passa por lá: correr um script, instalar dependências, usar git, publicar. O teu editor tem botões para isto, e os botões correm exatamente os mesmos comandos."],
-          ["p", "Abre-o: no Windows é o Terminal ou o PowerShell, no macOS é o Terminal, no Linux é o Terminal. A linha onde escreves chama-se prompt e costuma acabar em `$` ou `>`."],
+          ["p", "Para o abrir:"],
+          ["lista", [
+            "**Windows**: carrega na tecla Windows, escreve `powershell` e carrega em Enter. Usa sempre o PowerShell, e não a 'Linha de comandos' (cmd), que tem comandos diferentes.",
+            "**macOS**: carrega em Cmd+Espaço, escreve `terminal` e carrega em Enter.",
+            "**Linux**: procura por Terminal no menu de aplicações, ou carrega em Ctrl+Alt+T."
+          ]],
+          ["p", "Aparece uma janela quase vazia com uma linha à espera. Essa linha chama-se prompt e costuma acabar em `$`, `%` ou `>`. Quer dizer 'podes escrever'. Escreves um comando, carregas em Enter, o computador responde por baixo e o prompt volta a aparecer. Se um comando correu bem e não tinha nada para dizer, não aparece nada: silêncio é bom sinal."],
+          ["aviso", "Nos exemplos deste curso, o `$` no início da linha representa o prompt. **Não o escrevas**: escreve só o que vem depois. As linhas sem `$` são a resposta do computador, e também não se escrevem."],
           ["h", "Onde é que tu estás"],
           ["p", "O disco é uma árvore de pastas e tu estás sempre dentro de uma delas, a pasta atual. Todos os comandos que escreves acontecem a partir daí, e metade da confusão dos primeiros dias é não saber onde se está."],
           ["lista", [
             "`pwd` mostra a pasta atual. No PowerShell também funciona.",
             "`ls` lista o que lá está (`dir` no cmd do Windows).",
-            "`cd nome` entra numa pasta, `cd ..` sobe uma, `cd` sozinho volta à tua pasta pessoal.",
+            "`cd nome` entra numa pasta, `cd ..` sobe uma, `cd ~` volta à tua pasta pessoal, estejas onde estiveres.",
             "`mkdir projetos` cria uma pasta.",
             "`cat ficheiro.py` mostra o conteúdo de um ficheiro de texto (`type` no cmd).",
-            "Seta para cima repete o comando anterior. Tab completa nomes a meio. Usa os dois desde hoje."
+            "A seta para cima repete o comando anterior. Tab completa nomes a meio. Usa os dois desde hoje."
           ]],
           ["code", String.raw`$ pwd
 /home/ana
@@ -62,7 +69,8 @@ $ cd projetos
 $ pwd
 /home/ana/projetos
 $ ls
-(vazio)`],
+$`],
+          ["p", "Linha a linha: `pwd` respondeu que estás em `/home/ana`, a pasta pessoal da Ana. `mkdir projetos` criou lá uma pasta e não disse nada. `cd projetos` entrou nela, e o segundo `pwd` confirma-o. O `ls` não mostrou nada porque a pasta nova está vazia. No teu computador o caminho vai ser outro, como `C:\\Users\\ana` no Windows ou `/Users/ana` no macOS."],
           ["h", "Caminhos absolutos e relativos"],
           ["p", "Um caminho absoluto começa na raiz e não depende de onde estás: `/home/ana/projetos/curso.py`, ou `C:\\Users\\ana\\projetos\\curso.py` no Windows. Um caminho relativo parte da pasta atual: `curso.py`, `dados/vendas.csv`, `../outro_projeto`."],
           ["lista", [
@@ -72,6 +80,7 @@ $ ls
             "Nomes com espaços vão entre aspas: `cd \"Os meus documentos\"`."
           ]],
           ["h", "Correr Python"],
+          ["p", "Isto é só para reconheceres a forma dos comandos. **Ainda não os experimentes**: o Python instala-se na próxima aula."],
           ["code", String.raw`$ python3 --version
 Python 3.12.4
 $ python3 relatorio.py
@@ -79,10 +88,10 @@ $ python3 -c "print(2 + 2)"
 4`],
           ["p", "`Ctrl+C` interrompe um programa que está a correr. `Ctrl+D` (ou `exit()`) sai da consola de Python. São as duas teclas que te tiram de qualquer sítio onde te sintas preso."],
           ["h", "PATH: porque é que 'comando não encontrado' acontece"],
-          ["p", "Quando escreves `python3`, o sistema procura um programa com esse nome numa lista de pastas chamada PATH. Se não estiver em nenhuma delas, recebes `command not found`. Não significa que o Python não está instalado: significa que o sistema não sabe onde ele está."],
+          ["p", "Quando escreves `python3`, o sistema procura um programa com esse nome numa lista de pastas chamada PATH. Se não estiver em nenhuma delas, recebes `command not found` (no PowerShell, uma mensagem a vermelho que diz `is not recognized`). Não significa que o Python não está instalado: significa que o sistema não sabe onde ele está."],
           ["code", String.raw`$ which python3        # macOS e Linux
 /usr/bin/python3
-> where python         # Windows
+> where.exe python     # Windows
 C:\Users\ana\AppData\Local\Programs\Python\Python312\python.exe`],
           ["obra", "O primeiro dia numa empresa é quase sempre: clonar o repositório, criar o ambiente, correr os testes. São três comandos no terminal. Quem hesita aqui perde a manhã numa coisa que ninguém considera difícil, e é uma péssima primeira impressão por uma razão que não tem nada a ver com programar."],
           ["aviso", "`rm` apaga sem caixote do lixo. `rm -rf` apaga uma árvore inteira sem perguntar. Antes de carregares no Enter num comando que apaga, lê o caminho duas vezes, e escreve sempre caminhos relativos curtos a partir da pasta do projeto."]
@@ -97,7 +106,7 @@ C:\Users\ana\AppData\Local\Programs\Python\Python312\python.exe`],
           enunciado: "Cria, só com o terminal, a pasta onde vai viver todo o teu trabalho do curso.",
           passos: [
             "Abre o terminal e confirma onde estás com `pwd`.",
-            "Vai para a tua pasta pessoal com `cd` e cria a pasta do curso: `mkdir caderno-python`.",
+            "Vai para a tua pasta pessoal com `cd ~` e cria a pasta do curso: `mkdir caderno-python`.",
             "Entra nela com `cd caderno-python` e cria a pasta do primeiro módulo: `mkdir m01`.",
             "Confirma com `ls` que a `m01` está lá. Sobe com `cd ..` e volta a entrar escrevendo só `cd cad` e carregando em Tab.",
             "Usa a seta para cima para repetir um comando antigo sem o escrever outra vez.",
@@ -117,7 +126,8 @@ C:\Users\ana\AppData\Local\Programs\Python\Python312\python.exe`],
             "Linux: já lá está. Confirma que tens também o `venv` (`sudo apt install python3-venv` no Debian e derivados) e nunca mexas no Python do sistema."
           ]],
           ["p", "Qualquer versão a partir da 3.11 serve para tudo o que este curso faz. Se te deixarem escolher num projeto novo, escolhe a mais recente que as tuas bibliotecas já suportem, nunca a que saiu ontem."],
-          ["p", "Neste curso escrevemos `python3`, que é o nome no macOS e no Linux. No Windows, onde leres `python3` escreve `py` (ou `python`). A partir da aula 1.6, com o ambiente virtual ativo, passa a ser `python` em todos os sistemas."],
+          ["p", "Neste curso escrevemos `python3`, que é o nome no macOS e no Linux. No Windows, onde leres `python3` escreve `py`. Se escreveres `python3` no Windows, é possível que se abra a loja da Microsoft: fecha-a e usa `py`. A partir da aula 1.6, com o ambiente virtual ativo, passa a ser `python` em todos os sistemas."],
+          ["p", "Depois de instalar, **fecha o terminal e abre um novo**: os que já estavam abertos não sabem que o Python chegou. O `pip`, que vês no segundo comando, é o programa que instala bibliotecas, ou seja, código feito por outras pessoas."],
           ["code", String.raw`$ python3 --version
 Python 3.12.4
 $ python3 -m pip --version
@@ -126,9 +136,10 @@ pip 24.0`],
           ["h", "O editor"],
           ["p", "VS Code é a escolha por omissão e é o que vais encontrar na maioria das equipas. PyCharm é excelente e mais pesado. Qualquer um serve; o que não serve é o Bloco de Notas."],
           ["lista", [
+            "Para instalar uma extensão, carrega no ícone dos quadradinhos na barra da esquerda (ou Ctrl+Shift+X), escreve o nome e carrega em Install.",
             "Instala a extensão **Python** da Microsoft. É ela que dá conclusão de código, ir à definição, erros sublinhados e depurador com botões.",
             "Instala a extensão **Ruff** para veres os problemas de estilo enquanto escreves (aula 8.5).",
-            "Liga **Format on Save**. Deixas de discutir espaços contigo próprio.",
+            "Liga **Format on Save**: abre as definições (Ctrl+vírgula, ou Cmd+vírgula no Mac), escreve `format on save` na caixa de pesquisa e marca a opção. O editor passa a arrumar os espaços sempre que guardas.",
             "Aprende dois atalhos: ir à definição (F12) e procurar em todo o projeto. Vão poupar-te horas."
           ]],
           ["obra", "Quando entras numa equipa, o repositório já traz `pyproject.toml`, `.editorconfig` e configuração de linter. Essa configuração ganha à tua. Um pull request cheio de alterações de formatação porque o teu editor faz diferente é a forma mais rápida de irritar quem revê."]
@@ -142,7 +153,7 @@ pip 24.0`],
           passos: [
             "Instala o Python a partir de python.org (no Windows, liga a caixa **Add python.exe to PATH**).",
             "Num terminal novo, confirma que `python3 --version` (no Windows `py --version`) mostra 3.11 ou mais recente.",
-            "Instala o VS Code e, dentro dele, as extensões **Python** e **Ruff**.",
+            "Instala o VS Code a partir de code.visualstudio.com e, dentro dele, as extensões **Python** e **Ruff**.",
             "Liga **Format on Save** nas definições do VS Code.",
             "Abre a pasta `caderno-python` no VS Code (File, Open Folder) e abre o terminal integrado com Ctrl+` (a tecla da crase). Confirma com `pwd` que ele já está dentro da pasta do curso."
           ]
@@ -212,7 +223,7 @@ olá
 'oláoláolá'
 >>> exit()
 $`],
-          ["p", "O `>>>` é o prompt do Python, diferente do `$` do terminal. Enquanto vires `>>>`, o que escreves é Python. Para voltar ao terminal escreve `exit()` ou carrega em Ctrl+D (Ctrl+Z e Enter no Windows)."],
+          ["p", "O `>>>` é o prompt do Python, diferente do `$` do terminal. Enquanto vires `>>>`, o que escreves é Python. Quando uma instrução ocupa mais do que uma linha, o prompt muda para `...`: o Python está à espera do resto. Acabas com uma linha vazia (Enter outra vez), e se ficares preso no `...` carrega em Ctrl+C. Para voltar ao terminal escreve `exit()` ou carrega em Ctrl+D (Ctrl+Z e Enter no Windows)."],
           ["aviso", "O erro mais comum da primeira semana: escrever `python3 ola.py` dentro do REPL e receber `SyntaxError`. Esse comando é para o terminal. Sai primeiro com `exit()`."],
           ["h", "REPL ou ficheiro?"],
           ["lista", [
@@ -229,11 +240,11 @@ $`],
 <class 'str'>`],
           ["p", "Ainda não sabes o que é `int` nem `str`. Não faz mal: repara só que o Python te diz que `42` e `\"42\"` são coisas diferentes. A aula 2.5 explica porquê."],
           ["h", "Os exemplos deste curso"],
-          ["p", "Os exemplos com o botão **Ver o resultado** são para escreveres no REPL. Antes de carregares em Enter, diz o que achas que vai aparecer. Depois confirma. Errar a previsão é a parte útil: mostra-te onde o modelo que tens na cabeça está diferente do que o Python faz."],
+          ["p", "Os exemplos com o botão **Ver o resultado** são para escreveres tu. Por baixo de cada um está escrito onde: os curtos vão para o REPL; os que têm blocos de várias linhas vão para um ficheiro de rascunho, `rascunho.py`, dentro de `caderno-python`. Apagas o conteúdo e voltas a usar o mesmo ficheiro em cada exemplo. Antes de carregares em Enter, diz o que achas que vai aparecer. Depois confirma. Errar a previsão é a parte útil: mostra-te onde o modelo que tens na cabeça está diferente do que o Python faz."],
           ["py", String.raw`print(10 + 5)
 print("10" + "5")
 print(10 * 2, "e", "ab" * 2)`],
-          ["aviso", "Nos exemplos, `>>>` e `$` não se escrevem: são os prompts. Escreve só o que vem depois deles."]
+          ["aviso", "Nos exemplos, `>>>`, `...` e `$` não se escrevem: são os prompts. Escreve só o que vem depois deles."]
         ],
         quiz: [
           { p: "Escreveste `python3 ola.py` e apareceu `SyntaxError: invalid syntax`. Onde é que estavas?", o: ["No terminal, na pasta errada","Dentro do REPL do Python","No editor"], c: 1,
@@ -263,7 +274,8 @@ $ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 (.venv) $ python -m pip install pytest ruff
 (.venv) $ python -m pytest --version
 pytest 8.3.4`],
-          ["p", "Com o ambiente ativo, o prompt começa por `(.venv)` e o comando passa a ser `python`, sem o 3, em qualquer sistema. Cada terminal novo precisa de ser ativado outra vez. No VS Code, carrega em Ctrl+Shift+P, escolhe **Python: Select Interpreter** e aponta para o `.venv`: a partir daí o terminal integrado ativa-o sozinho."],
+          ["p", "Com o ambiente ativo, o prompt começa por `(.venv)` e o comando passa a ser `python`, sem o 3, em qualquer sistema. Linha a linha: a primeira entra na pasta, a segunda cria o ambiente (demora uns segundos e não diz nada), a terceira ativa-o, a quarta descarrega e instala duas ferramentas, o `pytest`, que corre testes, e o `ruff`, que arruma o código. A última confirma que ficou instalado. O número da versão pode ser outro. Cada terminal novo precisa de ser ativado outra vez, mas não precisas de criar o ambiente nem de instalar de novo. No VS Code, carrega em Ctrl+Shift+P, escolhe **Python: Select Interpreter** e aponta para o `.venv`: a partir daí o terminal integrado ativa-o sozinho."],
+          ["aviso", "No Windows, se ao ativar aparecer a vermelho `running scripts is disabled on this system`, o PowerShell está a bloquear scripts. Escreve `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, responde `Y` (ou `S`) se ele perguntar, e tenta ativar outra vez. Só é preciso uma vez."],
           ["aviso", "Escreve `python -m pip install x` e não só `pip install x`. Podes ter três Pythons na máquina sem saber, e assim o pacote vai para o interpretador que estás mesmo a usar."],
           ["h", "O que é um teste"],
           ["p", "Um teste é um pequeno programa que corre o teu código e verifica o resultado. Em cada exercício vais receber um ficheiro de testes já escrito. A partir da aula 3.5 passas a escrever os teus. É assim que se trabalha: ninguém diz 'acho que funciona', diz 'os testes passam'."],
@@ -274,7 +286,7 @@ def test_primeira_linha_e_ola_mundo(capsys):
           ["h", "A rotina de cada exercício"],
           ["lista", [
             "Crias o teu ficheiro na pasta do módulo, com o nome que o exercício indica.",
-            "Crias o ficheiro de testes ao lado, copiado tal e qual, e não lhe mexes.",
+            "Crias o ficheiro de testes ao lado, copiado tal e qual, e não lhe mexes. Podes usar o botão **Descarregar** e arrastar o ficheiro para a pasta certa, ou criar um ficheiro vazio com esse nome e colar lá o que o botão **Copiar** te deu.",
             "Escreves o código e experimentas à mão.",
             "Corres `python -m pytest` com o caminho do ficheiro de testes.",
             "Lês o resultado. Se estiver vermelho, lês o que falhou antes de mexer em qualquer coisa."

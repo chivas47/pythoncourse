@@ -127,6 +127,7 @@ for nome, turma in alunos:
 print(turmas)`],
           ["p", "Para cada chave, uma lista que começa vazia e vai crescendo. A aula 17.1 mostra o `defaultdict`, que esconde o `if`."],
           ["obra", "Contar coisas é a tarefa mais frequente de um júnior. Faz-se com `collections.Counter`, não com um `if chave in dic` escrito à mão. Saber que a biblioteca padrão já resolve o problema é metade do valor de um programador."],
+          ["p", "O `Counter` vem com o Python, mas não está logo à mão: a linha `from collections import Counter` vai buscá-lo à biblioteca `collections`. A aula 13.1 explica o `import`."],
           ["py", String.raw`from collections import Counter
 
 palavras = "o rato roeu a rolha da garrafa do rei da russia".split()
@@ -198,11 +199,23 @@ def test_agrupar_por_inicial():
 for a in alunos:
     print(a["nome"], a["nota"])`],
           ["h", "Filtrar e somar"],
-          ["py", String.raw`aprovados = [a["nome"] for a in alunos if a["nota"] >= 10]
+          ["py", String.raw`alunos = [
+    {"nome": "Ana", "turma": "7A", "nota": 17},
+    {"nome": "Rui", "turma": "7B", "nota": 9},
+    {"nome": "Bea", "turma": "7A", "nota": 14},
+]
+aprovados = [a["nome"] for a in alunos if a["nota"] >= 10]
 media = sum(a["nota"] for a in alunos) / len(alunos)
 print(aprovados, round(media, 1))`],
           ["h", "Procurar um registo"],
-          ["py", String.raw`def procurar(alunos, nome):
+          ["py", String.raw`alunos = [
+    {"nome": "Ana", "turma": "7A", "nota": 17},
+    {"nome": "Rui", "turma": "7B", "nota": 9},
+    {"nome": "Bea", "turma": "7A", "nota": 14},
+]
+
+
+def procurar(alunos, nome):
     for a in alunos:
         if a["nome"] == nome:
             return a

@@ -7,7 +7,7 @@ CURSO.modulos.push({
         id: "2.1", titulo: "print e o interpretador", min: 10, estado: "pronta",
         meta: "No fim: sabes em que ordem o Python corre as linhas e usas o print para mostrar texto, números e contas.",
         blocos: [
-          ["p", "Python é lido de cima para baixo, linha a linha, por um programa chamado interpretador. Não há passo de compilação: escreves, corres, vês. É por isso que se aprende depressa e é por isso que os erros só aparecem quando a linha é executada."],
+          ["p", "Python é lido de cima para baixo, linha a linha, por um programa chamado interpretador. Escreves, corres, vês. É por isso que se aprende depressa e é por isso que os erros só aparecem quando a linha é executada."],
           ["p", "A instrução `print()` manda texto para a saída. É a tua primeira ferramenta de diagnóstico e vais usá-la durante toda a carreira."],
           ["py", String.raw`print("Olá, mundo")
 print(2026)
@@ -24,8 +24,8 @@ print("2 + 3")`],
           ["aviso", "`print` sem parênteses dá erro de sintaxe. Isso é Python 2, que morreu em 2020. Se um tutorial usa `print \"olá\"`, fecha o tutorial."]
         ],
         quiz: [
-          { p: "O que faz o interpretador quando encontra um erro na linha 40 de 100?", o: ["Não corre nada","Corre até à linha 39 e pára","Salta a linha 40 e continua"], c: 1,
-            e: "O código já executou tudo o que estava acima. É por isso que um programa pode ter escrito ficheiros antes de rebentar." }
+          { p: "A linha 40 de 100 faz uma conta impossível, como dividir por zero. O que faz o interpretador?", o: ["Não corre nada","Corre até à linha 39 e pára","Salta a linha 40 e continua"], c: 1,
+            e: "O código já executou tudo o que estava acima. A exceção são os erros de escrita, como um parêntese por fechar (`SyntaxError`): esses são detetados antes de começar, e não corre nada." }
         ],
         exercicio: {
           ficheiro: "bilhete.py",
@@ -55,14 +55,14 @@ def test_o_lugar_e_um_numero_no_print():
         id: "2.2", titulo: "Variáveis: dar nome aos valores", min: 14, estado: "pronta",
         meta: "No fim: crias e atualizas variáveis, segues o valor delas à mão e escolhes nomes que uma equipa aceita.",
         blocos: [
-          ["p", "Uma variável é um nome colado a um valor. Não declaras tipo: atribuis e pronto. A partir daí, sempre que escreves o nome, o Python usa o valor."],
+          ["p", "Uma variável é um nome colado a um valor. Escreves o nome, um `=` e o valor. A partir daí, sempre que escreves o nome, o Python usa o valor."],
           ["py", String.raw`nome = "Ana"
 idade = 17
 print(nome, idade)
 
 idade = idade + 1
 print(idade)`],
-          ["h", "O `=` não é igualdade"],
+          ["h", "O sinal = não é igualdade"],
           ["p", "`=` quer dizer: calcula o que está à direita e cola-lhe o nome que está à esquerda. Por isso `idade = idade + 1` faz sentido: lê o valor atual, soma um, e o nome passa a apontar para o resultado. Em matemática seria absurdo. Em Python é das linhas mais comuns que vais escrever."],
           ["py", String.raw`pontos = 10
 pontos = pontos + 5
@@ -362,15 +362,15 @@ def test_resumo_em_texto():
         meta: "No fim: constróis texto com valores e contas lá dentro, com as casas decimais e o alinhamento que quiseres.",
         blocos: [
           ["p", "Juntar texto com `+` obriga-te a converter cada número com `str()` e a contar os espaços à mão. Há uma forma melhor, e é a que vais usar a partir de hoje."],
-          ["p", "A forma moderna de construir texto com valores lá dentro. Prefixo `f` e chavetas com a expressão dentro."],
+          ["p", "Chama-se f-string. Escreves um `f` colado à primeira aspa e, dentro do texto, pões entre chavetas `{ }` o nome da variável ou a conta. Quando o Python lê o texto, troca cada par de chavetas pelo valor. Sem o `f`, as chavetas aparecem tal e qual."],
           ["py", String.raw`produto = "teclado"
 preco = 39.9
 quantidade = 3
 
 print(f"{quantidade} x {produto} = {preco * quantidade:.2f} euros")`],
-          ["p", "O `:.2f` dentro das chavetas é formatação: duas casas decimais. Também tens `{valor:>10}` para alinhar à direita e `{n:,}` para separador de milhares."],
-          ["obra", "Concatenar com `+` em relatórios e logs é o sinal mais rápido de código antigo. Em 2026 escreve-se f-string, sempre. As exceções são o módulo `logging` e queries de base de dados, e as razões vão aparecer nas aulas 12.5 e 24.2."],
-          ["aviso", "`float` não é exato. `0.1 + 0.2` dá 0.30000000000000004. Para dinheiro usa-se `Decimal` ou guarda-se em cêntimos como inteiro. Isto já causou processos judiciais a sério."],
+          ["p", "O `:.2f` dentro das chavetas é formatação: duas casas decimais. Lê-se por partes: os dois pontos separam o valor do formato, `.2` são as casas e `f` quer dizer número decimal. Também tens `{valor:>10}` para alinhar à direita e `{n:,}` para separador de milhares."],
+          ["obra", "Concatenar, isto é, juntar com `+`, em relatórios e logs (os registos do que um programa foi fazendo) é o sinal mais rápido de código antigo. Em 2026 escreve-se f-string, sempre. As exceções são o módulo `logging` e queries de base de dados, e as razões vão aparecer nas aulas 12.5 e 24.2."],
+          ["aviso", "`float` não é exato. `0.1 + 0.2` dá 0.30000000000000004. Para dinheiro usa-se `Decimal` ou guarda-se em cêntimos como inteiro, como vais ver na aula 9.1; por agora, basta saberes que acontece. Isto já causou processos judiciais a sério."],
           ["py", String.raw`print(0.1 + 0.2)
 print(0.1 + 0.2 == 0.3)
 print(round(0.1 + 0.2, 2) == 0.3)`]
@@ -568,6 +568,7 @@ $ git config --global user.email "ana@exemplo.pt"
 $ git config --global init.defaultBranch main`],
           ["p", "Se o `git --version` não responder, instala-o a partir de git-scm.com (no macOS, o sistema oferece-se para o instalar). O nome e o email ficam em cada commit que fizeres."],
           ["h", "Transformar o caderno num repositório"],
+          ["p", "Um repositório é uma pasta normal que o git está a vigiar. O comando `git init` faz essa transformação, e só se corre uma vez. Os teus ficheiros ficam onde estavam."],
           ["code", String.raw`$ cd caderno-python
 $ git init
 Initialized empty Git repository in /home/ana/caderno-python/.git/`],
@@ -576,8 +577,10 @@ Initialized empty Git repository in /home/ana/caderno-python/.git/`],
           ["code", String.raw`.venv/
 __pycache__/
 .pytest_cache/
-.ruff_cache/`],
+.ruff_cache/
+rascunho.py`],
           ["h", "O ciclo: status, add, commit"],
+          ["p", "Guardar no git tem dois passos, como tirar uma fotografia de grupo: com `git add` escolhes quem entra na fotografia, com `git commit` disparas."],
           ["code", String.raw`$ git status
 Untracked files:
         .gitignore
@@ -590,8 +593,8 @@ $ git log --oneline
           ["lista", [
             "`git status` diz o que mudou desde o último commit. Corre-o sempre antes e depois de cada passo.",
             "`git add` escolhe o que entra na próxima fotografia.",
-            "`git commit -m \"...\"` tira a fotografia, com a mensagem.",
-            "`git log --oneline` mostra o histórico, do mais recente para o mais antigo.",
+            "`git commit -m \"...\"` tira a fotografia, com a mensagem. Se te esqueceres do `-m`, abre-se um editor estranho dentro do terminal: escreve `:q!` e Enter para sair, e repete o comando com o `-m`.",
+            "`git log --oneline` mostra o histórico, do mais recente para o mais antigo. Se a lista for comprida e o terminal parecer preso, sai com a tecla `q`.",
             "`git diff` mostra as linhas alteradas que ainda não entraram num commit."
           ]],
           ["h", "Boas mensagens"],
@@ -616,7 +619,7 @@ $ git log --oneline
           passos: [
             "Configura o teu nome e o teu email no git, com os comandos da aula.",
             "Dentro de `caderno-python`, corre `git init`.",
-            "Cria o `.gitignore` com as quatro linhas da aula e confirma com `git status` que o `.venv` não aparece.",
+            "Cria o `.gitignore` com as cinco linhas da aula e confirma com `git status` que o `.venv` não aparece.",
             "Faz `git add .gitignore m01 m02` e um commit com uma mensagem no infinitivo.",
             "Muda uma linha de um exercício, vê a diferença com `git diff`, e faz um segundo commit.",
             "Confirma os dois commits com `git log --oneline`."

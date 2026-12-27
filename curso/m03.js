@@ -20,7 +20,9 @@ saudar()`],
             "O corpo são as linhas indentadas por baixo, com quatro espaços. Acaba onde a indentação acaba.",
             "Definir não corre nada: só regista a receita. É `saudar()`, com parênteses, que a executa."
           ]],
+          ["p", "Segue a ordem em que o Python lê: encontra o `def`, regista a função e salta o corpo; chega ao primeiro `saudar()`, vai ao corpo e mostra as duas linhas; volta ao sítio onde estava, encontra o segundo `saudar()` e faz tudo outra vez. Aparecem quatro linhas."],
           ["h", "A indentação faz parte da linguagem"],
+          ["p", "Indentação é o espaço no início da linha."],
           ["p", "Noutras linguagens os blocos marcam-se com chavetas. Em Python marcam-se com o espaço no início da linha: quatro espaços, sempre os mesmos. O editor faz isso por ti quando carregas em Tab ou depois dos dois pontos."],
           ["code", String.raw`def saudar():
 print("Olá!")
@@ -45,6 +47,8 @@ saudar("Rui")`],
 mostrar_total(2.5, 4)
 mostrar_total(0.99, 10)`],
           ["p", "Chamar com argumentos a menos dá `TypeError: mostrar_total() missing 1 required positional argument: 'quantidade'`. A mensagem diz o nome do que faltou."],
+          ["h", "O que é o `pass` dos exercícios"],
+          ["p", "A partir de agora, o código inicial dos exercícios traz funções com `pass` lá dentro. `pass` é uma instrução que não faz nada: só ocupa o lugar, porque o Python não aceita uma função sem corpo. **Apaga o `pass`** e escreve o teu código no lugar dele, com os mesmos quatro espaços."],
           ["aviso", "Esquecer os parênteses: `saudar` sem `()` não chama nada, só menciona a função. No REPL aparece `<function saudar at 0x...>`, e num ficheiro simplesmente não acontece nada, sem erro nenhum."],
           ["obra", "Dar nome a um pedaço de código é a ferramenta de organização mais importante que existe. Num projeto real, quase todo o código vive dentro de funções, e o corpo do ficheiro limita-se a chamá-las."]
         ],
@@ -104,7 +108,7 @@ area = area_retangulo(3, 4)
 print(area)
 print(area_retangulo(2, 5) + 1)`],
           ["h", "return contra print: o erro número um"],
-          ["p", "`print` escreve no ecrã e devolve `None`. `return` entrega o valor a quem chamou. Uma função que faz `print` em vez de `return` não se consegue reutilizar, nem testar, nem compor com outra."],
+          ["p", "`print` escreve no ecrã e devolve `None`, que é a palavra do Python para 'nenhum valor'. `return` entrega o valor a quem chamou. Uma função que faz `print` em vez de `return` não se consegue reutilizar, nem testar, nem compor com outra."],
           ["py", String.raw`def com_print(a, b):
     print(a + b)
 
@@ -373,7 +377,7 @@ def test_aceita_decimais():
         exercicio: {
           ficheiro: "test_temperaturas.py",
           ficheiroTestes: "test_verifica_temperaturas.py",
-          enunciado: "Desta vez o código já está feito e quem escreve os testes és tu. `temperaturas.py` tem a função `para_fahrenheit(celsius)`, que está certa. Escreve em `test_temperaturas.py` pelo menos três testes com valores que calculaste à mão (0 °C são 32 °F, 100 °C são 212 °F, -40 °C são -40 °F). O ficheiro de verificação corre os teus testes contra a função certa, que tem de passar, e contra três versões com erros, que os teus testes têm de apanhar.",
+          enunciado: "Desta vez o código já está feito e quem escreve os testes és tu. `temperaturas.py` tem a função `para_fahrenheit(celsius)`, que está certa. Escreve em `test_temperaturas.py` pelo menos três testes com valores que calculaste à mão (0 °C são 32 °F, 100 °C são 212 °F, -40 °C são -40 °F). No código inicial, os três pontos `...` marcam o sítio onde escreves o valor esperado: apaga-os. O ficheiro de verificação corre os teus testes contra a função certa, que tem de passar, e contra três versões com erros, que os teus testes têm de apanhar.",
           inicio: String.raw`from temperaturas import para_fahrenheit
 
 
