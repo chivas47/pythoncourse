@@ -311,9 +311,11 @@ header.curto h1,header.curto #sub{display:none}
 # Suporta: funções e classes test_*, assert, pytest.raises, pytest.approx,
 # pytest.mark.parametrize, pytest.fixture (com yield), e as fixtures
 # tmp_path, capsys, monkeypatch e caplog.
+import ast
 import builtins
 import collections
 import importlib
+import importlib.util
 import inspect
 import io
 import itertools
@@ -549,6 +551,35 @@ class _Caplog(logging.Handler):
             alvo.setLevel(nivel)
 
 
+class _GuardarValores(ast.NodeTransformer):
+    """Troca `assert a == b` por três linhas que guardam a e b antes de os comparar.
+
+    Assim o detalhe da falha mostra os valores que o teste viu. Voltar a calculá-los daria
+    outro resultado quando a função do aluno tem estado, como uma lista por omissão."""
+
+    def visit_Assert(self, no):
+        if not isinstance(no.test, ast.Compare) or len(no.test.ops) != 1:
+            return no
+        guardar = ast.parse("_comparacao = (0, 0)").body[0]
+        guardar.value.elts = [no.test.left, no.test.comparators[0]]
+        no.test.left = ast.parse("_comparacao[0]", mode="eval").body
+        no.test.comparators = [ast.parse("_comparacao[1]", mode="eval").body]
+        limpar = ast.parse("_comparacao = None").body[0]
+        for novo in (guardar, guardar.targets[0], guardar.value, *ast.walk(no.test), *ast.walk(limpar)):
+            ast.copy_location(novo, no)
+        return [guardar, no, limpar]
+
+
+def _importar_testes(pasta, ficheiro):
+    caminho = os.path.join(pasta, ficheiro)
+    arvore = _GuardarValores().visit(ast.parse(Path(caminho).read_text(encoding="utf-8"), caminho))
+    especificacao = importlib.util.spec_from_file_location(ficheiro[:-3], caminho)
+    modulo = importlib.util.module_from_spec(especificacao)
+    sys.modules[ficheiro[:-3]] = modulo
+    exec(compile(arvore, caminho, "exec"), modulo.__dict__)
+    return modulo
+
+
 def _input_sem_resposta(pergunta=""):
     raise OSError("input() foi chamado sem o teste lhe dar uma resposta")
 
@@ -578,20 +609,14 @@ class Corredor:
             return None, "", ""
         quadro, n = quadro_teste
         linha = linecache.getline(caminho, n).strip()
-        return n, linha, self._explicar(linha, quadro)
+        return n, linha, self._explicar(quadro)
 
-    def _explicar(self, linha, quadro):
+    def _explicar(self, quadro):
         # Mostra o valor obtido quando o assert é uma comparação simples, como faz o pytest.
-        import ast
-        try:
-            no = ast.parse(linha).body[0]
-            teste = no.test
-            if not isinstance(teste, ast.Compare) or len(teste.ops) != 1:
-                return ""
-            esquerda = eval(compile(ast.Expression(teste.left), "<assert>", "eval"), quadro.f_globals, quadro.f_locals)
-            direita = eval(compile(ast.Expression(teste.comparators[0]), "<assert>", "eval"), quadro.f_globals, quadro.f_locals)
-        except Exception:
+        comparacao = quadro.f_locals.get("_comparacao")
+        if comparacao is None:
             return ""
+        esquerda, direita = comparacao
         curto = lambda v: (repr(v)[:300] + "...") if len(repr(v)) > 300 else repr(v)
         return f"obtido:   {curto(esquerda)}\nesperado: {curto(direita)}"
 
@@ -700,7 +725,7 @@ class Corredor:
         builtins.input = _input_sem_resposta
         erro_import = None
         try:
-            modulo = importlib.import_module(self.ficheiro_testes[:-3])
+            modulo = _importar_testes(self.pasta, self.ficheiro_testes)
             for nome, obj in list(vars(modulo).items()):
                 if nome.startswith("test") and inspect.isfunction(obj):
                     for parametros, ident in self._casos(obj):
@@ -823,7 +848,7 @@ async function correrPython(codigo){
   py.setStdout({ batched: t => saida.push(t) });
   py.setStderr({ batched: t => saida.push(t) });
   try{ await py.loadPackagesFromImports(codigo); }catch(e){}
-  const ns = py.runPython('{}');
+  const ns = py.runPython('{"__name__": "__main__"}');
   let erro = null;
   try{ py.runPython(codigo, { globals: ns }); }
   catch(e){ erro = String(e.message || e).trim().split('\n').filter(l => !l.includes('/lib/python3')).join('\n'); }

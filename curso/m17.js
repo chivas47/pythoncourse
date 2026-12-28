@@ -146,7 +146,7 @@ print(em_utc.astimezone(lisboa_verao))`],
 
 lisboa = ZoneInfo("Europe/Lisbon")
 print(datetime(2026, 7, 1, 12, 0, tzinfo=lisboa).utcoffset())   # 1:00:00, hora de verão`],
-          ["aviso", "No Windows, o `zoneinfo` precisa de `python -m pip install tzdata`, porque o sistema não traz a base de dados de fusos. E nunca compares nem subtraias uma data com fuso e outra sem: o Python levanta `TypeError`, e ainda bem."],
+          ["aviso", "No Windows, o `zoneinfo` precisa de `python -m pip install tzdata`, porque o sistema não traz a base de dados de fusos. E nunca compares nem subtraias uma data com fuso e outra sem: `<` e a subtração levantam `TypeError`, mas `==` dá `False` sem avisar."],
           ["obra", "'O relatório de ontem tem os pedidos da meia-noite à uma a mais' é um bilhete de bug clássico, e a causa é quase sempre uma data sem fuso, ou o servidor noutro fuso. Quando te pedirem 'os pedidos de ontem', a primeira pergunta é: ontem em que fuso?"]
         ],
         quiz: [
@@ -246,7 +246,7 @@ print(re.sub(r"\s+", " ", "muitos    espaços   aqui"))`],
           ]],
           ["h", "O vocabulário mínimo"],
           ["lista", [
-            "`\\d` algarismo, `\\w` letra, algarismo ou `_`, `\\s` espaço, `.` qualquer carácter.",
+            "`\\d` algarismo, `\\w` letra, algarismo ou `_`, `\\s` espaço, `.` qualquer carácter menos a mudança de linha.",
             "`[abc]` um destes, `[^abc]` qualquer menos estes, `[a-z]` um intervalo.",
             "`+` um ou mais, `*` zero ou mais, `?` opcional, `{3}` exatamente três, `{2,4}` entre dois e quatro.",
             "`^` e `$` início e fim, `\\.` um ponto verdadeiro, `|` alternativa."

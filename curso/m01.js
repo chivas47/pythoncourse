@@ -161,7 +161,7 @@ pip 24.0`],
       },
       {
         id: "1.4", titulo: "O primeiro programa: um ficheiro .py", min: 12, estado: "pronta",
-        meta: "No fim: escreves um programa num ficheiro, corres-lo no terminal e sabes o que fazer quando não corre.",
+        meta: "No fim: escreves um programa num ficheiro, corre-lo no terminal e sabes o que fazer quando não corre.",
         blocos: [
           ["p", "Um programa em Python é um ficheiro de texto com a extensão `.py`. Não tem nada de especial lá dentro: são linhas de texto que o interpretador lê de cima para baixo e executa uma a uma."],
           ["h", "Escrever"],

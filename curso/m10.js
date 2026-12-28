@@ -204,7 +204,7 @@ def levantar(saldo, valor):
 print(levantar(100, 30))
 print(levantar(100, 500))`],
           ["p", "A linha `class ErroDeValidacao(Exception):` com um `pass` por baixo é a receita para criar um tipo de erro novo, que é um `Exception` com outro nome. As classes a sério vêm no módulo 14; para exceções, estas duas linhas chegam."],
-          ["p", "Três linhas para uma classe de exceção. Herda de `Exception`, nunca de `BaseException`. Uma hierarquia rasa chega: uma exceção base do teu módulo e duas ou três específicas por baixo."],
+          ["p", "Herda de `Exception`, nunca de `BaseException`. Uma hierarquia rasa chega: uma exceção base do teu módulo e duas ou três específicas por baixo."],
           ["h", "Porque é que isto compensa"],
           ["lista", [
             "Quem chama pode apanhar `SaldoInsuficiente` sem apanhar todos os `ValueError` do mundo.",

@@ -138,12 +138,12 @@ def ler(caminho):
           ]],
           ["h", "Normalizar antes de validar"],
           ["py", String.raw`def a_numero(bruto):
-    """Aceita '1 234,56', '1234.56' e ' 12 '. Devolve None se não der."""
+    """Aceita '1 234,56', '1.234,56' e '1,234.56'. O último separador é o decimal. Devolve None se não der."""
     if bruto is None:
         return None
     limpo = bruto.strip().replace(" ", "").replace("\u00a0", "")
-    if limpo.count(",") == 1 and limpo.count(".") == 0:
-        limpo = limpo.replace(",", ".")
+    if limpo.rfind(",") > limpo.rfind("."):
+        limpo = limpo.replace(".", "").replace(",", ".")
     else:
         limpo = limpo.replace(",", "")
     try:
@@ -151,7 +151,7 @@ def ler(caminho):
     except ValueError:
         return None
 
-for bruto in ["39,90", "1 234,56", "1,234.56", " 12 ", "N/D", ""]:
+for bruto in ["39,90", "1 234,56", "1.234,56", "1,234.56", " 12 ", "N/D", ""]:
     print(repr(bruto), "->", a_numero(bruto))`],
           ["h", "Nunca deites uma linha fora em silêncio"],
           ["p", "Cada linha rejeitada leva o número da linha e o motivo. No fim entregas duas coisas: o relatório e a lista de rejeições. É a diferença entre um número em que se confia e um número que alguém vai ter de auditar."],
@@ -249,8 +249,8 @@ def test_valor_em_falta_tambem_e_rejeitado():
           ]],
           ["h", "Ensaio antes da corrida"],
           ["code", String.raw`$ importar --ficheiro clientes.csv --dry-run
-liria criar      412
-liria atualizar   38
+iria criar       412
+iria atualizar    38
 sem alterações  1150
 rejeitadas         6  (ver rejeitadas.csv)
 
@@ -415,12 +415,12 @@ def test_relogio_para_tras():
         id: "28.5", titulo: "Juntar dois sistemas e explicar as diferenças", min: 18, estado: "pronta",
         meta: "No fim: produzes uma reconciliação que diz quais são as diferenças e porquê, não só quantas.",
         blocos: [
-          ["p", "'O site diz 1204 encomendas, o sistema de faturação diz 1198. Descobre as seis.' Este pedido vai chegar-te, e a parte difícil não é programar: é normalizar duas realidades que foram construídas por equipas diferentes."],
+          ["p", "'O site diz 1204 encomendas, o sistema de faturação diz 1201. Descobre as três.' Este pedido vai chegar-te, e a parte difícil não é programar: é normalizar duas realidades que foram construídas por equipas diferentes."],
           ["h", "Antes de comparar, normaliza"],
           ["lista", [
             "A chave: um sistema tem `ENC-00123`, o outro tem `123`. Escreve uma função que converte os dois para a mesma forma e testa-a.",
             "Texto: espaços, maiúsculas, acentos. Nomes de clientes nunca coincidem à primeira.",
-            "Datas: fusos horários e o que conta como 'dia'. Uma encomenda das 23:50 em Lisboa é do dia seguinte em UTC.",
+            "Datas: fusos horários e o que conta como 'dia'. No verão, uma encomenda das 00:30 em Lisboa é do dia anterior em UTC.",
             "Dinheiro: cêntimos ou `Decimal` dos dois lados, e a mesma regra de arredondamento (aula 9.1)."
           ]],
           ["h", "As três diferenças possíveis"],
@@ -443,6 +443,7 @@ print(reconciliar(site, faturacao))`],
   4  só no site        todas depois das 23:00 de ontem  -> ainda não sincronizadas
   1  só na faturação   encomenda manual criada pelo apoio
   1  valor diferente   0,02 EUR  -> arredondamento do IVA linha a linha vs no total`],
+          ["p", "Pediram-te três e encontraste seis. Os totais só mostram o saldo: 4 a mais de um lado menos 1 do outro dá 3, e um valor diferente nem mexe na contagem. Por isso se compara registo a registo, e não total com total."],
           ["obra", "Ninguém quer 'há 6 diferenças'. Querem a tabela acima. Apresentar uma reconciliação com as causas agrupadas é o tipo de trabalho que faz um responsável lembrar-se do teu nome, e custa-te mais meia hora do que entregar o número."],
           ["aviso", "Uma reconciliação é uma fotografia de um instante. Se os dois sistemas estiverem a mudar enquanto comparas, geras diferenças que não existem. Fixa uma janela temporal explícita e escreve-a no relatório: 'encomendas criadas até 2026-03-14 00:00 UTC'."]
         ],

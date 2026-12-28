@@ -146,7 +146,7 @@ print(estado_saude({"base_de_dados": False, "cache": True}))`],
           ]],
           ["aviso", "Alertas que disparam sem ninguém fazer nada ensinam a equipa a ignorar alertas. Cada alerta deve ter uma ação associada. Se a resposta habitual é 'passa daqui a bocado', não devia ser alerta, devia ser um gráfico."],
           ["h", "A média mente"],
-          ["p", "Latência média de 200 milissegundos pode esconder que um em cada vinte utilizadores espera quatro segundos. Olha para o percentil 95 e para o 99, que é onde vivem as pessoas que desistem e mudam de fornecedor."],
+          ["p", "Latência média de 300 milissegundos pode esconder que um em cada vinte utilizadores espera quatro segundos. Olha para o percentil 95 e para o 99, que é onde vivem as pessoas que desistem e mudam de fornecedor."],
           ["obra", "Numa entrevista, 'como sabes que o teu serviço está a funcionar' separa quem já publicou de quem só correu localhost. A resposta completa fala de rota de saúde, registos com identificador de pedido, métricas de erro e latência, e um plano de voltar atrás."],
           ["aviso", "A primeira coisa a montar não é o painel de gráficos: é conseguir voltar à versão anterior num comando. Sem isso, todos os problemas duram o tempo de encontrar a causa, em vez de durarem dois minutos."]
         ],

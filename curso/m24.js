@@ -43,7 +43,7 @@ ORDER BY encomendas DESC;`],
 
 EXPLAIN QUERY PLAN
 SELECT * FROM encomendas WHERE cliente_id = 42;`],
-          ["p", "`EXPLAIN` mostra o plano escolhido. Ver `SCAN TABLE` numa tabela grande é o sinal de que falta um índice; `SEARCH TABLE ... USING INDEX` é o que queres ver."],
+          ["p", "`EXPLAIN` mostra o plano escolhido. Ver `SCAN encomendas` numa tabela grande é o sinal de que falta um índice; `SEARCH encomendas USING INDEX ...` é o que queres ver. Versões antigas do SQLite escrevem `SCAN TABLE encomendas`."],
           ["obra", "O pedido típico do primeiro mês: 'quantos clientes novos por mês no último ano, incluindo os meses a zero'. Envolve agregação, formatação de datas e um `LEFT JOIN` com uma tabela de meses. Se souberes escrever isto, já vales o ordenado."],
           ["aviso", "`SELECT *` em código de produção é dívida: traz colunas que não usas, parte quando alguém acrescenta uma coluna nova e esconde o que a consulta precisa mesmo. Escreve as colunas."]
         ],
@@ -117,7 +117,9 @@ for linha in ligacao.execute("SELECT nome, preco FROM produtos ORDER BY preco DE
           ["aviso", "Os pontos de interrogação não são estilo: são a diferença entre código seguro e a vulnerabilidade mais explorada da história da web. Nunca construas SQL com f-strings ou com `+`, nem com dados que 'vêm de dentro'. Nunca é nunca."],
           ["code", String.raw`# catástrofe à espera de acontecer
 cursor.execute(f"SELECT * FROM utilizadores WHERE nome = '{nome}'")
-# com nome = "x'; DROP TABLE utilizadores; --" perdeste a tabela
+# com nome = "x' OR '1'='1" devolve os utilizadores todos
+# com nome = "x'; DROP TABLE utilizadores; --" perdes a tabela, nas bases que
+# aceitam vários comandos de uma vez (o execute do sqlite3 recusa)
 
 # correto
 cursor.execute("SELECT * FROM utilizadores WHERE nome = ?", (nome,))`],

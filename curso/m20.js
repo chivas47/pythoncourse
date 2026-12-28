@@ -42,7 +42,7 @@ mypy vendas/`],
     return preco * (1 - pct / 100)
 
 desconto("100", 20)
-# error: Argument 1 has incompatible type "str"; expected "float"`],
+# error: Argument 1 to "desconto" has incompatible type "str"; expected "float"  [arg-type]`],
           ["p", "Aquele erro apareceu sem correr o programa. Num projeto grande, o mypy apanha centenas de casos destes, sobretudo `None` onde ninguém esperava `None`. Começa por o correr só nos módulos novos: `strict` desde o dia um num projeto antigo é desmoralizante."],
           ["obra", "Numa candidatura, um repositório com `pyproject.toml` configurado, `ruff` limpo e testes a passar diz mais sobre ti do que qualquer linha do CV. Diz que já trabalhaste em equipa, mesmo que ainda não tenhas trabalhado."],
           ["aviso", "`# noqa` desliga um aviso naquela linha e serve para casos justificados, com comentário a explicar. Ficheiros cheios de `noqa` são a prova de que a configuração está errada, e é a configuração que se corrige."]
@@ -96,7 +96,7 @@ def test_ficheiro_limpo():
           ["code", String.raw`def procurar(email: str) -> dict | None: ...
 
 utilizador = procurar("ana@exemplo.pt")
-print(utilizador["nome"])   # mypy: Value of type "dict | None" is not indexable`],
+print(utilizador["nome"])   # mypy: Value of type "dict[Any, Any] | None" is not indexable`],
           ["p", "`X | None`, que em código antigo aparece como `Optional[X]`, obriga quem chama a tratar a ausência. O mypy recusa o acesso até haver um `if utilizador is None:` antes."],
           ["h", "TypedDict: a forma de um dicionário"],
           ["code", String.raw`from typing import TypedDict
@@ -236,7 +236,7 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files`],
-          ["p", "A partir daqui, o commit é recusado se o formatador tiver mudado alguma coisa. Corres outra vez e o commit passa. Parece chato durante dois dias e depois deixas de pensar nisso."],
+          ["p", "A partir daqui, o commit é recusado se o formatador tiver mudado alguma coisa. Fazes `git add` às alterações dele, repetes o commit e passa. Parece chato durante dois dias e depois deixas de pensar nisso."],
           ["aviso", "Não ponhas a suite de testes inteira no pre-commit. Um gancho que demora um minuto faz com que a equipa comece a usar `--no-verify`, e aí perdeste tudo. Ganchos rápidos localmente, testes completos no servidor."],
           ["h", "Integração contínua: o servidor não se esquece"],
           ["code", String.raw`# .github/workflows/ci.yml

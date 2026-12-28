@@ -58,7 +58,7 @@ print(a.area(), b.area())`],
 
 
 print(Retangulo(3, 4).e_maior_que(Retangulo(2, 2)))`],
-          ["aviso", "Esquecer o `self` na definição de um método dá `TypeError: area() takes 0 positional arguments but 1 was given`, porque o Python passa sempre o objeto. Esquecer o `self.` numa atribuição dentro do `__init__` cria uma variável local que desaparece no fim, e o atributo nunca chega a existir."],
+          ["aviso", "Esquecer o `self` na definição de um método dá `TypeError: Retangulo.area() takes 0 positional arguments but 1 was given`, porque o Python passa sempre o objeto. Esquecer o `self.` numa atribuição dentro do `__init__` cria uma variável local que desaparece no fim, e o atributo nunca chega a existir."],
           ["obra", "Uma classe vale a pena quando há dados e regras que andam sempre juntos: um retângulo e a sua área, uma conta e as regras de levantamento. Se só tens dados, um dicionário ou uma dataclass (aula 14.3) chegam; se só tens cálculo, uma função chega. Classes por hábito são das coisas mais comentadas em revisão de código."]
         ],
         quiz: [

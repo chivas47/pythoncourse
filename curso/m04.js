@@ -215,8 +215,8 @@ else:
           ["aviso", "Uma função com `if` e `elif` e sem `else` final devolve `None` quando nenhum ramo é verdadeiro, sem dar erro. O teste que apanha isto é o do caso de que te esqueceste, por isso testa sempre as fronteiras entre ramos."]
         ],
         quiz: [
-          { p: "Escreves `if saldo > 1000: ... elif saldo > 100: ...` e nenhum cliente com 5000 euros cai no primeiro ramo. O que investigas primeiro?", o: ["A ordem das condições","Se `saldo` é texto em vez de número","A indentação"], c: 1,
-            e: "A ordem está certa. Se veio de um ficheiro ou de um formulário, `saldo` é `str` e a comparação de texto com número rebenta, ou pior, compara alfabeticamente noutras linguagens. Confirma o tipo antes de mexer na lógica." }
+          { p: "Escreves `if saldo > 100: ... elif saldo > 1000: ...` e nenhum cliente com 5000 euros chega ao segundo ramo. Porquê?", o: ["`saldo` é texto em vez de número","A primeira condição já é verdadeira, e o `elif` nem é avaliado","Falta um `else` no fim"], c: 1,
+            e: "5000 também é maior do que 100, por isso fica no primeiro ramo. Põe a condição mais restrita primeiro: `if saldo > 1000:` e só depois `elif saldo > 100:`. Se `saldo` fosse texto, a comparação dava `TypeError`." }
         ],
         exercicio: {
           ficheiro: "notas.py",
@@ -303,7 +303,7 @@ print(estado)`],
         ],
         exercicio: {
           ficheiro: "bilhetes.py",
-          enunciado: "Escreve três funções. `preco_bilhete(idade, estudante)`: menores de 6 anos não pagam (0), maiores de 65 ou estudantes pagam 4.5, os restantes pagam 9. `pode_conduzir(idade, tem_carta)`: só com 18 ou mais anos e carta. `nome_a_mostrar(nome)`: devolve o nome sem espaços nas pontas, ou `\"anónimo\"` se ficar vazio.",
+          enunciado: "Escreve três funções. `preco_bilhete(idade, estudante)`: menores de 6 anos não pagam (0), quem tem 65 anos ou mais, ou é estudante, paga 4.5, os restantes pagam 9. `pode_conduzir(idade, tem_carta)`: só com 18 ou mais anos e carta. `nome_a_mostrar(nome)`: devolve o nome sem espaços nas pontas, ou `\"anónimo\"` se ficar vazio.",
           inicio: String.raw`def preco_bilhete(idade, estudante):
     pass
 
@@ -330,8 +330,10 @@ def test_estudante_tem_desconto():
     assert preco_bilhete(20, True) == 4.5
 
 
-def test_mais_de_65_tem_desconto():
+def test_a_partir_dos_65_tem_desconto():
+    assert preco_bilhete(65, False) == 4.5
     assert preco_bilhete(70, False) == 4.5
+    assert preco_bilhete(64, False) == 9
 
 
 def test_adulto_paga_tudo():

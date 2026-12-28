@@ -115,7 +115,7 @@ if __name__ == "__main__":
             "Em último recurso, importa dentro da função em vez de no topo, e escreve porquê num comentário."
           ]],
           ["h", "A superfície pública"],
-          ["p", "Nomes que começam por underscore são privados por convenção: ninguém de fora os deve usar. `__all__` no topo do módulo declara o que sai quando alguém importa. Isto é o teu contrato com o resto da equipa."],
+          ["p", "Nomes que começam por underscore são privados por convenção: ninguém de fora os deve usar. `__all__` no topo do módulo declara quais são os nomes públicos. Só limita o `from modulo import *`; um import pelo nome continua a funcionar. É o teu contrato com o resto da equipa."],
           ["code", String.raw`__all__ = ["resumir", "exportar"]
 
 def _formatar_linha(v):   # detalhe interno

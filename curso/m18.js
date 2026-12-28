@@ -345,7 +345,7 @@ def contar(n):
     return 0 if n == 0 else 1 + contar(n - 1)
 
 contar(10000)   # RecursionError: maximum recursion depth exceeded`],
-          ["aviso", "Aumentar o limite com `sys.setrecursionlimit` é a solução errada em quase todos os casos: continuas a gastar pilha a sério e o que ganhas é um estouro do interpretador em vez de uma exceção. Converte para ciclo."],
+          ["aviso", "Aumentar o limite com `sys.setrecursionlimit` é a solução errada em quase todos os casos: continuas a gastar pilha a sério e arriscas-te a que o interpretador rebente em vez de levantar uma exceção. Converte para ciclo."],
           ["h", "Converter para ciclo com uma pilha explícita"],
           ["py", String.raw`def recolher_iterativo(estrutura, campo):
     encontrados = []
@@ -363,7 +363,7 @@ contar(10000)   # RecursionError: maximum recursion depth exceeded`],
 
 dados = {"nome": "raiz", "filhos": [{"nome": "a", "filhos": []}]}
 print(recolher_iterativo(dados, "nome"))`],
-          ["p", "É a mesma ideia: a lista `por_ver` faz o papel da pilha de chamadas. Fica um pouco mais feio e deixa de ter limite de profundidade."],
+          ["p", "É a mesma ideia: a lista `por_ver` faz o papel da pilha de chamadas. Fica um pouco mais feio e deixa de ter limite de profundidade. Com estruturas maiores, os resultados podem sair por outra ordem, porque o `pop()` tira sempre o último a entrar."],
           ["h", "Memoização: recursão que repete trabalho"],
           ["py", String.raw`import functools, time
 

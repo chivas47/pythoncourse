@@ -5,7 +5,7 @@ CURSO.modulos.push({
   licoes: [
       {
         id: "6.1", titulo: "Listas: criar, ler e percorrer", min: 14, estado: "pronta",
-        meta: "No fim: crias listas, lês os elementos pela posição, percorres-las com for e constróis listas novas dentro de um ciclo.",
+        meta: "No fim: crias listas, lês os elementos pela posição, percorre-las com for e constróis listas novas dentro de um ciclo.",
         blocos: [
           ["p", "Uma lista guarda vários valores por ordem, numa só variável. Escreve-se entre parênteses retos, com os elementos separados por vírgulas."],
           ["py", String.raw`compras = ["pão", "leite", "ovos"]
