@@ -26,8 +26,8 @@ no `index.html`. Os exercícios marcados `soLocal` (threads e asyncio) não têm
 ## Testes
 
 O separador Testes gera testes com as matérias escolhidas, só com escolha múltipla, só com
-exercícios de programar ou com os dois, de uma a seis versões, com correção automática e folhas
-para imprimir. Cada teste é calibrado para cerca de 60 minutos, sem o mostrar, e vale 20 valores. Junta perguntas das
+exercícios de programar ou com os dois, de uma a seis versões, com correção automática, folhas
+para imprimir e um PDF por versão só com as perguntas. Cada teste é calibrado para cerca de 60 minutos, sem o mostrar, e vale 20 valores. Junta perguntas das
 aulas, exercícios do curso e um banco que só existe nos testes (`curso/testes.js` e `curso/testes-extra.js`). O teste é calculado
 a partir do endereço da página: o mesmo endereço dá sempre o mesmo teste, enquanto o banco de perguntas não mudar.
 
@@ -48,6 +48,7 @@ São 130 aulas e 124 exercícios. As restantes aulas (preparação da máquina, 
 
 ```
 index.html               o site: vistas, rotina dos exercícios e o corredor de testes do browser
+pdf.js                   escreve os PDF dos testes, sem bibliotecas
 curso/indice.js          fases, pasta de trabalho e a partir de que aula entram o git e o ruff na rotina
 curso/ajuda.js           glossário e pistas dos exercícios (módulos 1 a 11)
 curso/mNN.js             um ficheiro por módulo
