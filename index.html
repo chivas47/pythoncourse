@@ -303,6 +303,7 @@ header.curto h1,header.curto #sub{display:none}
 <script src="curso/m30.js"></script>
 <script src="curso/testes.js"></script>
 <script src="curso/testes-extra.js"></script>
+<script src="pdf.js"></script>
 <!-- Corredor de testes para a verificação no browser. É Python, lido pelo motor quando é preciso. -->
 <script type="text/x-python" id="corredor">
 # Corredor de testes do Caderno.
@@ -1242,9 +1243,10 @@ function vistaTestes(){
     <h2>Quantas versões?</h2>
     <p>As versões cobrem as mesmas matérias e só repetem perguntas quando não há outras.</p>
     <div class="so" id="quantas" role="group" aria-label="Número de versões">${[...LETRAS].map((_, i) => `<button class="btn claro peq" data-n="${i + 1}">${i + 1}</button>`).join('')}</div>
-    <p style="margin-top:22px"><button class="btn" id="gerar"></button></p>`;
+    <p style="margin-top:22px"><button class="btn" id="gerar"></button> <button class="btn claro" id="gerar-pdf"></button></p>
+    <p class="mini">Os PDF têm só as perguntas, um ficheiro por versão. A correção fica na página do teste, que se abre a seguir.</p>`;
   let quantas = antes.quantas;
-  const caixas = [...document.querySelectorAll('input[name=mod]')], gerar = document.getElementById('gerar');
+  const caixas = [...document.querySelectorAll('input[name=mod]')], gerar = document.getElementById('gerar'), gerarPdf = document.getElementById('gerar-pdf');
   const pintar = () => {
     document.querySelectorAll('#quantas button').forEach(b => {
       b.classList.toggle('on', +b.dataset.n === quantas);
@@ -1252,18 +1254,24 @@ function vistaTestes(){
     });
     const n = caixas.filter(c => c.checked).length;
     gerar.disabled = !n;
+    gerarPdf.hidden = !n;
+    gerarPdf.textContent = `Criar ${plural(quantas, 'PDF', 'PDFs')}`;
     gerar.textContent = n ? `Gerar ${plural(quantas, 'teste', 'versões')} com ${plural(n, 'matéria', 'matérias')}` : 'Escolhe pelo menos uma matéria';
   };
   caixas.forEach(c => c.onchange = pintar);
   document.getElementById('todas').onclick = () => { caixas.forEach(c => c.checked = true); pintar(); };
   document.getElementById('nenhuma').onclick = () => { caixas.forEach(c => c.checked = false); pintar(); };
   document.querySelectorAll('#quantas button').forEach(b => b.onclick = () => { quantas = +b.dataset.n; pintar(); });
-  gerar.onclick = () => {
+  const abrirTeste = comPdf => {
     const mods = caixas.filter(c => c.checked).map(c => +c.value);
     const tipo = document.querySelector('input[name=tipo]:checked').value;
     guarda('testes-escolha', { mods, quantas, tipo });
-    irPara(`#/testes/${mods.join('-')}/${tipo}/${quantas}/${novoCodigo()}/A`);
+    const codigo = novoCodigo();
+    if(comPdf) descarregarPdfs(gerarVersoes(mods, tipo, quantas, codigo), mods, codigo);
+    irPara(`#/testes/${mods.join('-')}/${tipo}/${quantas}/${codigo}/A`);
   };
+  gerar.onclick = () => abrirTeste(false);
+  gerarPdf.onclick = () => abrirTeste(true);
   pintar();
 }
 const novoCodigo = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
@@ -1315,9 +1323,12 @@ function vistaTeste(mods, tipo, quantas, codigo, letra){
     <p class="mini" style="margin-bottom:16px">${TIPOS[tipo][0]} · ${esc(listaMaterias(ns))}</p>
     ${nv > 1 ? `<div class="so">Versão: ${versoes.map(v => `<a class="btn claro peq ${v === t ? 'on' : ''}" ${v === t ? 'aria-current="page"' : ''} href="${base + v.letra}">${v.letra}</a>`).join('')}</div>` : ''}
     <div class="acoes" style="flex-wrap:wrap">
+      <button class="btn claro peq" id="pdf">${nv > 1 ? `PDF da versão ${letra}` : 'Descarregar PDF'}</button>
+      ${nv > 1 ? `<button class="btn claro peq" id="pdfs">PDF das ${nv} versões</button>` : ''}
       <button class="btn claro peq" id="imprimir">Imprimir${nv > 1 ? ' todas as versões' : ''}</button>
       <button class="btn claro peq" id="imprimir-correcao">Imprimir a correção</button>
       <button class="btn claro peq" id="outro">Gerar outro teste</button></div>
+    <p class="mini">Cada PDF tem só as perguntas de uma versão.${nv > 1 ? ' Se o browser perguntar, deixa-o descarregar vários ficheiros.' : ''} Imprimir junta espaço para as respostas.</p>
     ${avisos.map(a => `<p class="aviso">${esc(a)}</p>`).join('')}
     <p>${plural(t.perguntas.length, 'pergunta', 'perguntas')}, 20 valores. As respostas ficam guardadas neste browser. Para dares este teste a outra pessoa, envia-lhe o endereço desta página.</p>
     ${t.perguntas.map((p, i) => `<section class="pergunta" id="p${i}">
@@ -1337,6 +1348,8 @@ function vistaTeste(mods, tipo, quantas, codigo, letra){
       if(barra) ligarEditor(campo, barra);
     }
   });
+  document.getElementById('pdf').onclick = () => descarregarPdfs([t], ns, codigo);
+  if(nv > 1) document.getElementById('pdfs').onclick = () => descarregarPdfs(versoes, ns, codigo);
   document.getElementById('imprimir').onclick = () => imprimirTeste(versoes, ns, codigo, false);
   document.getElementById('imprimir-correcao').onclick = () => imprimirTeste(versoes, ns, codigo, true);
   document.getElementById('outro').onclick = () => irPara(`#/testes/${ns.join('-')}/${tipo}/${nv}/${novoCodigo()}/A`);
@@ -1390,6 +1403,36 @@ async function corrigirTeste(t, minhas, botao){
   document.getElementById('alterar').onclick = () => { porLink = true; rotear(); };
 }
 
+// Um PDF com as perguntas de uma versão, sem respostas nem correção.
+function pdfDoTeste(t, ns, codigo){
+  const blocos = [[
+    { texto: 'Teste de Python, versão ' + t.letra, tam: 18, negrito: true },
+    { texto: listaMaterias(ns), antes: 4 },
+    { texto: 'Nome: ______________________________________   Data: ______________', antes: 14 }
+  ]];
+  t.perguntas.forEach((p, i) => {
+    const bloco = [{ texto: `${i + 1}. ${NOMES_TIPO[p.tipo]} (${valores(p.cotacao)})`, tam: 11.5, negrito: true, antes: 18 }];
+    if(p.tipo === 'ex'){
+      const ex = p.l.exercicio;
+      bloco.push({ texto: ex.enunciado, antes: 4 });
+      for(const [nome, conteudo] of Object.entries(ex.apoio || {})) bloco.push({ texto: `Ficheiro de apoio \`${nome}\`:`, antes: 6 }, { codigo: conteudo, fundo: true, antes: 4 });
+      if(ex.inicio.trim()) bloco.push({ texto: 'Começa assim:', antes: 6 }, { codigo: ex.inicio, fundo: true, antes: 4 });
+    } else {
+      bloco.push(p.tipo === 'saida' ? { codigo: p.s.codigo, fundo: true, antes: 5 } : { texto: p.q.p, antes: 4 });
+      opcoesDe(p, t.letra).forEach((o, j) => bloco.push({ [p.tipo === 'saida' ? 'codigo' : 'texto']: p.q.o[o], prefixo: LETRAS[j] + '.', margem: 12, antes: 5 }));
+    }
+    blocos.push(bloco);
+  });
+  return criarPdf({ titulo: `Teste de Python, versão ${t.letra}`, rodape: `Versão ${t.letra} · código ${codigo}`, blocos });
+}
+async function descarregarPdfs(versoes, ns, codigo){
+  for(const [i, t] of versoes.entries()){
+    // com um intervalo entre ficheiros, senão alguns browsers só guardam o último
+    if(i) await new Promise(r => setTimeout(r, 400));
+    descarregar(`teste-python-${codigo}-versao-${t.letra}.pdf`, pdfDoTeste(t, ns, codigo), 'application/pdf');
+  }
+}
+
 function imprimirTeste(versoes, ns, codigo, correcao){
   document.getElementById('folhas').innerHTML = versoes.map(t => `<section class="folha">
     <h1>${correcao ? 'Correção' : 'Teste de Python'}${versoes.length > 1 ? ', versão ' + t.letra : ''}</h1>
@@ -1407,7 +1450,7 @@ function imprimirTeste(versoes, ns, codigo, correcao){
       return cab + (correcao
         ? `<p>${p.l.id ? `Exercício da aula ${p.l.id}` : `Matéria do módulo ${p.n}`}. A resposta está certa se passar nestes testes:</p><pre>${esc(ex.testes)}</pre>`
         : `<p>${emLinha(ex.enunciado)}</p>${Object.entries(ex.apoio || {}).map(([nome, c]) => `<p>Ficheiro de apoio <code>${esc(nome)}</code>:</p><pre>${esc(c)}</pre>`).join('')}
-           <p>Começa assim:</p><pre>${esc(ex.inicio.trim())}</pre><div class="espaco"></div>`);
+           ${ex.inicio.trim() ? `<p>Começa assim:</p><pre>${esc(ex.inicio.trim())}</pre>` : ''}<div class="espaco"></div>`);
     })() + '</article>').join('')}</section>`).join('');
   document.body.classList.add('a-imprimir');
   window.addEventListener('afterprint', () => document.body.classList.remove('a-imprimir'), { once: true });
@@ -1489,9 +1532,9 @@ function vistaAjuda(seccao){
 }
 
 /* ---------- interações ---------- */
-function descarregar(nome, conteudo){
+function descarregar(nome, conteudo, tipo = 'text/x-python'){
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([conteudo], { type: 'text/x-python' }));
+  a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
   a.download = nome;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
