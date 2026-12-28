@@ -5,7 +5,7 @@ CURSO.modulos.push({
   licoes: [
       {
         id: "3.1", titulo: "A primeira função: def e chamar", min: 14, estado: "pronta",
-        meta: "No fim: defines funções com parâmetros, chamas-las as vezes que quiseres e sabes o que a indentação quer dizer.",
+        meta: "No fim: defines funções com parâmetros, chama-las as vezes que quiseres e sabes o que a indentação quer dizer.",
         blocos: [
           ["p", "Até aqui, os teus programas corriam de cima a baixo, uma vez. Uma função é um bloco de código com nome que só corre quando o chamas, e que podes chamar as vezes que quiseres. Já usaste várias: `print`, `len`, `input`, `round`. Hoje escreves as tuas."],
           ["py", String.raw`def saudar():
@@ -325,7 +325,7 @@ def test_nao_usa_global():
       },
       {
         id: "3.5", titulo: "Testar as tuas funções", min: 18, estado: "pronta",
-        meta: "No fim: escreves um ficheiro de testes com assert, corres-lo com pytest e sabes o que distingue um teste bom de um inútil.",
+        meta: "No fim: escreves um ficheiro de testes com assert, corre-lo com pytest e sabes o que distingue um teste bom de um inútil.",
         blocos: [
           ["p", "Desde a aula 1.6 que corres testes que outra pessoa escreveu. Hoje escreves os teus. Um teste é uma função com um nome começado por `test_` que chama o teu código e verifica o resultado com `assert`."],
           ["h", "assert"],

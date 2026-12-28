@@ -1,7 +1,7 @@
 def preco_bilhete(idade, estudante):
     if idade < 6:
         return 0
-    elif idade > 65 or estudante:
+    elif idade >= 65 or estudante:
         return 4.5
     else:
         return 9

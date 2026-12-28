@@ -57,7 +57,7 @@ def obter_produto(produto_id: int):
           ["aviso", "Devolver o objeto interno diretamente expõe campos que ninguém devia ver: hashes de password, notas internas, identificadores de sistemas terceiros. Define um modelo de saída separado do modelo de entrada. É a fuga de dados mais comum em APIs feitas à pressa."]
         ],
         quiz: [
-          { p: "Um cliente envia `preco` como texto e a tua API responde 500. Onde está o erro de desenho?", o: ["No cliente, que enviou mal","Na tua API, que devia validar à entrada e responder 422","Em lado nenhum, 500 serve"], c: 1,
+          { p: "Um cliente envia `\"caro\"` no campo `preco` e a tua API responde 500. Onde está o erro de desenho?", o: ["No cliente, que enviou mal","Na tua API, que devia validar à entrada e responder 422","Em lado nenhum, 500 serve"], c: 1,
             e: "500 significa 'a culpa é minha'. Dados inválidos do cliente são 4xx, com a indicação do campo. É o que a validação à entrada te dá sem escreveres código." }
         ],
         exercicio: {
@@ -137,7 +137,7 @@ def ler(produto_id: int, repo: RepositorioProdutos = Depends(obter_repo)):
           ["code", String.raw`@app.exception_handler(NaoEncontrado)
 def tratar_nao_encontrado(pedido, exc):
     return JSONResponse(status_code=404, content={"detalhe": str(exc)})`],
-          ["aviso", "PUT substitui o recurso inteiro, PATCH altera só os campos enviados. Implementar PUT como se fosse PATCH é o bug silencioso que apaga os campos que o cliente não mandou. Decide qual suportas e documenta."],
+          ["aviso", "PUT substitui o recurso inteiro, PATCH altera só os campos enviados. Implementar PATCH como se fosse PUT é o bug silencioso que apaga os campos que o cliente não mandou. Decide qual suportas e documenta."],
           ["h", "Alterações de esquema"],
           ["p", "A tabela vai mudar. Migrações com Alembic geram e aplicam essas alterações de forma versionada, com o histórico no git ao lado do código. Alterar a base de dados à mão em produção é a origem daquele momento em que o ambiente de testes deixa de se parecer com o real."],
           ["obra", "Numa entrevista para júnior de backend, o exercício mais comum é exatamente isto: um CRUD com validação, 404 tratado e um teste. Fá-lo uma vez de raiz, sem copiar, e ficas com a resposta pronta para o resto do ano."]
@@ -236,9 +236,15 @@ def test_preco_invalido_da_422():
           ["p", "Três testes, três caminhos: o feliz, o inexistente e o inválido. É o mínimo por recurso, e já apanha a maioria das regressões que um júnior introduz."],
           ["h", "Base de dados de teste"],
           ["p", "Os testes não podem tocar na base de dados real. Substitui-se a dependência que dá a sessão por uma que aponta para SQLite em memória, criada e destruída por teste. É a fixture da aula 19.2 aplicada a uma API."],
-          ["code", String.raw`@pytest.fixture
+          ["code", String.raw`from sqlalchemy.pool import StaticPool
+
+@pytest.fixture
 def cliente():
-    motor = create_engine("sqlite:///:memory:")
+    motor = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     Base.metadata.create_all(motor)
 
     def sessao_de_teste():
@@ -248,6 +254,7 @@ def cliente():
     app.dependency_overrides[obter_sessao] = sessao_de_teste
     yield TestClient(app)
     app.dependency_overrides.clear()`],
+          ["p", "O SQLite em memória cria uma base vazia por cada ligação, e o FastAPI atende os pedidos noutra thread. O `StaticPool` obriga todos a usar a mesma ligação; sem ele, o teste falha com `no such table`."],
           ["p", "`dependency_overrides` é o FastAPI a deixar-te trocar qualquer dependência no teste. Sem esse gancho, terias de mexer em variáveis globais, que é como se escrevem suites que só passam à primeira execução."],
           ["h", "A pirâmide, sem religião"],
           ["lista", [

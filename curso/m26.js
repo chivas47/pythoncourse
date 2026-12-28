@@ -158,7 +158,7 @@ async def mau():
 async def bom():
     await asyncio.sleep(2)`],
           ["obra", "Em entrevistas, a pergunta é quase sempre a mesma: 'quando é que async ajuda?'. A resposta em duas frases: quando o programa passa o tempo à espera de entrada e saída, não quando passa o tempo a calcular. E o Python continua a ter um ciclo de eventos só, num único núcleo."],
-          ["aviso", "Não converta o projeto todo para async por moda. Código assíncrono contamina: quem chama uma corotina tem de ser corotina também. Se não tens um problema de espera, o custo em complexidade não se paga."]
+          ["aviso", "Não convertas o projeto todo para async por moda. Código assíncrono contamina: quem chama uma corotina tem de ser corotina também. Se não tens um problema de espera, o custo em complexidade não se paga."]
         ],
         quiz: [
           { p: "O teu serviço async ficou mais lento depois de acrescentares um cálculo pesado numa rota. Porquê?", o: ["Falta memória","O cálculo bloqueia o ciclo de eventos e trava todos os outros pedidos","async é sempre mais lento"], c: 1,
@@ -230,7 +230,7 @@ def test_main_corre_a_corotina():
         id: "26.3", titulo: "asyncio a sério: gather, limites e tempo máximo", min: 17, estado: "pronta",
         meta: "No fim: lanças muitas corotinas ao mesmo tempo com gather, limitas quantas correm com um semáforo e dás um tempo máximo a cada uma.",
         blocos: [
-          ["p", "Na aula anterior esperaste por uma coisa de cada vez. O ganho do async aparece quando lanças muitas esperas ao mesmo tempo. Três ferramentas fazem quase todo o trabalho: `gather`, um semáforo e um tempo máximo."],
+          ["p", "Usar `await` numa coisa de cada vez não poupa tempo nenhum. O ganho do async aparece quando lanças muitas esperas ao mesmo tempo. Três ferramentas fazem quase todo o trabalho: `gather`, um semáforo e um tempo máximo."],
           ["code", String.raw`import asyncio
 
 
@@ -261,7 +261,7 @@ asyncio.run(principal())`],
     resultado = await asyncio.wait_for(obter(7), timeout=2.0)
 except TimeoutError:
     resultado = None`],
-          ["p", "Um serviço externo que não responde não te pode prender para sempre. `asyncio.wait_for` cancela a corotina ao fim do tempo e levanta `TimeoutError`. No Python 3.11 há também `async with asyncio.timeout(2):`, para um bloco inteiro."],
+          ["p", "Um serviço externo que não responde não te pode prender para sempre. `asyncio.wait_for` cancela a corotina ao fim do tempo e levanta `TimeoutError`. Desde o Python 3.11 há também `async with asyncio.timeout(2):`, para um bloco inteiro."],
           ["aviso", "`gather` sem `return_exceptions=True` levanta a primeira exceção que aparecer, mas não cancela as outras corotinas, que continuam a correr sem ninguém à espera delas. Decide de propósito: ou recolhes as exceções, ou tratas cada falha dentro da própria corotina, como no exercício."],
           ["obra", "Um cliente que faz duzentos pedidos a uma API com um limite de dez em paralelo e cinco segundos de tempo máximo por pedido é código que vais escrever, ou rever, no primeiro ano. As três decisões estão sempre lá: quantos ao mesmo tempo, quanto tempo esperar, e o que fazer com os que falham."]
         ],

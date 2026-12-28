@@ -123,7 +123,7 @@ print(len(nome))`],
           ["py", String.raw`linha = " TECLADO ; 39,90 ; 2 "
 produto, preco, qtd = [p.strip() for p in linha.split(";")]
 print(produto.capitalize(), float(preco.replace(",", ".")), int(qtd))`],
-          ["aviso", "Construir texto com `texto += linha` dentro de um ciclo cria uma string nova em cada volta e copia tudo outra vez. Com 100 mil linhas isso é lentidão a sério. Junta numa lista e faz `\"\".join(lista)` no fim."],
+          ["aviso", "Construir texto com `texto += linha` dentro de um ciclo pode criar uma string nova em cada volta e copiar tudo outra vez. O Python às vezes consegue evitar a cópia, mas não conta com isso: com o texto guardado num objeto, como `self.texto += linha`, 100 mil linhas já demoram segundos. Junta numa lista e faz `\"\".join(lista)` no fim."],
           ["h", "Acentos, bytes e o dia em que o ficheiro rebenta"],
           ["p", "Uma `str` são caracteres. Um ficheiro no disco são bytes. A tradução entre os dois chama-se codificação, e hoje a resposta certa é quase sempre UTF-8. `UnicodeDecodeError` significa que estás a ler bytes com a tabela errada."],
           ["py", String.raw`palavra = "olá"
@@ -131,7 +131,7 @@ print(len(palavra))
 print(palavra.encode("utf-8"))
 print(len(palavra.encode("utf-8")))
 print(b"ol\xc3\xa1".decode("utf-8"))`],
-          ["obra", "O ficheiro que o cliente exportou do Excel vem em `cp1252` ou `latin-1` e traz um BOM à cabeça. Abre-se com `encoding=\"utf-8-sig\"` quando há BOM, e pede-se a origem do ficheiro quando há acentos partidos. Escreve sempre `encoding=` explícito: o valor por omissão muda de sistema para sistema e o teu código deixa de funcionar na máquina do colega."],
+          ["obra", "O ficheiro que o cliente exportou do Excel vem em `cp1252`, ou em UTF-8 com um BOM à cabeça, que são três bytes de marca. Abre-se com `encoding=\"utf-8-sig\"` quando há BOM e com `encoding=\"cp1252\"` no outro caso, e pede-se a origem do ficheiro quando há acentos partidos. Escreve sempre `encoding=` explícito: até ao Python 3.14, o valor por omissão muda de sistema para sistema e o teu código deixa de funcionar na máquina do colega."],
           ["h", "Formatar"],
           ["py", String.raw`produto, valor, n = "teclado", 39.9, 7
 print(f"{produto:>12} | {valor:8.2f} | {n:03d}")
@@ -140,8 +140,8 @@ print(f"valor bruto: {produto!r}")`],
           ["aviso", "`\"Ana\" == \"ana\"` é `False`, e `\"ana\"` não é igual a `\"aña\"` nem a `\"a n a\"`. Antes de comparar texto escrito por pessoas, normaliza: `casefold()` e `strip()` no mínimo."]
         ],
         quiz: [
-          { p: "Estás a construir um relatório de 200 mil linhas com `texto += linha` dentro do ciclo. Qual é o problema?", o: ["Nenhum, é assim que se faz","As strings são imutáveis: cada volta copia tudo outra vez e o custo cresce ao quadrado","Falta usar f-strings"], c: 1,
-            e: "Acumula as linhas numa lista e junta uma vez com `\"\\n\".join(linhas)`. É a diferença entre segundos e minutos." }
+          { p: "Estás a construir um relatório de 200 mil linhas com `texto += linha` dentro do ciclo. Qual é o problema?", o: ["Nenhum, é assim que se faz","As strings são imutáveis: cada volta pode copiar tudo outra vez, e o custo cresce ao quadrado","Falta usar f-strings"], c: 1,
+            e: "Acumula as linhas numa lista e junta uma vez com `\"\\n\".join(linhas)`. O custo passa a crescer só com o número de linhas, em qualquer versão do Python." }
         ],
         exercicio: {
           ficheiro: "nomes.py",
@@ -210,7 +210,7 @@ print("com is not None:", desconto)`],
             "Guardar os dois como `0` é perder informação que alguém vai pedir."
           ]],
           ["h", "is e =="],
-          ["p", "`==` compara valores. `is` pergunta se são exatamente o mesmo objeto na memória. Usa-se `is` com `None`, `True` e `False`, e com mais nada."],
+          ["p", "`==` compara valores. `is` pergunta se são exatamente o mesmo objeto na memória. No dia a dia, usa-se `is` com `None` e pouco mais. Para um valor `True` ou `False`, basta `if ativo:`."],
           ["py", String.raw`a = [1, 2]
 b = [1, 2]
 print(a == b, a is b)

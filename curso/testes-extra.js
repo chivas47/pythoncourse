@@ -2330,7 +2330,7 @@ CURSO.perguntasTeste = {
       o: ["Pára todas as tarefas durante 5 segundos", "Pára só essa tarefa, e as outras continuam", "Dá erro"], c: 0,
       e: "Bloqueia o ciclo de eventos. Usa-se `await asyncio.sleep(5)`." },
     { p: "Para que serve o `asyncio.Semaphore(10)`?",
-      o: ["Limitar a 10 as tarefas que correm ao mesmo tempo", "Tentar cada tarefa até 10 vezes antes de desistir", "Tentar 10 vezes"], c: 0,
+      o: ["Limitar a 10 as tarefas que correm ao mesmo tempo", "Tentar cada tarefa até 10 vezes antes de desistir", "Esperar 10 segundos entre cada duas tarefas"], c: 0,
       e: "Evita afogar um serviço com centenas de pedidos ao mesmo tempo." }
   ],
   27: [

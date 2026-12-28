@@ -15,7 +15,7 @@ resposta = httpx.get("https://api.exemplo.pt/v1/alunos", timeout=10)
 resposta.raise_for_status()
 dados = resposta.json()
 print(len(dados["resultados"]))`],
-          ["p", "Três coisas nesse bloco que separam código de trabalho de código de tutorial: o `timeout` (sem ele o teu programa pode ficar pendurado para sempre), o `raise_for_status()` (sem ele um 404 passa despercebido e rebenta 20 linhas à frente) e não haver segredos escritos no código."],
+          ["p", "Três coisas nesse bloco que separam código de trabalho de código de tutorial: o `timeout` (o `httpx` desiste ao fim de 5 segundos se não disseres nada, mas o `requests`, que vais encontrar em muito código, espera para sempre), o `raise_for_status()` (sem ele um 404 passa despercebido e rebenta 20 linhas à frente) e não haver segredos escritos no código."],
           ["h", "Autenticação e segredos"],
           ["code", String.raw`import os
 import httpx

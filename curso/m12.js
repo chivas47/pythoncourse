@@ -23,7 +23,7 @@ print(conteudo)`],
           ]],
           ["h", "Abrir com with"],
           ["p", "`with` é o gestor de contexto: garante que o ficheiro é fechado, mesmo que rebente uma exceção lá dentro. Ficheiro aberto sem `with` é um descritor perdido, e num serviço a correr durante dias isso acaba em 'too many open files'."],
-          ["aviso", "`encoding=\"utf-8\"` sempre, na leitura e na escrita. Sem ele, Python usa a codificação do sistema, que difere entre o teu portátil e o servidor. É assim que um relatório com acentos chega ao cliente cheio de caracteres estranhos."],
+          ["aviso", "`encoding=\"utf-8\"` sempre, na leitura e na escrita. Sem ele, até ao Python 3.14, usa-se a codificação do sistema, que pode diferir entre o teu portátil e o servidor. É assim que um relatório com acentos chega ao cliente cheio de caracteres estranhos."],
           ["h", "Ler linha a linha"],
           ["code", String.raw`with open("notas.txt", encoding="utf-8") as f:
     for linha in f:
@@ -99,7 +99,7 @@ print(ficheiro)
 print(ficheiro.name, ficheiro.stem, ficheiro.suffix)
 print(ficheiro.parent)
 print(ficheiro.with_suffix(".json"))`],
-          ["p", "O operador `/` compõe caminhos. `name` é o ficheiro, `stem` é o nome sem extensão, `suffix` é a extensão, `parent` é a pasta. Nada disto toca no disco: são só cálculos sobre o caminho."],
+          ["p", "O operador `/` compõe caminhos. `name` é o ficheiro, `stem` é o nome sem extensão, `suffix` é a extensão, `parent` é a pasta. Nada disto toca no disco: são só cálculos sobre o caminho. No Windows, o `print` mostra `\\` no lugar de `/`, e está certo: é o separador de lá."],
           ["h", "Atalhos do pathlib"],
           ["py", String.raw`from pathlib import Path
 import tempfile

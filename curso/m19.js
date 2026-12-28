@@ -119,14 +119,14 @@ def ficheiro_temporario(tmp_path):
     caminho.write_text("produto,valor\nteclado,39.9\n", encoding="utf-8")
     yield caminho
     # aqui limpava-se, se o tmp_path não o fizesse por nós`],
-          ["p", "`tmp_path` é uma fixture que já vem no pytest: dá-te uma pasta temporária nova por teste e apaga-a no fim. Nunca escrevas ficheiros de teste na pasta do projeto."],
+          ["p", "`tmp_path` é uma fixture que já vem no pytest: dá-te uma pasta temporária nova por teste, fora do projeto. O pytest guarda as das últimas três execuções, para poderes ver o que lá ficou, e apaga as mais antigas. Nunca escrevas ficheiros de teste na pasta do projeto."],
           ["h", "Âmbito"],
           ["lista", [
             "`scope=\"function\"`, o valor por omissão: uma instância nova por teste. É o que queres em 90 por cento dos casos.",
             "`scope=\"module\"` ou `scope=\"session\"`: partilhada, para coisas caras como arrancar um servidor.",
             "Partilhar estado alterável entre testes é como se cria uma suite que passa sozinha e falha em conjunto, ou pior, que só passa numa certa ordem."
           ]],
-          ["obra", "Um sinal de suite doente: os testes passam quando corres o ficheiro sozinho e falham quando corres a suite toda. É quase sempre estado partilhado, uma base de dados que não é limpa, ou uma variável de módulo. Corre com `pytest -p no:randomly` desligado e vais ver."],
+          ["obra", "Um sinal de suite doente: os testes passam quando corres o ficheiro sozinho e falham quando corres a suite toda. É quase sempre estado partilhado, uma base de dados que não é limpa, ou uma variável de módulo. Instala o `pytest-randomly`, que baralha a ordem dos testes, e vais ver."],
           ["h", "Construtores de dados"],
           ["p", "Mesmo sem pytest, o padrão mais útil é uma função que cria dados de teste com valores por omissão sensatos e deixa alterar só o que interessa ao teste. Torna cada teste legível: vê-se logo o que é relevante."],
           ["py", String.raw`def criar_utilizador(**alteracoes):
@@ -316,7 +316,7 @@ def test_sem_variavel_usa_o_valor_por_omissao(monkeypatch):
     assert destino() == "/tmp"`],
           ["p", "O `monkeypatch` do pytest substitui uma coisa durante o teste e repõe o original no fim, mesmo que o teste rebente. Serve para variáveis de ambiente, atributos de módulos e funções. Usa-o quando não controlas o código; quando controlas, prefere passar por argumento."],
           ["h", "O sistema de ficheiros"],
-          ["p", "Não inventes um sistema de ficheiros falso: usa a fixture `tmp_path` (aula 19.2), que te dá uma pasta a sério, nova por teste e apagada no fim. Ficheiros verdadeiros em sítio descartável são mais simples e mais fiéis."],
+          ["p", "Não inventes um sistema de ficheiros falso: usa a fixture `tmp_path` (aula 19.2), que te dá uma pasta a sério, nova por teste e limpa pelo pytest. Ficheiros verdadeiros em sítio descartável são mais simples e mais fiéis."],
           ["h", "O que se substitui e o que não"],
           ["lista", [
             "Substitui o que não é teu e é lento, pago ou instável: rede, APIs externas, relógio, acaso, envio de emails.",
@@ -376,7 +376,7 @@ def test_sem_agora_usa_o_relogio():
         id: "19.5", titulo: "Quanto testar: limites, cobertura e o que não vale a pena", min: 16, estado: "pronta",
         meta: "No fim: decides o que testar pelo risco, e sabes ler um relatório de cobertura sem te deixares enganar por ele.",
         blocos: [
-          ["p", "'Testámos tudo' não existe. Uma função com dois inteiros já tem mais combinações do que átomos no universo. A pergunta certa não é quanto, é onde está o risco."],
+          ["p", "'Testámos tudo' não existe. Uma função com dois inteiros de 64 bits já tem mais de 10^38 combinações: nem a mil milhões por segundo acabavas. A pergunta certa não é quanto, é onde está o risco."],
           ["h", "Os bugs vivem nas fronteiras"],
           ["p", "Quase nenhum bug está no meio do intervalo. Estão no zero, no um, no último, no vazio, no limite exato. Escolhe os casos de teste a partir das fronteiras e apanhas a maioria com meia dúzia de asserções."],
           ["lista", [
@@ -394,7 +394,7 @@ def test_sem_agora_usa_o_relogio():
           ["h", "Cobertura"],
           ["code", String.raw`python -m pip install pytest-cov
 pytest --cov=meu_pacote --cov-report=term-missing`],
-          ["p", "A cobertura diz-te que linhas correram durante os testes. Não diz que estão certas: um teste sem uma única asserção dá cem por cento de cobertura e zero de garantia. Lê o relatório ao contrário: os ficheiros a zero por cento é que são a informação útil."],
+          ["p", "A cobertura diz-te que linhas correram durante os testes. Não diz que estão certas: um teste sem uma única asserção pode dar cem por cento de cobertura e zero de garantia. Lê o relatório ao contrário: os ficheiros a zero por cento é que são a informação útil."],
           ["lista", [
             "Perseguir cem por cento leva a testes escritos para o número, que ninguém lê e que travam refatorações.",
             "Oitenta por cento com asserções honestas vale mais do que cem por cento decorativos.",

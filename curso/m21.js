@@ -22,7 +22,7 @@ git push -u origin feat/importador-csv`],
           ["p", "Nunca trabalhes diretamente no ramo principal. Um ramo por tarefa, com nome que diz o que faz: `feat/`, `fix/`, `chore/` são os prefixos que vais encontrar em quase todo o lado."],
           ["h", "Uma boa mensagem de commit"],
           ["lista", [
-            "Primeira linha até 72 caracteres, no imperativo, a dizer o que o commit faz: 'Corrigir cálculo do IVA em vendas isentas'.",
+            "Primeira linha até 72 caracteres, no infinitivo, a dizer o que o commit faz: 'Corrigir cálculo do IVA em vendas isentas'.",
             "Sem ponto final e sem 'atualizações' ou 'alterações várias', que não dizem nada.",
             "Se for preciso, linha em branco e um parágrafo a explicar porquê. O 'o quê' está no diff; o 'porquê' só está aqui.",
             "Um commit, uma ideia. Se a mensagem precisa de um 'e', são dois commits."
@@ -54,7 +54,7 @@ taxa = IVA_NORMAL
           ["p", "Escolhes o que fica, apagas os marcadores todos, corres os testes, `git add` e `git commit`. Se te enterrares, `git merge --abort` põe tudo como estava. Nada se perde enquanto não fizeres commit."],
           ["h", "Desfazer sem partir nada"],
           ["lista", [
-            "`git restore ficheiro.py`: deitar fora alterações não gravadas.",
+            "`git restore ficheiro.py`: deitar fora o que mudaste no ficheiro desde o último `git add` ou commit. Não há volta atrás.",
             "`git commit --amend`: corrigir o último commit, se ainda não foi enviado.",
             "`git revert <commit>`: criar um commit que anula outro. É o que se usa em ramos partilhados.",
             "`git reset --hard`: apaga trabalho. Só quando tens a certeza, e não em ramos partilhados.",

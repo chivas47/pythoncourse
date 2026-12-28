@@ -93,12 +93,12 @@ def test_arredonda():
           ["obra", "É perfeitamente aceitável dizer 'não sei' e continuar: 'não sei de cor a assinatura, mas é a função do módulo itertools que agrupa consecutivos, e verificava na documentação'. Quem entrevista sabe que ninguém programa sem documentação. O que ninguém quer é alguém que inventa com confiança."],
           ["h", "As perguntas de Python que caem sempre"],
           ["lista", [
-            "Lista contra tuplo contra set, e porque é que o set é rápido a procurar. Módulo 5.",
-            "O argumento por omissão mutável. Módulo 6.2.",
-            "`is` contra `==`, e porque é que `None` se compara com `is`. Módulo 4.1.",
-            "Geradores e porque poupam memória. Módulo 12.1.",
-            "Como testarias código que depende de uma API externa. Módulo 18.2.",
-            "Porque é que não se constrói SQL com f-strings. Módulo 19.2."
+            "Lista contra tuplo contra set, e porque é que o set é rápido a procurar. Aulas 6.6 e 7.4.",
+            "O argumento por omissão mutável. Aula 9.4.",
+            "`is` contra `==`, e porque é que `None` se compara com `is`. Aula 9.3.",
+            "Geradores e porque poupam memória. Aula 15.2.",
+            "Como testarias código que depende de uma API externa. Aula 23.2.",
+            "Porque é que não se constrói SQL com f-strings. Aula 24.2."
           ]],
           ["p", "Estão todas neste curso, o que não é coincidência: são as que separam quem escreveu Python de quem leu sobre Python."],
           ["h", "O problema clássico, resolvido bem"],

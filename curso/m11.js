@@ -85,7 +85,7 @@ def test_nao_altera_a_lista_recebida():
         blocos: [
           ["p", "Quem começa escreve uma função de oitenta linhas. Quem trabalha nisto há tempo escreve seis de oito. Não é gosto pessoal: uma função pequena tem nome, pode ser testada sozinha, e quando rebenta o traceback diz-te logo qual das seis é."],
           ["h", "Esqueleto primeiro, corpo depois"],
-          ["p", "Escreve os nomes e as docstrings, com `pass` lá dentro. Vês a forma toda do programa antes de te enterrares no primeiro detalhe, e percebes cedo se a divisão está má, que é quando ainda é barato mudar."],
+          ["p", "Escreve os nomes e as docstrings, sem o corpo: uma função só com a docstring já é código válido. Vês a forma toda do programa antes de te enterrares no primeiro detalhe, e percebes cedo se a divisão está má, que é quando ainda é barato mudar."],
           ["code", String.raw`def ler_linhas(caminho):
     """Lê o ficheiro e devolve uma lista de dicionários, um por linha."""
 
@@ -352,6 +352,7 @@ $ python3 relatorio.py
 uso: python3 relatorio.py 10,20,30
 $ echo $?
 2`],
+          ["p", "`echo $?` mostra o código de saída do último comando no macOS e no Linux. No PowerShell do Windows, escreve `echo $LASTEXITCODE`."],
           ["py", String.raw`import sys
 
 def main(argv):
@@ -424,7 +425,7 @@ def test_correr_como_programa_sai_com_o_codigo(monkeypatch, capsys):
       },
       {
         id: "11.5", titulo: "Projeto: um programa completo, do princípio ao fim", min: 30, estado: "pronta",
-        meta: "No fim: construíste um programa inteiro com o método dos dois últimos módulos: perguntas, exemplos, esqueleto, funções puras, bordas e testes.",
+        meta: "No fim: construíste um programa inteiro com o método deste módulo: perguntas, exemplos, esqueleto, funções puras, bordas e testes.",
         blocos: [
           ["p", "Esta aula junta tudo o que aprendeste até aqui num programa pequeno e completo: um registo de despesas no terminal. Escreves linhas como `almoço; 12,50`, e no fim o programa mostra o total por categoria. Não há nada de novo para aprender; há muito para combinar."],
           ["h", "Passo 1: perguntas"],

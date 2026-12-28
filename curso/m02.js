@@ -370,7 +370,7 @@ quantidade = 3
 print(f"{quantidade} x {produto} = {preco * quantidade:.2f} euros")`],
           ["p", "O `:.2f` dentro das chavetas é formatação: duas casas decimais. Lê-se por partes: os dois pontos separam o valor do formato, `.2` são as casas e `f` quer dizer número decimal. Também tens `{valor:>10}` para alinhar à direita e `{n:,}` para separador de milhares."],
           ["obra", "Concatenar, isto é, juntar com `+`, em relatórios e logs (os registos do que um programa foi fazendo) é o sinal mais rápido de código antigo. Em 2026 escreve-se f-string, sempre. As exceções são o módulo `logging` e queries de base de dados, e as razões vão aparecer nas aulas 12.5 e 24.2."],
-          ["aviso", "`float` não é exato. `0.1 + 0.2` dá 0.30000000000000004. Para dinheiro usa-se `Decimal` ou guarda-se em cêntimos como inteiro, como vais ver na aula 9.1; por agora, basta saberes que acontece. Isto já causou processos judiciais a sério."],
+          ["aviso", "`float` não é exato. `0.1 + 0.2` dá 0.30000000000000004. Para dinheiro usa-se `Decimal` ou guarda-se em cêntimos como inteiro, como vais ver na aula 9.1; por agora, basta saberes que acontece."],
           ["py", String.raw`print(0.1 + 0.2)
 print(0.1 + 0.2 == 0.3)
 print(round(0.1 + 0.2, 2) == 0.3)`]

@@ -217,9 +217,9 @@ funcoes = [lambda i=i: i for i in range(3)]
 print([f() for f in funcoes])`],
           ["p", "A `lambda` guarda o **nome** `i`, não o valor que ele tinha. Quando as chamas, o ciclo já acabou e `i` vale a última coisa. Captura-se o valor com um argumento por omissão, ou com `functools.partial`."],
           ["h", "4. `is` em vez de `==`"],
-          ["py", String.raw`a = 1000
-b = 1000
-print(a == b, a is b)
+          ["py", String.raw`a = int("1000")
+b = int("1000")
+print(a == b, a is b)   # valores iguais, objetos diferentes
 
 x = 5
 y = 5
@@ -274,8 +274,8 @@ print(todos_positivos([1, -1]))
 print(all(n > 0 for n in [1, -1]))`],
           ["h", "Como se apanham estes sem ser à mão"],
           ["lista", [
-            "`ruff` com as regras `B` (bugbear) apanha o número 1, o 3 e variantes do 8.",
-            "`mypy` apanha o número 4 e muitos erros de tipo antes de correr (aula 20.1).",
+            "`ruff` com as regras `B` (bugbear) apanha o número 1 e o 3. A `E722`, que já vem ligada, apanha o `except:` sem tipo do 8.",
+            "A `F632`, também ligada de origem, apanha o número 4 quando se compara com um valor escrito no código, como `if x is 1000`. O `mypy` apanha muitos erros de tipo antes de correr (aula 20.1).",
             "Testes com casos limite apanham o 2 e o 10.",
             "Revisão de código apanha o 5, o 6 e o 9, porque um par de olhos que não escreveu aquilo lê o que lá está e não o que se queria escrever."
           ]],
