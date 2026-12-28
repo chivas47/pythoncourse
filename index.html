@@ -232,12 +232,14 @@ a.btn{display:inline-block;text-decoration:none;font-family:"IBM Plex Sans",syst
 dl{margin:0;max-width:66ch}
 dt{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:17px;margin-top:10px}
 dd{margin:0 0 10px;font-size:17px;line-height:1.5}
+#tema{width:100%;max-width:660px;padding:11px 12px;font-size:17px;border:1px solid var(--tinta);background:#fff;color:var(--tinta);font-family:"IBM Plex Sans",system-ui,sans-serif}
 #procurar{width:100%;max-width:420px;padding:11px 12px;font-size:17px;border:1px solid var(--tinta);background:#fff;color:var(--tinta);font-family:"IBM Plex Sans",system-ui,sans-serif}
 .veredicto{font-weight:600}
 h1:focus{outline:none}
 header.curto{padding-bottom:6px}
 header.curto h1,header.curto #sub{display:none}
 @media (max-width:899px){nav a{font-size:16px}}
+@media (max-width:480px){nav a{font-size:14px;padding:13px 1px}}
 @media (min-width:900px){
   nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--tinta);padding:0 0 0 var(--rail)}
   nav a{flex:none;padding:12px 22px}
@@ -265,6 +267,7 @@ header.curto h1,header.curto #sub{display:none}
   <a href="#/" id="nav-curso">Curso</a>
   <a href="#/praticar" id="nav-praticar">Praticar</a>
   <a href="#/testes" id="nav-testes">Testes</a>
+  <a href="#/projetos" id="nav-projetos">Projetos</a>
   <a href="#/percurso" id="nav-percurso">Percurso</a>
   <a href="#/ajuda" id="nav-ajuda">Ajuda</a>
 </nav>
@@ -303,6 +306,7 @@ header.curto h1,header.curto #sub{display:none}
 <script src="curso/m30.js"></script>
 <script src="curso/testes.js"></script>
 <script src="curso/testes-extra.js"></script>
+<script src="curso/projetos.js"></script>
 <script src="pdf.js"></script>
 <!-- Corredor de testes para a verificação no browser. É Python, lido pelo motor quando é preciso. -->
 <script type="text/x-python" id="corredor">
@@ -1249,6 +1253,26 @@ const valores = x => String(Math.round(x * 10) / 10).replace('.', ',') + (Math.r
 const opcoesDe = (p, letra) => ordemOpcoes(letra + p.chave, p.q.o.length);
 const listaMaterias = ns => ns.map(n => CURSO.modulos.find(m => m.n === n)).map(m => `${m.n}. ${m.titulo}`).join(' · ');
 
+// a escolha de matérias, igual nos testes e nos projetos
+const campoMaterias = mods => `<h2>Matérias</h2>
+    <div class="acoes"><button class="btn claro peq" id="todas">Escolher todas</button>
+      <button class="btn claro peq" id="nenhuma">Limpar</button></div>
+    ${CURSO.fases.map(f => `<fieldset><legend>${esc(f.nome)}</legend>${CURSO.modulos.filter(m => m.fase === f.id).map(m =>
+      `<label class="escolha"><input type="checkbox" name="mod" value="${m.n}" ${mods.includes(m.n) ? 'checked' : ''}><span>${m.n}. ${esc(m.titulo)}</span></label>`).join('')}</fieldset>`).join('')}`;
+function ligarMaterias(pintar){
+  const caixas = [...document.querySelectorAll('input[name=mod]')];
+  const todas = v => () => { caixas.forEach(c => c.checked = v); pintar(); };
+  caixas.forEach(c => c.onchange = pintar);
+  document.getElementById('todas').onclick = todas(true);
+  document.getElementById('nenhuma').onclick = todas(false);
+}
+const materiasEscolhidas = () => [...document.querySelectorAll('input[name=mod]:checked')].map(c => +c.value);
+// lê as matérias de um endereço, como 4-6-7; devolve null se alguma não existir
+function lerMaterias(texto){
+  const ns = [...new Set(String(texto).split('-').map(Number))].sort((a, b) => a - b);
+  return ns.every(n => CURSO.modulos.some(m => m.n === n)) ? ns : null;
+}
+
 function vistaTestes(){
   document.getElementById('sub').textContent = 'Testes com as matérias que escolheres.';
   const antes = le('testes-escolha', { mods: [], quantas: 1 }), tipoAntes = TIPOS[antes.tipo] ? antes.tipo : 'misto';
@@ -1257,11 +1281,7 @@ function vistaTestes(){
     <p>Escolhe uma ou várias matérias e o tipo de perguntas.
     Podes fazê-lo aqui, com correção automática, ou imprimi-lo.</p>
     ${ultimo && ultimo.rota ? `<p><a href="${esc(ultimo.rota)}">Voltar ao último teste em que respondeste</a></p>` : ''}
-    <h2>Matérias</h2>
-    <div class="acoes"><button class="btn claro peq" id="todas">Escolher todas</button>
-      <button class="btn claro peq" id="nenhuma">Limpar</button></div>
-    ${CURSO.fases.map(f => `<fieldset><legend>${esc(f.nome)}</legend>${CURSO.modulos.filter(m => m.fase === f.id).map(m =>
-      `<label class="escolha"><input type="checkbox" name="mod" value="${m.n}" ${antes.mods.includes(m.n) ? 'checked' : ''}><span>${m.n}. ${esc(m.titulo)}</span></label>`).join('')}</fieldset>`).join('')}
+    ${campoMaterias(antes.mods)}
     <h2>Que tipo de perguntas?</h2>
     <div role="radiogroup" aria-label="Tipo de perguntas" style="max-width:660px">${Object.entries(TIPOS).map(([t, [nome, nota]]) =>
       `<label class="escolha caixa"><input type="radio" name="tipo" value="${t}" ${t === tipoAntes ? 'checked' : ''}><span><b>${nome}</b><br>${nota}</span></label>`).join('')}</div>
@@ -1271,24 +1291,22 @@ function vistaTestes(){
     <p style="margin-top:22px"><button class="btn" id="gerar"></button> <button class="btn claro" id="gerar-pdf"></button></p>
     <p class="mini">Os PDF têm só as perguntas, um ficheiro por versão. A correção fica na página do teste, que se abre a seguir.</p>`;
   let quantas = antes.quantas;
-  const caixas = [...document.querySelectorAll('input[name=mod]')], gerar = document.getElementById('gerar'), gerarPdf = document.getElementById('gerar-pdf');
+  const gerar = document.getElementById('gerar'), gerarPdf = document.getElementById('gerar-pdf');
   const pintar = () => {
     document.querySelectorAll('#quantas button').forEach(b => {
       b.classList.toggle('on', +b.dataset.n === quantas);
       b.setAttribute('aria-pressed', +b.dataset.n === quantas);
     });
-    const n = caixas.filter(c => c.checked).length;
+    const n = materiasEscolhidas().length;
     gerar.disabled = !n;
     gerarPdf.hidden = !n;
     gerarPdf.textContent = `Criar ${plural(quantas, 'PDF', 'PDFs')}`;
     gerar.textContent = n ? `Gerar ${plural(quantas, 'teste', 'versões')} com ${plural(n, 'matéria', 'matérias')}` : 'Escolhe pelo menos uma matéria';
   };
-  caixas.forEach(c => c.onchange = pintar);
-  document.getElementById('todas').onclick = () => { caixas.forEach(c => c.checked = true); pintar(); };
-  document.getElementById('nenhuma').onclick = () => { caixas.forEach(c => c.checked = false); pintar(); };
+  ligarMaterias(pintar);
   document.querySelectorAll('#quantas button').forEach(b => b.onclick = () => { quantas = +b.dataset.n; pintar(); });
   const abrirTeste = comPdf => {
-    const mods = caixas.filter(c => c.checked).map(c => +c.value);
+    const mods = materiasEscolhidas();
     const tipo = document.querySelector('input[name=tipo]:checked').value;
     guarda('testes-escolha', { mods, quantas, tipo });
     const codigo = novoCodigo();
@@ -1321,8 +1339,8 @@ function corpoPergunta(p, i, letra, resposta){
 }
 
 function vistaTeste(mods, tipo, quantas, codigo, letra){
-  const ns = [...new Set(String(mods).split('-').map(Number))].sort((a, b) => a - b), nv = +quantas;
-  if(!ns.every(n => CURSO.modulos.some(m => m.n === n)) || !Object.hasOwn(TIPOS, tipo) || !(Number.isInteger(nv) && nv >= 1 && nv <= LETRAS.length) || !/^[a-z0-9]{1,12}$/.test(codigo || '')) return vistaNaoExiste();
+  const ns = lerMaterias(mods), nv = +quantas;
+  if(!ns || !Object.hasOwn(TIPOS, tipo) || !(Number.isInteger(nv) && nv >= 1 && nv <= LETRAS.length) || !/^[a-z0-9]{1,12}$/.test(codigo || '')) return vistaNaoExiste();
   const versoes = gerarVersoes(ns, tipo, nv, codigo), t = versoes.find(v => v.letra === letra);
   if(!t) return vistaNaoExiste();
   const base = `#/testes/${mods}/${tipo}/${nv}/${codigo}/`, rota = base + letra;
@@ -1482,6 +1500,163 @@ function imprimirTeste(versoes, ns, codigo, correcao){
   window.print();
 }
 
+/* ---------- projetos ---------- */
+/* Um projeto também é calculado a partir do endereço: #/projetos/<módulos>/<tema ou "qualquer">/<código>.
+   Os textos estão em curso/projetos.js. O aluno só precisa do que se ensina até à matéria mais avançada que escolheu. */
+function palavrasDoTema(t){
+  const o = t.fem ? 'a' : 'o';
+  return { reg: t.reg, regs: t.regs, um: t.fem ? 'uma' : 'um', o, os: o + 's', var: t.var, grupo: t.grupo, grupos: t.grupos,
+    ctexto: t.campos[0], cvalor: t.campos[2], g1: t.linhas[0][1], api: t.api };
+}
+const emPython = v => Array.isArray(v) ? `(${v.map(emPython).join(', ')})` : typeof v === 'string' ? `"${v}"` : String(v);
+
+function temaDe(mods, tema, codigo){
+  const { temas } = CURSO.projetos;
+  return temas.find(t => t.id === tema) || temas[Math.floor(aleatorio(codigo + mods.join('-'))() * temas.length)];
+}
+
+// Devolve { titulo, seccoes }; cada secção é { titulo, blocos }, com blocos iguais aos das aulas.
+function gerarProjeto(mods, tema, codigo){
+  const t = temaDe(mods, tema, codigo), rnd = aleatorio(codigo + t.id + 'requisitos'), ate = Math.max(...mods);
+  const palavras = palavrasDoTema(t);
+  const encher = s => s.replace(/\{(\w+)\}/g, (tudo, p) => palavras[p] ?? tudo);
+  const campos = [...t.campos, 'data'], [c, d] = [t.calculo, t.decisao];
+  const conta = { total: 0, maior: t.linhas[0], grupos: {} };
+  for(const l of t.linhas){
+    conta.total += l[2];
+    if(l[2] > conta.maior[2]) conta.maior = l;
+    conta.grupos[l[1]] = (conta.grupos[l[1]] || 0) + l[2];
+  }
+
+  let dados, comoVem;
+  if(ate >= 12){
+    comoVem = 'Grava estas linhas em `dados.csv`. Depois acrescenta tu mais vinte, duas delas estragadas de propósito.';
+    dados = [campos, ...t.linhas].map(l => l.join(';')).join('\n');
+  } else if(ate >= 7){
+    comoVem = 'Copia esta lista para o teu programa e acrescenta mais dez registos inventados por ti.';
+    dados = `${t.var} = [\n${t.linhas.map(l => `    {${campos.map((k, i) => `"${k}": ${emPython(l[i])}`).join(', ')}},`).join('\n')}\n]`;
+  } else if(ate === 6){
+    comoVem = 'Copia esta lista de tuplos para o teu programa e acrescenta mais dez registos inventados por ti.';
+    dados = `${t.var} = [\n${t.linhas.map(l => `    ${emPython(l)},`).join('\n')}\n]`;
+  } else {
+    comoVem = 'Usa estes registos para experimentar o programa.';
+    dados = [campos, ...t.linhas].map(l => l.join(' | ')).join('\n');
+  }
+
+  const minimo = [], exemplos = [];
+  const regra = (r, verbo) => {
+    if(ate >= 3) exemplos.push(...r.ex.map(([a, b]) => `${r.f}(${emPython(a)}) == ${emPython(b)}`));
+    return ate >= 3 ? `Escreve \`${r.f}(${r.p})\`, que devolve ${r.texto}.`
+      : `${verbo} ${r.texto}. Por exemplo, ${r.ex.map(([a, b]) => `com ${a} dá ${String(b).replace('.', ',')}`).join('; ')}.`;
+  };
+  if(ate === 1) minimo.push('Mostra com `print` o título do projeto e os cinco registos, um por linha.');
+  else minimo.push(ate >= 12 ? `Lê ${palavras.os} ${t.regs} de \`dados.csv\`.`
+    : ate >= 6 ? `Trabalha com a lista \`${t.var}\`, sem repetir código por cada registo.`
+    : `Pede com \`input()\` os dados de ${palavras.um} ${t.reg} e converte \`${t.campos[2]}\` para número.`);
+  if(ate >= 2) minimo.push(regra(c, 'Calcula e mostra'));
+  if(ate >= 4) minimo.push(regra(d, ''));
+  if(ate >= 6){
+    minimo.push(`Escreve \`total(${t.var})\`, que devolve a soma de \`${t.campos[2]}\`, e \`maior(${t.var})\`, que devolve \`${t.campos[0]}\` do registo com o valor mais alto.`);
+    exemplos.push(`total(${t.var}) == ${conta.total}`, `maior(${t.var}) == ${emPython(conta.maior[0])}`);
+  }
+  if(ate >= 7){
+    minimo.push(`Escreve \`por_grupo(${t.var})\`, que devolve um dicionário com a soma por ${t.grupo}.`);
+    exemplos.push(`por_grupo(${t.var}) == {${Object.entries(conta.grupos).map(([k, v]) => `"${k}": ${v}`).join(', ')}}`);
+  }
+  if(ate >= 2) minimo.push('No fim, mostra um resumo que uma pessoa que não programa perceba, com os valores em ' + t.unidade + '.');
+
+  const pronto = ['O programa corre do princípio ao fim sem erros, com os dados dados e com os teus.',
+    exemplos.length && 'Os exemplos de confirmação dão exatamente aqueles resultados.',
+    'Cada requisito das matérias está feito, e consegues mostrar onde.',
+    ate >= 4 && 'Dados errados dão uma mensagem clara, e não um resultado errado.',
+    ate >= 8 && 'O `ruff` não tem avisos e os testes passam.',
+    ate >= 3 && 'Sabes explicar cada função em voz alta, sem ler o código.',
+    'Outra pessoa conseguiu correr o programa sem a tua ajuda.'].filter(Boolean);
+  const comecar = ['Lê o enunciado todo e escreve, por palavras tuas, o que o programa vai mostrar no fim.',
+    ate >= 3 ? 'Faz primeiro o mínimo, uma função de cada vez, e confirma cada uma com os exemplos.' : 'Faz primeiro o mínimo, uma linha de cada vez, e corre o programa a cada mudança.',
+    'Só depois passa aos requisitos das matérias, um de cada vez, pela ordem em que estão.',
+    ate >= 3 ? 'Guarda um commit sempre que uma parte fique a funcionar.' : 'Guarda uma cópia do programa sempre que uma parte fique a funcionar.'];
+
+  return { tema: t, titulo: t.titulo, seccoes: [
+    { titulo: 'O problema', blocos: [['p', t.problema]] },
+    { titulo: 'Os dados', blocos: [['p', `Cada registo é ${palavras.um} ${t.reg} e tem ${campos.map(k => `\`${k}\``).join(', ')}. O campo \`${t.campos[2]}\` está em ${t.unidade}. ${comoVem}`], ['code', dados]] },
+    { titulo: 'O mínimo que tem de fazer', blocos: [['lista', minimo]] },
+    { titulo: 'O que cada matéria pede', blocos: mods.flatMap(n => {
+      const r = CURSO.projetos.requisitos[n];
+      return [['p', `**${n}. ${CURSO.modulos.find(m => m.n === n).titulo}**`], ['lista', [r.base, r.opcoes[Math.floor(rnd() * r.opcoes.length)]].map(encher)]];
+    }) },
+    exemplos.length && { titulo: 'Exemplos para confirmares', blocos: [['p', ate >= 6 ? 'Com os cinco registos de cima, tudo isto tem de ser verdade:' : 'Tudo isto tem de ser verdade:'], ['code', exemplos.join('\n')]] },
+    { titulo: 'Está pronto quando', blocos: [['lista', pronto]] },
+    { titulo: 'Por onde começar', blocos: [['lista', comecar]] },
+    { titulo: 'Se quiseres ir mais longe', blocos: [['lista', t.extras]] }
+  ].filter(Boolean) };
+}
+
+function pdfDoProjeto(proj, mods, codigo){
+  const blocos = [[{ texto: 'Projeto prático', tam: 10.5 }, { texto: proj.titulo, tam: 18, negrito: true }, { texto: listaMaterias(mods), antes: 4 }]];
+  for(const s of proj.seccoes){
+    let bloco = [{ texto: s.titulo, tam: 13, negrito: true, antes: 16 }];
+    s.blocos.forEach(([tipo, v], i) => {
+      // cada matéria fica num bloco seu, para não se partir entre páginas
+      if(i && tipo === 'p'){ blocos.push(bloco); bloco = []; }
+      if(tipo === 'lista') bloco.push(...v.map(texto => ({ texto, prefixo: s.titulo === 'Está pronto quando' ? '[ ]' : '•', antes: 4 })));
+      else bloco.push(tipo === 'code' ? { codigo: v, fundo: true, antes: 5 } : { texto: v, antes: i ? 9 : 5 });
+    });
+    blocos.push(bloco);
+  }
+  return criarPdf({ titulo: `Projeto: ${proj.titulo}`, rodape: `Caderno de Python · projeto ${codigo}`, blocos });
+}
+const descarregarProjeto = (proj, mods, codigo) => descarregar(`projeto-python-${proj.tema.id}-${codigo}.pdf`, pdfDoProjeto(proj, mods, codigo), 'application/pdf');
+
+function vistaProjetos(){
+  document.getElementById('sub').textContent = 'Projetos práticos com as matérias que escolheres.';
+  const antes = le('projeto-escolha', { mods: [], tema: 'qualquer' });
+  app.innerHTML = `<h1>Projetos</h1>
+    <p>Escolhe uma ou várias matérias e recebes o enunciado de um projeto que resolve um problema real, para fazeres no teu computador.</p>
+    ${campoMaterias(antes.mods)}
+    <h2><label for="tema">Que problema queres resolver?</label></h2>
+    <select id="tema"><option value="qualquer">Um à sorte</option>${CURSO.projetos.temas.map(t => `<option value="${t.id}" ${t.id === antes.tema ? 'selected' : ''}>${esc(t.titulo)}</option>`).join('')}</select>
+    <p style="margin-top:22px"><button class="btn" id="criar"></button> <button class="btn claro" id="criar-pdf">Criar e descarregar PDF</button></p>
+    <p class="mini">O projeto conta com tudo o que o curso ensina até à matéria mais avançada que escolheres.</p>`;
+  const criar = document.getElementById('criar'), criarComPdf = document.getElementById('criar-pdf');
+  const pintar = () => {
+    const n = materiasEscolhidas().length;
+    criar.disabled = !n; criarComPdf.hidden = !n;
+    criar.textContent = n ? `Criar projeto com ${plural(n, 'matéria', 'matérias')}` : 'Escolhe pelo menos uma matéria';
+  };
+  const abrir = comPdf => {
+    const mods = materiasEscolhidas(), tema = document.getElementById('tema').value, codigo = novoCodigo();
+    guarda('projeto-escolha', { mods, tema });
+    if(comPdf) descarregarProjeto(gerarProjeto(mods, tema, codigo), mods, codigo);
+    irPara(`#/projetos/${mods.join('-')}/${tema}/${codigo}`);
+  };
+  criar.onclick = () => abrir(false);
+  criarComPdf.onclick = () => abrir(true);
+  ligarMaterias(pintar);
+  pintar();
+}
+
+function vistaProjeto(mods, tema, codigo){
+  const ns = lerMaterias(mods);
+  if(!ns || (tema !== 'qualquer' && !CURSO.projetos.temas.some(t => t.id === tema)) || !/^[a-z0-9]{1,12}$/.test(codigo || '')) return vistaNaoExiste();
+  const proj = gerarProjeto(ns, tema, codigo);
+  document.getElementById('sub').textContent = 'Projeto';
+  app.innerHTML = `<p class="trilho"><a href="#/projetos">Projetos</a> › Código ${esc(codigo)}</p>
+    <h1>${esc(proj.titulo)}</h1>
+    <p class="mini" style="margin-bottom:16px">${esc(listaMaterias(ns))}</p>
+    <div class="acoes" style="flex-wrap:wrap"><button class="btn claro peq" id="pdf">Descarregar PDF</button>
+      <button class="btn claro peq" id="outro">Criar outro projeto</button></div>
+    ${ns.length > 8 ? `<p class="aviso">Com ${ns.length} matérias, este é um projeto para várias semanas. Para uma coisa mais curta, escolhe até quatro.</p>` : ''}
+    ${proj.seccoes.map(s => `<h2>${esc(s.titulo)}</h2>${renderBlocos(s.blocos)}`).join('')}
+    <p class="mini" style="margin-top:26px">Para dares este projeto a outra pessoa, envia-lhe o PDF ou o endereço desta página.</p>`;
+  document.getElementById('pdf').onclick = () => descarregarProjeto(proj, ns, codigo);
+  document.getElementById('outro').onclick = () => {
+    let novo = novoCodigo();
+    while(tema === 'qualquer' && temaDe(ns, tema, novo) === proj.tema) novo = novoCodigo();
+    irPara(`#/projetos/${ns.join('-')}/${tema}/${novo}`);
+  };
+}
+
 function vistaPercurso(){
   const t = prontas().length, f = prontas().filter(l => feitas[l.id]).length;
   document.getElementById('sub').textContent = `${f} de ${t} aulas concluídas`;
@@ -1530,6 +1705,7 @@ function vistaAjuda(seccao){
       <li><b>Curso</b> é a lista de todas as aulas. Em cima, um botão leva-te sempre à aula onde ficaste.</li>
       <li><b>Praticar</b> junta todos os exercícios, para quando quiseres rever.</li>
       <li><b>Testes</b> gera testes com as matérias que escolheres, de escolha múltipla, de programar ou com os dois, em uma ou várias versões, para fazer no site ou imprimir.</li>
+      <li><b>Projetos</b> cria o enunciado de um projeto prático com as matérias que escolheres, para ler no site ou em PDF.</li>
       <li><b>Percurso</b> mostra quanto já fizeste.</li>
       <li>No fim de cada aula, <b>Concluir e seguir</b> guarda o progresso e abre a seguinte.</li>
     </ul>
@@ -1702,6 +1878,10 @@ function rotear(){
   else if(p[0] === 'testes'){
     if(p.length > 1) vistaTeste(p[1], p[2], p[3], p[4], p[5]); else vistaTestes();
     marg.textContent = p[5] || 'T'; aba = 'testes';
+  }
+  else if(p[0] === 'projetos'){
+    if(p.length > 1) vistaProjeto(p[1], p[2], p[3]); else vistaProjetos();
+    marg.textContent = 'P'; aba = 'projetos';
   }
   else if(p[0] === 'percurso'){ vistaPercurso(); marg.textContent = '%'; aba = 'percurso'; }
   else if(p[0] === 'ajuda'){ vistaAjuda(); marg.textContent = '?'; aba = 'ajuda'; ancora = p[1] || ''; }

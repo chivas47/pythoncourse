@@ -8,7 +8,8 @@ Para cada exercício, confirma que:
 
 Confirma também que as pistas apontam para exercícios que existem e que os exemplos que o site manda
 escrever no REPL (os que não têm linhas indentadas) são aceites por ele, linha a linha, e que as perguntas
-"O que mostra este programa?" dos testes (curso/testes.js) têm a resposta certa.
+"O que mostra este programa?" dos testes (curso/testes.js) têm a resposta certa. E que os exemplos
+dos projetos (curso/projetos.js) estão certos.
 
 Uso, na raiz do repositório:
     python -m pip install pytest
@@ -20,6 +21,7 @@ Uso, na raiz do repositório:
 import codeop
 import json
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -55,6 +57,24 @@ def problemas_nas_perguntas(curso):
         for i, q in enumerate(perguntas, start=1):
             if not 0 <= q["c"] < len(q["o"]) or len(set(q["o"])) != len(q["o"]) or not q["e"]:
                 yield f"testes-extra.js, módulo {n}, pergunta {i}: opções repetidas, resposta fora da lista ou sem explicação"
+
+
+def problemas_nos_projetos(curso):
+    """Confirma os exemplos dos temas com ferramentas/solucoes/projetos.py, e que cada módulo tem requisitos."""
+    solucoes = runpy.run_path(str(SOLUCOES / "projetos.py"))
+    for tema in curso["projetos"]["temas"]:
+        for regra in (tema["calculo"], tema["decisao"]):
+            for argumento, esperado in regra["ex"]:
+                obtido = solucoes[regra["f"]](argumento)
+                if obtido != esperado:
+                    yield f"projetos.js, {tema['id']}: {regra['f']}({argumento}) dá {obtido!r} e não {esperado!r}"
+        valores = [linha[2] for linha in tema["linhas"]]
+        if valores.count(max(valores)) != 1:
+            yield f"projetos.js, {tema['id']}: dois registos empatados no valor mais alto"
+    for modulo in curso["modulos"]:
+        requisito = curso["projetos"]["requisitos"].get(str(modulo["n"]))
+        if not requisito or not requisito["base"] or not requisito["opcoes"]:
+            yield f"projetos.js: faltam os requisitos do módulo {modulo['n']}"
 
 
 def recusado_no_repl(codigo):
@@ -138,7 +158,7 @@ def corredor_passa(dir_, ex, corredor):
 
 def main(pedidos):
     curso, corredor = carregar()
-    problemas = [*problemas_nos_textos(curso), *problemas_nas_perguntas(curso)]
+    problemas = [*problemas_nos_textos(curso), *problemas_nas_perguntas(curso), *problemas_nos_projetos(curso)]
     if not pedidos:
         problemas += problemas_nas_saidas(curso)
     vistos = {}

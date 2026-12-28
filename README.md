@@ -31,6 +31,13 @@ para imprimir e um PDF por versão só com as perguntas. Cada teste é calibrado
 aulas, exercícios do curso e um banco que só existe nos testes (`curso/testes.js` e `curso/testes-extra.js`). O teste é calculado
 a partir do endereço da página: o mesmo endereço dá sempre o mesmo teste, enquanto o banco de perguntas não mudar.
 
+## Projetos
+
+O separador Projetos cria o enunciado de um projeto prático sobre as matérias escolhidas, para ler no site ou em PDF.
+Junta um de doze temas reais com o que cada matéria pede (`curso/projetos.js`). Tal como nos testes, o endereço da
+página define o projeto. Um módulo novo precisa dos seus `requisitos`, e um tema novo das suas funções em
+`ferramentas/solucoes/projetos.py`, com que o `validar.py` confirma os exemplos.
+
 ## Mapa
 
 | Fase | Módulos |
@@ -48,12 +55,13 @@ São 130 aulas e 124 exercícios. As restantes aulas (preparação da máquina, 
 
 ```
 index.html               o site: vistas, rotina dos exercícios e o corredor de testes do browser
-pdf.js                   escreve os PDF dos testes, sem bibliotecas
+pdf.js                   escreve os PDF dos testes e dos projetos, sem bibliotecas
 curso/indice.js          fases, pasta de trabalho e a partir de que aula entram o git e o ruff na rotina
 curso/ajuda.js           glossário e pistas dos exercícios (módulos 1 a 11)
 curso/mNN.js             um ficheiro por módulo
 curso/testes.js          perguntas "O que mostra este programa?", usadas só nos testes
 curso/testes-extra.js    exercícios e perguntas de escolha usados só nos testes
+curso/projetos.js        temas e requisitos dos projetos práticos
 ferramentas/validar.py   valida todos os exercícios
 ferramentas/exportar.js  lê o curso como o browser o lê (usado pelo validar.py)
 ferramentas/solucoes/    soluções de referência, uma pasta por módulo
